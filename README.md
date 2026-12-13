@@ -1,6 +1,6 @@
 # AI Engineering from Scratch
 
-Hands-on Python labs for building and testing AI systems. A support-ticket example connects environment checks, Git experiments, hardware benchmarks and API calls.
+Hands-on Python labs for building and testing AI systems. A support-ticket example connects environment checks, Git experiments, hardware benchmarks, API calls and notebook experiments.
 
 [Curriculum](ROADMAP.md) · [Lab results](PROGRESS.md) · [Project guidelines](AGENTS.md)
 
@@ -12,10 +12,11 @@ Hands-on Python labs for building and testing AI systems. A support-ticket examp
 | [02 · Git & Collaboration](00-setup-and-tooling/02-git-and-collaboration/README.md) | Stage two different thresholds and review a change using three local Git repositories. |
 | [03 · GPU Setup & Cloud](00-setup-and-tooling/03-gpu-setup-and-cloud/README.md) | Measure the cost of matrix multiplication, including data transfers. |
 | [04 · APIs & Keys](00-setup-and-tooling/04-apis-and-keys/README.md) | Compare raw HTTP and an SDK, then catch a truncated reply that arrived with HTTP 200. |
+| [05 · Jupyter Notebooks](00-setup-and-tooling/05-jupyter-notebooks/README.md) | Reproduce a stale ticket count, inspect an inline plot and compare Python with NumPy. |
 
 ## Quick start
 
-Use PowerShell from the repository root on Windows with Git and Python 3.11 or newer. The examples below use the Windows Python launcher to create a virtual environment if one does not exist. A full path to an installed Python executable also works.
+Use PowerShell from the repository root on Windows with Git and Python 3.11 or newer. The pinned NumPy packages in the numerical and notebook labs require Python 3.12 or newer. The examples below use the Windows Python launcher to create a virtual environment if one does not exist. A full path to an installed Python executable also works.
 
 ```powershell
 if (-not (Test-Path '.\.venv\Scripts\python.exe')) { py -3 -m venv .venv }

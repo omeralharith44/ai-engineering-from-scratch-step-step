@@ -1,18 +1,18 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/04-apis-and-keys/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/05-jupyter-notebooks/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 4 of 13 labs complete. Overall progress is 4 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 5 of 13 labs complete. Overall progress is 5 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 04 · APIs & Keys. The final experiment sent a truncated response to manual review despite HTTP 200.
-- **Next** · 05 · Jupyter Notebooks. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/05-jupyter-notebooks) and the corresponding course page.
-- **Verification** · 48 automated tests passed across the four labs. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU and live provider paths remain untested.
+- **Current** · 05 · Jupyter Notebooks. The last experiment verified a fresh run, reproduced a stale count and compared two counting implementations.
+- **Next** · 06 · Python Environments. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/06-python-environments) and the corresponding course page.
+- **Verification** · 59 automated tests have passed across the five labs, including 11 in the notebook lab. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU and live provider paths remain untested.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 05–08 | Jupyter Notebooks, Python Environments, Docker for AI, Editor Setup |
+| 06–08 | Python Environments, Docker for AI, Editor Setup |
 | 09–13 | Data Management, Terminal & Shell, Linux for AI, Debugging & Profiling, Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
@@ -81,3 +81,20 @@ $lab = '.\00-setup-and-tooling\04-apis-and-keys'
 - Both clients returned `Urgent` and `end_turn` with 12 input and 2 output tokens per simulated request. Deliberate failure cases returned 400, 401, 403 and 429. A one-token budget produced `Urg` with `max_tokens`. The router sent that result to manual review.
 - A rejected request initially caused an intermittent connection abort on Windows. Reading the bounded body before returning an authentication error fixed the issue. Configuration errors omit submitted values. Git ignores `.env` and allows the dummy `.env.example`.
 - The application, all 14 [tests](00-setup-and-tooling/04-apis-and-keys/tests/test_api.py) and the dependency check passed with exit code 0. No external model requests were made.
+
+### [00/05 · Jupyter Notebooks](00-setup-and-tooling/05-jupyter-notebooks/README.md)
+
+```powershell
+$lab = '.\00-setup-and-tooling\05-jupyter-notebooks'
+& $python -B "$lab\main.py"
+& $python -m pip install -r "$lab\requirements.txt"
+& $python -B -m unittest discover -s $lab -v
+& $python -m pip check
+```
+
+- Reviewed the course page, phase instructions, lesson text, Python reference and troubleshooting template. The reference lesson contains no tests. The local lab uses the five scores from the Git example and a new [CSV](00-setup-and-tooling/05-jupyter-notebooks/tickets.csv).
+- Installed JupyterLab, the Python kernel and plotting packages in the project environment. The loopback JupyterLab page and notebook endpoint both returned HTTP 200. The server shut down with exit code 0.
+- Executed all 14 code cells in the [notebook](00-setup-and-tooling/05-jupyter-notebooks/ticket_routing.ipynb) from a fresh kernel. The HTML table and [inline chart](00-setup-and-tooling/05-jupyter-notebooks/outputs/thresholds.png) rendered. The script and notebook returned counts of 4, 2 and 1 at thresholds 0.50, 0.70 and 0.90.
+- A separate kernel replayed A → B → D → C and printed 2 at 0.90. Recomputing B or calling `queue_report` returned the correct count of 1. This distinguishes stored output, live state and reproducible source.
+- At 100,000 scores the benchmark counted 40,000 qualifying entries with each implementation. Python averaged 2.90 ms per loop and NumPy 18.9 µs in one run. The array payload occupied 800,000 bytes.
+- The script, 9 [unit tests](00-setup-and-tooling/05-jupyter-notebooks/tests/test_main.py), 2 [kernel tests](00-setup-and-tooling/05-jupyter-notebooks/tests/test_notebook.py) and dependency check passed with exit code 0. No cloud resources were used.

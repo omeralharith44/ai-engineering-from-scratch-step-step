@@ -168,4 +168,4 @@ Use the [SDK documentation](https://github.com/anthropics/anthropic-sdk-python) 
 
 A Spring Boot service can keep ticket ownership and queue updates in Java. A Python adapter can send a minimal, redacted ticket description to an approved model and return a validated label. Log request identifiers, latency, status, stop reason and usage. Keep credentials and raw tickets out of logs. Measure classification quality separately on labeled tickets.
 
-[Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/apis-and-keys) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/04-apis-and-keys) · **Next** · 05 · Jupyter Notebooks
+[Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/apis-and-keys) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/04-apis-and-keys) · **Next** · [05 · Jupyter Notebooks](../05-jupyter-notebooks/README.md)
