@@ -1,0 +1,18 @@
+[project]
+name = "ticket-environments"
+version = "0.1.0"
+description = "Compare the same ticket filter across isolated NumPy versions."
+requires-python = ">=3.12,<3.15"
+dependencies = ["numpy>=2.3.5,<2.6"]
+
+[project.optional-dependencies]
+legacy = ["numpy==2.3.5"]
+modern = ["numpy==2.5.5"]
+training = ["torch==2.15.0"]
+llm = ["anthropic==2.20.0"]
+
+[tool.uv]
+package = false
+conflicts = [
+    [{ extra = "legacy" }, { extra = "modern" }],
+]

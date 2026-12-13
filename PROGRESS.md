@@ -1,18 +1,18 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/05-jupyter-notebooks/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/06-python-environments/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 5 of 13 labs complete. Overall progress is 5 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 6 of 13 labs complete. Overall progress is 6 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 05 · Jupyter Notebooks. The last experiment verified a fresh run, reproduced a stale count and compared two counting implementations.
-- **Next** · 06 · Python Environments. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/06-python-environments) and the corresponding course page.
-- **Verification** · 59 automated tests have passed across the five labs, including 11 in the notebook lab. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU and live provider paths remain untested.
+- **Current** · 06 · Python Environments. Two isolated interpreters verified an API migration against the same five tickets.
+- **Next** · 07 · Docker for AI. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/07-docker-for-ai) and the corresponding course page.
+- **Verification** · 70 automated tests have passed across the six labs, including 11 in the environment lab. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU and live provider paths remain untested.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 06–08 | Python Environments, Docker for AI, Editor Setup |
+| 07–08 | Docker for AI, Editor Setup |
 | 09–13 | Data Management, Terminal & Shell, Linux for AI, Debugging & Profiling, Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
@@ -98,3 +98,19 @@ $lab = '.\00-setup-and-tooling\05-jupyter-notebooks'
 - A separate kernel replayed A → B → D → C and printed 2 at 0.90. Recomputing B or calling `queue_report` returned the correct count of 1. This distinguishes stored output, live state and reproducible source.
 - At 100,000 scores the benchmark counted 40,000 qualifying entries with each implementation. Python averaged 2.90 ms per loop and NumPy 18.9 µs in one run. The array payload occupied 800,000 bytes.
 - The script, 9 [unit tests](00-setup-and-tooling/05-jupyter-notebooks/tests/test_main.py), 2 [kernel tests](00-setup-and-tooling/05-jupyter-notebooks/tests/test_notebook.py) and dependency check passed with exit code 0. No cloud resources were used.
+
+### [00/06 · Python Environments](00-setup-and-tooling/06-python-environments/README.md)
+
+```powershell
+$lab = '.\00-setup-and-tooling\06-python-environments'
+& "$lab\setup.ps1"
+& $python -B "$lab\main.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -m pip check
+```
+
+- Reviewed the course page, lesson text, phase instructions and reference shell script. The reference contains no tests or outputs for this lesson. Adapted its setup to PowerShell to keep the upstream checkout read-only. All package installations stayed inside project virtual environments.
+- Installed uv 0.13.15 and scikit-learn 1.10.0 in the project environment. Verified imports of NumPy, Matplotlib, pandas, scikit-learn, Jupyter Core, PyTorch and the Anthropic SDK. A 3 × 3 identity product passed and the CPU tensor calculation returned 14. CUDA remained unavailable.
+- Compiled [legacy.lock](00-setup-and-tooling/06-python-environments/legacy.lock) and [modern.lock](00-setup-and-tooling/06-python-environments/modern.lock) from [pyproject.toml](00-setup-and-tooling/06-python-environments/pyproject.toml) with `uv pip compile` and SHA-256 hashes. Both isolated environments use Python 3.14.7. The project retained NumPy 2.5.5.
+- Requesting both exact pins in a single pip dry run produced the expected `ResolutionImpossible` and exit code 1. The same [probe](00-setup-and-tooling/06-python-environments/probe.py) observed `DeprecationWarning` for `np.in1d` on NumPy 2.3.5 and `AttributeError` on 2.5.5. Both versions selected T4 and T5 using `np.isin`.
+- Initial and repeat setup, comparison, all 11 [tests](00-setup-and-tooling/06-python-environments/tests/test_environments.py) and dependency checks for all three environments passed with exit code 0. Both lesson environments are ignored by Git. The last step connected import paths, lockfiles and behavior checks to safe upgrades.

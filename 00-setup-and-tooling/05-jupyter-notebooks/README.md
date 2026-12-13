@@ -142,4 +142,4 @@ A support manager can use this sweep to estimate how much work reaches the urgen
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/jupyter-notebooks) · [Reference files](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/05-jupyter-notebooks) · [JupyterLab commands](https://jupyterlab.readthedocs.io/en/stable/user/commands.html) · [IPython magics](https://ipython.readthedocs.io/en/stable/interactive/magics.html) · [NBClient](https://nbclient.readthedocs.io/en/latest/client.html)
 
-[Previous · APIs & Keys](../04-apis-and-keys/README.md) · **Next** · 06 · Python Environments
+[Previous · APIs & Keys](../04-apis-and-keys/README.md) · **Next** · [06 · Python Environments](../06-python-environments/README.md)

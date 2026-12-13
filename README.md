@@ -1,6 +1,6 @@
 # AI Engineering from Scratch
 
-Hands-on Python labs for building and testing AI systems. A support-ticket example connects environment checks, Git experiments, hardware benchmarks, API calls and notebook experiments.
+Hands-on Python labs for building and testing AI systems. A support-ticket example connects environment checks, Git experiments, hardware benchmarks, API calls, notebook experiments and isolated Python environments.
 
 [Curriculum](ROADMAP.md) · [Lab results](PROGRESS.md) · [Project guidelines](AGENTS.md)
 
@@ -13,6 +13,7 @@ Hands-on Python labs for building and testing AI systems. A support-ticket examp
 | [03 · GPU Setup & Cloud](00-setup-and-tooling/03-gpu-setup-and-cloud/README.md) | Measure the cost of matrix multiplication, including data transfers. |
 | [04 · APIs & Keys](00-setup-and-tooling/04-apis-and-keys/README.md) | Compare raw HTTP and an SDK, then catch a truncated reply that arrived with HTTP 200. |
 | [05 · Jupyter Notebooks](00-setup-and-tooling/05-jupyter-notebooks/README.md) | Reproduce a stale ticket count, inspect an inline plot and compare Python with NumPy. |
+| [06 · Python Environments](00-setup-and-tooling/06-python-environments/README.md) | Run one ticket filter with two NumPy versions, reproduce an API removal and verify the replacement. |
 
 ## Quick start
 
