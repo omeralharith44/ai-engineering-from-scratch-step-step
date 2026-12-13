@@ -8,7 +8,7 @@
 
 Imagine a Java service sending sales data to a Python component that predicts demand. The component runs in the editor. When you start it from PowerShell, it stops at `import numpy` before any data reaches the model.
 
-We reproduced this failure on Omar's machine. We ran [the same file](examples/import_probe.py) twice from the same directory, changing only the interpreter path.
+To reproduce the failure, we ran [the same file](examples/import_probe.py) twice from the same directory, changing only the interpreter path.
 
 | Interpreter | Version | Observed result | Exit code |
 |---|---|---|---|
@@ -34,7 +34,7 @@ Use these layers to narrow down failures. Python loads installed modules directl
 
 ## 3 · Under the Hood | From PowerShell to an imported module
 
-1. PowerShell resolves `python` using available commands and `PATH`. The WindowsApps alias failed in this session. We used the installed interpreter's full path and created the project environment with Python's built-in `venv` module.
+1. PowerShell resolves `python` using available commands and `PATH`. If a WindowsApps alias selects the wrong interpreter, use the full path to an installed Python executable with the built-in `venv` module.
 2. Running `.\.venv\Scripts\python.exe` directly selects the project interpreter. `sys.executable` shows the executable running the process. No system PATH or execution policy changes were needed.
 3. Python found `.venv\pyvenv.cfg`. The base installation appears in `sys.base_prefix` and the active environment appears in `sys.prefix`. Different values indicate a virtual environment. Our check also compares the active path with this project's `.venv` to catch another project's interpreter.
 4. The configuration contains `include-system-site-packages = false`. During startup, `site` adds the environment's package directory to the search path. The environment shares the base standard library while isolating third-party packages by default.
@@ -100,12 +100,11 @@ With `--compare`, the program also asks NumPy and PyTorch to compute the same re
 - `git_version` runs `git --version`. The flag `check=True` turns a nonzero exit into an exception and `timeout=5` limits the wait to five seconds. This resembles launching an external tool with Java's `ProcessBuilder`.
 - The guard `if __name__ == "__main__"` lets tests import functions without starting the command-line checks. `raise SystemExit(main())` returns the exit code to PowerShell. This program uses 0 for success and 1 for a failed check.
 
-## 8 · Execution | Local run on 12 December 2026
+## 8 · Execution | Local run
 
-We ran these PowerShell commands from the learning project root on Windows.
+We ran these PowerShell commands from the project root on Windows.
 
 ```powershell
-Set-Location -LiteralPath 'C:\Learning\ai-engineering-from-scratch-step-step'
 $python = '.\.venv\Scripts\python.exe'
 $lesson = '00-setup-and-tooling\01-dev-environment'
 & $python "$lesson\main.py"
@@ -114,10 +113,10 @@ $lesson = '00-setup-and-tooling\01-dev-environment'
 & $python -m pip check
 ```
 
-The comparison, tests and dependency check all exited with code 0. The following excerpt records the observed output.
+The comparison, tests and dependency check all exited with code 0. This excerpt abbreviates the machine-specific path.
 
 ```text
-Python 3.14.7 | C:\Learning\ai-engineering-from-scratch-step-step\.venv\Scripts\python.exe
+Python 3.14.7 | .\.venv\Scripts\python.exe
 [PASS] Project .venv
 [PASS] git version 2.55.0.windows.4
 Python self_dot(1, 2, 3) -> 14
@@ -134,21 +133,21 @@ The [tests](tests/test_main.py) cover zeros, negative values, empty lists, large
 
 ### Reproduce the interpreter experiment
 
-Use the same working directory and variables as above. The base interpreter intentionally exited with code 1 because it could not import NumPy at the time of the experiment. The project interpreter exited with code 0.
+Use the variables above. Derive the base interpreter from the virtual environment. In this example the base interpreter exited with 1 because NumPy was absent, while the project interpreter exited with 0. Both can succeed if both environments have NumPy installed.
 
 ```powershell
-$basePython = 'C:\Users\omera\AppData\Roaming\uv\python\cpython-3.14.7-windows-x86_64-none\python.exe'
+$basePython = & $python -c "import sys; from pathlib import Path; print(Path(sys.base_prefix) / 'python.exe')"
 & $basePython -B "$lesson\examples\import_probe.py"
 & $python "$lesson\examples\import_probe.py"
 ```
 
 ### Run the course preflight
 
-After reviewing the reference code, we ran it from the reference root using the learning project's interpreter. The flag `-B` prevents bytecode writes and `-I` enables isolated mode. We ran the default beginner checks and then included the optional checks with `--show-later`.
+This optional check assumes the official repository is a sibling directory named `ai-engineering-from-scratch`. Run its reviewed preflight from the reference root with the project's interpreter. The flag `-B` prevents bytecode writes and `-I` enables isolated mode. We ran the default beginner checks and then included the optional checks with `--show-later`.
 
 ```powershell
-$python = 'C:\Learning\ai-engineering-from-scratch-step-step\.venv\Scripts\python.exe'
-Push-Location -LiteralPath 'C:\Learning\ai-engineering-from-scratch'
+$python = (Resolve-Path -LiteralPath '.\.venv\Scripts\python.exe').Path
+Push-Location -LiteralPath '..\ai-engineering-from-scratch'
 try {
     & $python -B -I 'phases\00-setup-and-tooling\01-dev-environment\code\verify.py' --route beginner
     & $python -B -I 'phases\00-setup-and-tooling\01-dev-environment\code\verify.py' --route beginner --show-later
@@ -172,10 +171,10 @@ The official route requires Python 3.11+ and Git. Our local check also requires 
 - NumPy used an `int64` array and `np.dot`. PyTorch used a tensor, a numerical container with a shape, data type and execution device. We selected `float32`, called `torch.dot` and extracted the scalar with `.item()`. That explains the display value `14.0`. This example is exactly representable. General floating-point workloads need appropriate tolerances. Fixed-width integers such as `int64` also have size limits, while Python integers can grow.
 - `torch.cuda.is_available()` returned `False` and the installed PyTorch build reported `+cpu`. This describes the current software configuration. Lesson 03 checks the physical hardware separately.
 - [requirements.txt](requirements.txt) pins the two direct dependencies. A production build should also lock transitive dependencies for the target platform, document Python and PyTorch builds, install from scratch in CI, and run a small numerical check on the target device type. `pip check` verifies declared dependency compatibility. The tensor operation tests actual execution.
-- Requiring a specific `.venv` path suits this learning project. A container or managed service may use a different layout. Check the deployed interpreter, package versions and a representative operation there. Git is useful during development and may be absent from the final service image.
+- Requiring a specific `.venv` path suits this project. A container or managed service may use a different layout. Check the deployed interpreter, package versions and a representative operation there. Git is useful during development and may be absent from the final service image.
 
 ## 10 · Real World Applications | A Python service behind a Java backend
 
 A Java backend might call a Python service to classify support tickets. Before accepting traffic, the service can load its model, run a fixed input and check the shape and values of the output. Missing dependencies then surface during startup. If readiness passes but classification quality remains poor, investigate the data, model and evaluation process.
 
-**Checkpoint** — Lesson 01's beginner setup is complete. The next lesson is [02 · Git & Collaboration](../02-git-and-collaboration/). There is no lesson assignment or exam.
+**Next** · [02 · Git & Collaboration](../02-git-and-collaboration/README.md)

@@ -1,0 +1,39 @@
+# AI Engineering from Scratch
+
+Hands-on Python labs for building and testing AI systems. A support-ticket example connects environment checks, Git experiments, hardware benchmarks and API calls.
+
+[Curriculum](ROADMAP.md) · [Lab results](PROGRESS.md) · [Project guidelines](AGENTS.md)
+
+## Setup & Tooling
+
+| Lab | What the program demonstrates |
+|---|---|
+| [01 · Dev Environment](00-setup-and-tooling/01-dev-environment/README.md) | Check the interpreter and compare one calculation across Python, NumPy and PyTorch. |
+| [02 · Git & Collaboration](00-setup-and-tooling/02-git-and-collaboration/README.md) | Stage two different thresholds and review a change using three local Git repositories. |
+| [03 · GPU Setup & Cloud](00-setup-and-tooling/03-gpu-setup-and-cloud/README.md) | Measure the cost of matrix multiplication, including data transfers. |
+| [04 · APIs & Keys](00-setup-and-tooling/04-apis-and-keys/README.md) | Compare raw HTTP and an SDK, then catch a truncated reply that arrived with HTTP 200. |
+
+## Quick start
+
+Use PowerShell from the repository root on Windows with Git and Python 3.11 or newer. The examples below use the Windows Python launcher to create a virtual environment if one does not exist. A full path to an installed Python executable also works.
+
+```powershell
+if (-not (Test-Path '.\.venv\Scripts\python.exe')) { py -3 -m venv .venv }
+$python = '.\.venv\Scripts\python.exe'
+& $python .\00-setup-and-tooling\01-dev-environment\main.py
+```
+
+The API lab runs independently of the GPU and numerical packages. Package installation requires access to a package index. The lab itself runs on the loopback interface with synthetic inputs and a temporary key.
+
+```powershell
+$lab = '.\00-setup-and-tooling\04-apis-and-keys'
+& $python -m pip install -r "$lab\requirements.txt"
+& $python -B "$lab\main.py"
+& $python -B -m unittest discover -s $lab -v
+```
+
+Each lab documents its own dependencies, test commands and expected results. Keep virtual environments, credentials, generated Git repositories and model checkpoints out of version control.
+
+## Curriculum sources
+
+The lab sequence follows [AI Engineering from Scratch](https://aiengineeringfromscratch.com/) and its [reference repository](https://github.com/rohitg00/ai-engineering-from-scratch). The [roadmap](ROADMAP.md) links each topic to the reference revision used for the course order.

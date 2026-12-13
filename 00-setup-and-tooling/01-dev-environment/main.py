@@ -1,4 +1,4 @@
-"""Check Omar's project interpreter and verify one small calculation.
+"""Check the project interpreter and verify one small calculation.
 
 Course reference: phases/00-setup-and-tooling/01-dev-environment/docs/en.md
 The default path uses only Python's standard library.

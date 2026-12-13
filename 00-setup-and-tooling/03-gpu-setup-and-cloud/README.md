@@ -2,7 +2,7 @@
 
 [Roadmap](../../ROADMAP.md#phase-00) · [Progress](../../PROGRESS.md) · [Program](main.py) · [Tests](tests/test_compute.py) · [Colab notebook](colab_gpu.ipynb)
 
-**Local findings on 13 December 2026** — Omar's machine has an integrated Intel Iris Xe GPU. It ran matrix multiplication through OpenCL. The installed PyTorch build uses the CPU. In this experiment, PyTorch on the CPU had the shorter end-to-end time at all three matrix sizes.
+**Benchmark overview** — An integrated Intel Iris Xe GPU ran matrix multiplication through OpenCL. The installed PyTorch build uses the CPU. In this experiment, PyTorch on the CPU had the shorter end-to-end time at all three matrix sizes.
 
 We followed the [official lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/gpu-setup-and-cloud) and [repository files](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/03-gpu-setup-and-cloud). We reviewed `docs/en.md` and `code/gpu_check.py`. The reference lesson has no dedicated tests or outputs directories. We added an OpenCL path to measure the Intel GPU directly.
 
@@ -111,7 +111,7 @@ for row in left:
     result.append(output_row)
 ```
 
-In [matmul.cl](matmul.cl), we specialized the teaching kernel for square matrices. OpenCL distributes rows and columns across work-items. Each work-item retains the inner loop over `k`.
+In [matmul.cl](matmul.cl), we specialized the example kernel for square matrices. OpenCL distributes rows and columns across work-items. Each work-item retains the inner loop over `k`.
 
 ## 7 · Code Explanation | How the program locates a cell
 
@@ -123,7 +123,7 @@ In [matmul.cl](matmul.cl), we specialized the teaching kernel for square matrice
 
 ## 8 · Execution | Observed results
 
-We used PowerShell from `C:\Learning\ai-engineering-from-scratch-step-step`. We installed `PyOpenCL 2026.1.5` and its dependencies in `.venv` while keeping the existing NumPy and PyTorch versions. See the [dependency versions](requirements.txt).
+Run these PowerShell commands from the project root. The optional GPU path requires PyOpenCL and a compatible OpenCL driver. See the [dependency versions](requirements.txt).
 
 ```powershell
 $lesson = '.\00-setup-and-tooling\03-gpu-setup-and-cloud'
@@ -144,13 +144,13 @@ The manual example produced `[[19, 22], [43, 50]]` and matched PyTorch. The tabl
 
 At size 128, GPU computation alone was faster, but the full round trip took longer. At size 1024, even the kernel took longer than PyTorch's optimized CPU implementation. The calculation `25.435 ÷ 11.921 ≈ 2.13` shows that the complete OpenCL path took about 2.13 times as long in this run. The ratio applies to these two implementations and inputs. Other hardware and model training workloads need their own measurements.
 
-The course utility `gpu_check.py` exited with code 0 after finding neither CUDA nor MPS. We ran it from the learning project root using the project interpreter with `-I -B`. We also ran the course page's CPU calculation twice on random `5000 × 5000` inputs. The runs took 1.202 and 1.178 seconds. We recorded no CUDA time for that experiment.
+The course utility `gpu_check.py` exited with code 0 after finding neither CUDA nor MPS. We ran it from the project root using the project interpreter with `-I -B`. We also ran the course page's CPU calculation twice on random `5000 × 5000` inputs. The runs took 1.202 and 1.178 seconds. We recorded no CUDA time for that experiment.
 
 **Verification** — All 12 [tests](tests/test_compute.py) passed without skips. They include a real GPU comparison against the manual Python implementation at size 13, incompatible dimensions, reserved memory and warm-up exclusion. The application, tests and `pip check` exited with code 0.
 
 ## 9 · Production Approach | Available hardware and execution cost
 
-- Continue local PyTorch lessons on the CPU. In production, measure representative inputs at realistic sizes. Compare complete request latency and throughput. Optimized matrix libraries can reuse data and exploit hardware more effectively than this teaching kernel. Keeping data on the GPU across several operations can avoid repeated transfers.
+- Continue local PyTorch lessons on the CPU. In production, measure representative inputs at realistic sizes. Compare complete request latency and throughput. Optimized matrix libraries can reuse data and exploit hardware more effectively than this example kernel. Keeping data on the GPU across several operations can avoid repeated transfers.
 - On compatible NVIDIA hardware, check `nvidia-smi` and CUDA support in the PyTorch build, place inputs on the same device and execute a real operation. The [PyTorch installation selector](https://pytorch.org/get-started/locally/) depends on the target platform. We left the local drivers unchanged and did not install CUDA.
 - The [Colab notebook](colab_gpu.ipynb) uses synthetic inputs without Drive access or API keys. In [Google Colab](https://colab.research.google.com/), use `Runtime → Change runtime type → GPU` or select `T4` if available on the free tier. The notebook checks the device and compares CPU and CUDA within the same session when supported. [GPU availability, type and usage limits vary](https://research.google.com/colaboratory/faq.html). We executed the code cells locally on the CPU only. We did not upload the notebook or start cloud resources.
 - For longer training runs later in the course, compare available memory, task duration, cost and data sensitivity before choosing a cloud GPU. Save checkpoints in suitable storage and release resources after the task.
@@ -159,4 +159,4 @@ The course utility `gpu_check.py` exited with code 0 after finding neither CUDA 
 
 If Spring Boot sends a single ticket to a Python service and waits for an urgency score, transfers and synchronization may dominate the response time. For thousands of tickets, try grouping inputs into batches. Measure tickets per second alongside waiting time. Choose a device using the measurements for each workload.
 
-**Checkpoint** — The local work for Lesson 03 is complete. Continue with [04 · APIs & Keys](../04-apis-and-keys/).
+**Next** · [04 · APIs & Keys](../04-apis-and-keys/README.md)

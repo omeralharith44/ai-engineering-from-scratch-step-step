@@ -48,7 +48,7 @@ We inspected commit `7e7df50` in the completed run using `git cat-file` and `git
 | Commit | Points to a tree and records parents, identity, message and time | `7e7df50` has parent `511336a` |
 | Branch | A movable name pointing to a commit | `my-progress` points to `7e7df50` |
 
-The blob for `.gitignore` remained `dd5e924` across the change. Git reused the unchanged content. Creating a branch only requires a new reference to a commit. In our session `HEAD` pointed to the current branch name. See [Git's guide to branches and objects](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
+The blob for `.gitignore` remained `dd5e924` across the change. Git reused the unchanged content. Creating a branch only requires a new reference to a commit. In the example `HEAD` pointed to the current branch name. See [Git's guide to branches and objects](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
 ## 4 · Mathematics | The effect of changing one number
 
@@ -123,9 +123,9 @@ The helper `git(folder, *args)` resembles Java's `ProcessBuilder`. It passes eac
 
 The function `read_threshold` builds a reference such as `HEAD:threshold.txt`. Passing an empty revision produces `:threshold.txt`, which reads the index. A normal file read using `Path.read_text` retrieves the version on disk.
 
-## 8 · Execution | Local run on 13 December 2026
+## 8 · Execution | Local run
 
-We ran the following PowerShell commands from the learning project root.
+We ran the following PowerShell commands from the project root.
 
 ```powershell
 $lesson = '.\00-setup-and-tooling\02-git-and-collaboration'
@@ -146,33 +146,33 @@ After fetch: main=0.50, origin/my-progress=0.70
 After pull: main=0.70
 ```
 
-All ten tests passed with exit code 0. They cover equality at the threshold, invalid values, rejection of an unexpected proposal, history comparisons and ignored files. The first local transfer exited with code 128 because the restricted session prevented Git for Windows from starting a subprocess. The retry succeeded with permission for local execution. No connection to GitHub was needed.
+All ten tests passed with exit code 0. They cover equality at the threshold, invalid values, rejection of an unexpected proposal, history comparisons and ignored files.
 
-### Two saved experiments
+### Inspect a local run
 
-- [Before the commit](runs/team-9y8z928p/author/) preserves the first attempt's working copy at the intentional `MM` state. The uncommitted edit is part of the lesson.
-- [After the merge](runs/team-ru7nb99c/author/) contains the author's completed run alongside the [reviewer's copy](runs/team-ru7nb99c/reviewer/) and the shared repository. New runs may generate different directory names and commit IDs.
-
-We used these read-only commands from the learning project root to inspect both working copies.
+Each run prints its own lab directory. The generated repositories are ignored by Git. To inspect the most recent completed run from the project root, use the following read-only commands.
 
 ```powershell
-$paused = '.\00-setup-and-tooling\02-git-and-collaboration\runs\team-9y8z928p\author'
-$authorPath = '.\00-setup-and-tooling\02-git-and-collaboration\runs\team-ru7nb99c\author'
-git -C $paused status --short
-git -C $paused diff --cached -- threshold.txt
-git -C $paused diff -- threshold.txt
+$runs = '.\00-setup-and-tooling\02-git-and-collaboration\runs'
+$lab = Get-ChildItem -LiteralPath $runs -Directory -Filter 'team-*' |
+    Where-Object { Test-Path -LiteralPath (Join-Path $_.FullName 'reviewer\.git') } |
+    Sort-Object LastWriteTime -Descending | Select-Object -First 1
+if (-not $lab) { throw 'Run the lab first.' }
+$authorPath = Join-Path $lab.FullName 'author'
 git -C $authorPath log --oneline --graph --all --decorate
 git -C $authorPath show main:threshold.txt
 git -C $authorPath show experiment/strict:threshold.txt
 git -C $authorPath check-ignore -v demo.pt demo.pth demo.safetensors demo.ckpt
 ```
 
-The output of `git diff --cached` showed the change from `0.50` to `0.70`. The output of `git diff` showed the change from `0.70` to `0.90`. In the completed run both branch values matched the diagram.
+To see both differences before the commit, pause `stage_experiment` after the second edit in a debugger. In the author's directory, `git status --short` shows `MM threshold.txt`. Run `git diff --cached -- threshold.txt` to see the staged change from `0.50` to `0.70` and `git diff -- threshold.txt` for the working change from `0.70` to `0.90`. The completed run preserves both values on separate branches.
 
-We also inspected the course repository's history with read-only commands.
+### Inspect the course history
+
+These optional read-only commands assume the official repository is a sibling of the project directory.
 
 ```powershell
-$ref = 'C:\Learning\ai-engineering-from-scratch'
+$ref = '..\ai-engineering-from-scratch'
 git --no-optional-locks -C $ref --no-pager log --oneline -6 -- phases/00-setup-and-tooling
 git --no-optional-locks -C $ref --no-pager show --stat --format="%h %s" 2b62eda33 -- phases/00-setup-and-tooling/02-git-and-collaboration
 ```
@@ -181,7 +181,7 @@ Commit `2b62eda33` introduced the lesson in 99 lines. Commit `e6014b07f` added e
 
 ## 9 · Production Approach | What belongs in the repository?
 
-We extended the [learning project's root ignore file](../../.gitignore) while retaining its existing rules. We checked four empty sample files in the lab. They appeared with `!!` under `git status --ignored` and stayed out of the reviewer's copy.
+We extended the [project's root ignore file](../../.gitignore) while retaining its existing rules. We checked four empty sample files in the lab. They appeared with `!!` under `git status --ignored` and stayed out of the reviewer's copy.
 
 ```gitignore
 *.pt
@@ -198,4 +198,4 @@ In a production team, the reviewer inspects code changes and evaluation results 
 
 If the support team sees a shift in urgent-ticket volume after deployment, check the Java service version, Python code revision, model version, effective runtime threshold and evaluation dataset version. The same commit can run with different external settings. Record the configuration actually used for each experiment.
 
-**Checkpoint** — Lesson 02 is complete. Continue with [03 · GPU Setup & Cloud](../03-gpu-setup-and-cloud/).
+**Next** · [03 · GPU Setup & Cloud](../03-gpu-setup-and-cloud/README.md)
