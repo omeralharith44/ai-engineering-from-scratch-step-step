@@ -1,0 +1,5 @@
+# Tested on Windows x64. The installed torch build is 2.15.0+cpu.
+numpy==2.5.5
+torch==2.15.0
+# For --opencl only. A working OpenCL GPU driver is also required.
+pyopencl==2026.1.5

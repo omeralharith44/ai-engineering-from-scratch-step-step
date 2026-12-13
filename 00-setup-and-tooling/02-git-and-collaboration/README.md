@@ -1,76 +1,76 @@
 # Phase 00 · Lesson 02 | Git & Collaboration
 
-[خريطة التعلّم](../../ROADMAP.md#phase-00) · [الدرس السابق](../01-dev-environment/README.md) · [التطبيق](main.py) · [الاختبارات](tests/test_lab.py) · [سجل التقدّم](../../PROGRESS.md)
+[Roadmap](../../ROADMAP.md#phase-00) · [Previous lesson](../01-dev-environment/README.md) · [Application](main.py) · [Tests](tests/test_lab.py) · [Progress](../../PROGRESS.md)
 
-**الفكرة الأساسية** ممكن ملف واحد يكون عنده ثلاث نسخ مختلفة في نفس اللحظة. عشان تعرف زميلك حيستلم شنو، اتتبّع النسخة اللي جهّزتها، والـCommit اللي سجّلتها فيه، والفرع اللي شاركته.
+**Key idea** — One file can have three different versions at the same time. To determine what a teammate will receive, follow the content you staged, the commit that captured it and the branch you shared.
 
-اعتمدنا [صفحة الدرس](https://aiengineeringfromscratch.com/learn/setup-and-tooling/git-and-collaboration) و[المرجع المحلي المطابق لنسخة الكورس](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/02-git-and-collaboration/docs/en.md). ده درس Learn. المرجع فيه أوامر Git وشرح. كتبنا تطبيق Python خاص بينا بيشغّل Git الحقيقي على الجهاز.
+This lesson follows the [course page](https://aiengineeringfromscratch.com/learn/setup-and-tooling/git-and-collaboration) and the [reference lesson at the local revision](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/02-git-and-collaboration/docs/en.md). The course labels this a Learn lesson and supplies Git commands and explanations. We wrote a Python lab that runs real Git commands locally.
 
-## 1 · The Problem | ليه نتائج الفريق اختلفت؟
+## 1 · The Problem | Why did the team get different results?
 
-يا عمر، تخيّل عندك Java Backend بيوزّع تذاكر الدعم الفني. خدمة Python بترجع لكل تذكرة درجة استعجال بين صفر وواحد. لو الدرجة وصلت للحدّ الفاصل `threshold` أو عدّته، التذكرة بتدخل صف المستعجل.
+Imagine a Java backend routing support tickets. A Python service assigns each ticket an urgency score between zero and one. Any score at or above a configured `threshold` sends the ticket to the urgent queue.
 
-إنت جرّبت إعداد وطلعت ليك تذكرة مستعجلة واحدة. زميلك شغّل التجربة بنفس الدرجات وطلعت ليهو تذكرتين. في العادة بنفتّش في نسخة الموديل أو البيانات. المرّة دي الاختلاف كان في سطر واحد في `threshold.txt`. إنت شغّلت آخر تعديل عندك، وزميلك استلم التعديل اللي قبله.
+Your experiment flags one urgent ticket. A teammate runs the same scores and flags two. You might start by inspecting the model or data versions. In this case the difference was one line in `threshold.txt`. You ran the latest edit on disk, while your teammate received the earlier version.
 
-## 2 · The Concept | وين موجودة كل نسخة؟
+## 2 · The Concept | Where each version lives
 
-| المكان | المعنى العملي | كيف نشوفه في التجربة |
+| Location | What it holds | How to inspect it in the lab |
 |---|---|---|
-| Working Tree | الملف المحفوظ على القرص والبرنامج بيقرأ منه | `Get-Content threshold.txt` |
-| Staging Area أو Index | المحتوى المجهّز للـCommit الجاي | `git show :threshold.txt` |
-| Local Repository | تاريخ الـCommits في النسخة المحلية. `HEAD` بيوصلنا للـCommit الحالي | `git show HEAD:threshold.txt` |
-| Remote | مستودع تاني بنتبادل معاه التاريخ. اسم الاتصال عندنا `origin` | `git remote -v` |
+| Working tree | The file on disk that the application reads | `Get-Content threshold.txt` |
+| Staging area or index | The content prepared for the next ordinary commit | `git show :threshold.txt` |
+| Local repository | The local history of commits. `HEAD` leads to the current commit | `git show HEAD:threshold.txt` |
+| Remote | Another repository used to exchange history. Our connection is named `origin` | `git remote -v` |
 
-في IntelliJ لما تختار جزء من التعديلات وتخلّي الباقي لوقت تاني، الفكرة هي فصل محتوى تغيّر منطقي واحد. في Git تقدر تشوف الفاصل ده حتى داخل نفس الملف.
+In IntelliJ, selecting some edits for a commit while leaving others for later separates one logical change from the rest. Git lets you see that boundary even within a single file.
 
-**Git** هو نظام إدارة النسخ. **GitHub** خدمة لاستضافة المستودعات والتعاون. **Fork** بيعمل نسخة مرتبطة بالأصل على حساب في خدمة الاستضافة. **Clone** بيجيب نسخة محلية من مستودع وبيضبط اتصال `origin` عادةً. في درسنا أنشأنا `origin.git` كمستودع محلي مشترك من نوع `bare`، فيه تاريخ وفروع من غير ملفات عمل محرّرة. ما عملنا Fork على الإنترنت ولا نشرنا أي شيء.
+**Git** manages versions. **GitHub** hosts repositories and provides collaboration tools. A **fork** creates a related repository under an account on a hosting service. A **clone** creates a local copy and usually configures a remote named `origin`. We created `origin.git` as a local **bare repository**, which holds history and branches without an editable working tree. We did not create an online fork or publish any work.
 
-## 3 · Under The Hood | لحظة git add
+## 3 · Under the Hood | What happens at git add
 
-دي الخطوات الحصلت في نسخة المطوّر.
+The following sequence took place in the author's working copy.
 
-1. بدأنا بـ`main` وفيه `0.50`. أنشأنا فرع `my-progress` باستخدام `git switch -c my-progress`. ده يحقق الغرض نفسه من `git checkout -b my-progress` في الكورس.
-2. كتبنا `0.70` وشغّلنا `git add threshold.txt`. وقتها Git جهّز محتوى الملف في الـIndex.
-3. عدّلنا الملف تاني إلى `0.90` وحفظناه على القرص. ما كرّرنا `git add`.
-4. ظهر `MM threshold.txt`. أول `M` معناها الـIndex مختلف عن `HEAD`، والتانية معناها ملف العمل مختلف عن الـIndex.
-5. شغّلنا `git commit -m "Raise the review threshold to 0.70"`. الـCommit العادي هنا بيستخدم الـIndex، فحفظ `0.70`. بعدها ظهر ` M threshold.txt`. المسافة الأولى معناها ما في تغيير مجهّز، والـ`M` الباقية بتقول إنّ تعديل `0.90` لسه في الملف.
+1. We started on `main` with `0.50`. We created `my-progress` using `git switch -c my-progress`, equivalent here to the course's `git checkout -b my-progress`.
+2. We wrote `0.70` and ran `git add threshold.txt`. Git staged the file content as it existed at that moment.
+3. We changed the file on disk to `0.90` and saved it without running `git add` again.
+4. Git reported `MM threshold.txt`. The first `M` means the index differs from `HEAD`. The second means the working file differs from the index.
+5. We ran `git commit -m "Raise the review threshold to 0.70"`. This ordinary commit recorded `0.70` from the index. The status then showed ` M threshold.txt`. The leading space indicates no staged change. The remaining `M` identifies the unstaged edit to `0.90`.
 
-[توثيق git add](https://git-scm.com/docs/git-add) بيشرح كيف الـIndex بيحتفظ بالمحتوى لحظة الإضافة. في التجربة استخدمنا `commit` العادي من غير `-a` ومن غير تحديد مسار في أمر الـCommit.
+The [git add documentation](https://git-scm.com/docs/git-add) explains how the index captures content at staging time. Our commit command used neither `-a` nor a file path.
 
-### جوّة الـCommit
+### Inside a commit
 
-في التجربة الكاملة فحصنا الـCommit `7e7df50` بأوامر `git cat-file` و`git ls-tree`.
+We inspected commit `7e7df50` in the completed run using `git cat-file` and `git ls-tree`.
 
-| الكائن | دوره | نتيجة الفحص |
+| Object or reference | Purpose | Observed result |
 |---|---|---|
-| Blob | محتوى الملف | `ac37bbe` فيه `0.70` |
-| Tree | بيربط الأسماء بالكائنات وبنية المجلد | `b0abfc3` فيه `threshold.txt` و`.gitignore` |
-| Commit | بيشير للشجرة، وبسجّل الآباء والهوية والرسالة والتوقيت | `7e7df50` أبوه `511336a` |
-| Branch | اسم متحرّك بيشير لـCommit | `my-progress` بيشير لـ`7e7df50` |
+| Blob | Stores file content | `ac37bbe` contains `0.70` |
+| Tree | Maps names to objects and represents a directory | `b0abfc3` contains `threshold.txt` and `.gitignore` |
+| Commit | Points to a tree and records parents, identity, message and time | `7e7df50` has parent `511336a` |
+| Branch | A movable name pointing to a commit | `my-progress` points to `7e7df50` |
 
-قبل وبعد التعديل، الـBlob الخاص بـ`.gitignore` كان `dd5e924`. Git قدر يعيد استخدام نفس المحتوى. إنشاء فرع ما محتاج ينسخ ملفات المشروع كلها. `HEAD` في جلستنا بيشير لاسم الفرع الحالي. [شرح Git الرسمي للفروع والكائنات](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
+The blob for `.gitignore` remained `dd5e924` across the change. Git reused the unchanged content. Creating a branch only requires a new reference to a commit. In our session `HEAD` pointed to the current branch name. See [Git's guide to branches and objects](https://git-scm.com/book/en/v2/Git-Branching-Branches-in-a-Nutshell).
 
-## 4 · Mathematics | أثر تغيير رقم واحد
+## 4 · Mathematics | The effect of changing one number
 
-ما في رياضيات خاصة مطلوبة لفهم Git. استخدمنا خمس درجات مصطنعة ثابتة عشان نقدر نقيس أثر كل نسخة.
+We used five fixed synthetic scores to make each version's effect measurable.
 
 ```text
 0.20   0.55   0.68   0.70   0.93
 ```
 
-لو سمّينا درجة التذكرة `s` والحدّ `t`، فالشرط `s >= t` معناه الدرجة أكبر من أو تساوي الحد. بنحسب عدد المرّات البينجح فيها الشرط.
+Let `s` be the ticket score and `t` the threshold. The condition `s >= t` includes scores equal to the threshold. Count how many scores satisfy it.
 
-| القيمة وقت المقارنة | الدرجات المطابقة | عدد المستعجل |
+| Version before the commit | Matching scores | Urgent tickets |
 |---|---|---:|
-| `HEAD = 0.50` | 0.55، 0.68، 0.70، 0.93 | 4 من 5 |
-| `Index = 0.70` | 0.70، 0.93 | 2 من 5 |
-| `Working Tree = 0.90` | 0.93 | 1 من 5 |
+| `HEAD = 0.50` | 0.55, 0.68, 0.70, 0.93 | 4 of 5 |
+| `Index = 0.70` | 0.70, 0.93 | 2 of 5 |
+| `Working Tree = 0.90` | 0.93 | 1 of 5 |
 
-التذكرة البدرجتها `0.70` دخلت في الصف التاني لأنّنا استخدمنا `>=`. ما عندنا تصنيف صحيح مرجعي للتذاكر، عشان كده العدد براهو ما بكفي لتحديد أفضل إعداد.
+The ticket scoring exactly `0.70` qualifies in the second row because we used `>=`. We have no ground-truth labels, so the counts alone cannot establish which threshold is best.
 
-## 5 · Visualization | تاريخ التجربتين
+## 5 · Visualization | History of the two experiments
 
-الأسهم بتعرض تطوّر العمل من الأقدم للأحدث. داخل Git الـCommit نفسه بيحتفظ بمراجع للآباء.
+The arrows show how the work progressed from older to newer commits. Internally, a commit stores references to its parents.
 
 ```mermaid
 flowchart LR
@@ -80,33 +80,33 @@ flowchart LR
     B --> C["3706f2d · experiment/strict<br/>0.90 · author only"]
 ```
 
-بعد ما شاركنا `my-progress`، حفظنا تعديل `0.90` في `experiment/strict` محلياً. المراجع دمج `my-progress` فقط. الـMerge Commit عنده أبوين لأننا اخترنا `--no-ff` عشان خطوة الدمج تظهر في السجل حتى لو كان التقدّم المباشر ممكناً.
+After sharing `my-progress`, we saved the `0.90` edit on the local `experiment/strict` branch. The reviewer merged only `my-progress`. We chose `--no-ff` to make the merge visible as a commit with two parents even though a fast-forward was possible.
 
-## 6 · Build From Scratch | مستودعات حقيقية على الجهاز
+## 6 · Build From Scratch | Local repositories for a two-person team
 
-[البرنامج](main.py) بينشئ مجلداً جديداً تحت `runs/` لكل تشغيل. بنستخدم مكتبة Python القياسية وGit. ما محتاجين حزم جديدة.
+The [application](main.py) creates a fresh directory under `runs/` for each run. It requires Git and the Python standard library.
 
-| المجلد | الدور |
+| Directory | Role |
 |---|---|
-| `author/` | نسخة المطوّر، فيها الفرعين التجريبيين |
-| `origin.git/` | المستودع المشترك المحلي، فيه `main` و`my-progress` |
-| `reviewer/` | نسخة المراجع، أنشأناها بـ`git clone` |
+| `author/` | The developer's working copy, including both experimental branches |
+| `origin.git/` | The shared local repository holding `main` and `my-progress` |
+| `reviewer/` | The reviewer's working copy created with `git clone` |
 
-استخدمنا `git config --local` لهويات تجريبية داخل نسختي العمل. اسم وبريد الـCommit بيانات تعريف للمؤلف. صلاحية الكتابة في مستودع بعيد موضوع منفصل. ما غيّرنا الهوية العامة ولا هيّأنا مستودعاً في جذر مشروع التعلّم.
+We set sample identities in each working copy with `git config --local`. The name and email identify the commit author. Remote write permissions are managed separately. We left global settings untouched and kept initialization inside the lab.
 
-### تسلسل التعاون الفعلي
+### Collaboration sequence
 
-| أين | الأمر | النتيجة |
+| Participant | Command | Result |
 |---|---|---|
-| المطوّر | `git push -u origin my-progress` | شارك تاريخ الفرع لحد `0.70` وضبط الفرع المتتبَّع |
-| المراجع | `git fetch origin` | جاب التحديثات. `origin/my-progress` بقى `0.70`، و`main` عنده لسه `0.50` |
-| المراجع | `git merge --no-ff origin/my-progress -m "Merge reviewed threshold"` | سجّل الدمج في `main` بعد التحقّق من القيمة |
-| المراجع | `git push origin main` | حدّث `main` في المستودع المشترك المحلي |
-| المطوّر | `git pull --ff-only origin main` | جلب ودمج التحديث بالتقدّم المباشر إلى `581ba18` |
+| Author | `git push -u origin my-progress` | Shared the branch through the `0.70` commit and configured upstream tracking |
+| Reviewer | `git fetch origin` | Fetched updates. `origin/my-progress` held `0.70` while the reviewer's `main` stayed at `0.50` |
+| Reviewer | `git merge --no-ff origin/my-progress -m "Merge reviewed threshold"` | Recorded a merge on `main` after checking the proposed value |
+| Reviewer | `git push origin main` | Updated `main` in the shared local repository |
+| Author | `git pull --ff-only origin main` | Fetched and fast-forwarded the author's branch to `581ba18` |
 
-`origin/my-progress` مرجع محلي لآخر حالة جلبناها من الفرع البعيد. `fetch` بوحده ما بيعدّل ملفات العمل هنا. `pull` بيجلب وبعدين بيحاول يدمج التحديث في الفرع الحالي. `--ff-only` بيرفض لو التاريخ اتفرّع وبقى محتاج دمج إضافي. [توثيق pull](https://git-scm.com/docs/git-pull) و[توثيق merge](https://git-scm.com/docs/git-merge).
+The remote-tracking reference `origin/my-progress` represents the last known state of that branch. In this example `fetch` leaves the working files untouched. A `pull` fetches and then attempts to integrate the update into the current branch. The `--ff-only` option refuses an update when the histories have diverged and require additional integration. See the [pull](https://git-scm.com/docs/git-pull) and [merge](https://git-scm.com/docs/git-merge) documentation.
 
-## 7 · Code Explanation | كيف شغّلنا التجربة؟
+## 7 · Code Explanation | How the lab runs
 
 ```python
 def urgent_count(threshold: float) -> int:
@@ -115,17 +115,17 @@ def urgent_count(threshold: float) -> int:
     return sum(score >= threshold for score in SCORES)
 ```
 
-- المقارنة المتسلسلة بتتحقّق إنّ الحد داخل المجال. في Java بتكتب غالباً شرطين بينهم `&&`.
-- التعبير جوّة `sum` بيولّد نتيجة منطقية لكل تذكرة بالتتابع. Python بيحسب `True` بواحد و`False` بصفر هنا. في Java أقرب تعبير هو `scores.stream().filter(s -> s >= threshold).count()`.
-- لعدد `n` من التذاكر، الزمن `O(n)` والذاكرة الإضافية `O(1)`. ده يخص العدّ فقط. تكلفة أوامر Git بتعتمد على الملفات والكائنات المنقولة.
+- The chained comparison checks that the threshold lies in the allowed interval. In Java this would usually involve two comparisons joined by `&&`.
+- The generator inside `sum` produces one Boolean per ticket. In this sum, `True` contributes one and `False` contributes zero. The Java equivalent is close to `scores.stream().filter(s -> s >= threshold).count()`.
+- Counting `n` tickets takes `O(n)` time and `O(1)` extra space. Git operations have separate costs that depend on the files and objects involved.
 
-الدالة `git(folder, *args)` شبيهة باستخدام `ProcessBuilder` في Java. بتمرّر كل argument لوحده، و`cwd` بيحدّد المستودع للعملية دي. `check=True` بيوقف البرنامج لو فشل أمر Git، و`timeout=30` بيحدّد مهلة بالأثواني. قصرنا بروتوكول النقل على `file` لعمليات التجربة.
+The helper `git(folder, *args)` resembles Java's `ProcessBuilder`. It passes each argument separately. The `cwd` parameter selects the repository for that process. With `check=True` a failed command stops the run, while `timeout=30` sets a 30-second limit. We limited the lab's Git transport to the `file` protocol.
 
-الدالة `read_threshold` بتكوّن مرجع زي `HEAD:threshold.txt`. لما نمرّر نص فاضي بيطلع `:threshold.txt`، وده بيقرأ النسخة المجهّزة. قراءة الملف العادية بـ`Path.read_text` بتجيب النسخة الموجودة على القرص.
+The function `read_threshold` builds a reference such as `HEAD:threshold.txt`. Passing an empty revision produces `:threshold.txt`, which reads the index. A normal file read using `Path.read_text` retrieves the version on disk.
 
-## 8 · Execution | دليل التشغيل في 13 ديسمبر 2026
+## 8 · Execution | Local run on 13 December 2026
 
-شغّلنا من جذر مشروع التعلّم في PowerShell.
+We ran the following PowerShell commands from the learning project root.
 
 ```powershell
 $lesson = '.\00-setup-and-tooling\02-git-and-collaboration'
@@ -133,7 +133,7 @@ $lesson = '.\00-setup-and-tooling\02-git-and-collaboration'
 & .\.venv\Scripts\python.exe -m unittest discover -s $lesson -v
 ```
 
-التشغيل الكامل رجع `0`. الجزء الأساسي من الخرج كان كالتالي.
+The full run exited with code 0. These lines capture the key observations.
 
 ```text
 MM threshold.txt
@@ -146,14 +146,14 @@ After fetch: main=0.50, origin/my-progress=0.70
 After pull: main=0.70
 ```
 
-نجحت الاختبارات العشرة برمز `0`، بما فيها حالة المساواة والحدود غير الصالحة ورفض اقتراح مختلف ومقارنة تاريخ النسختين والملفات المستبعدة. أول محاولة نقل محلي اتوقفت برمز `128` لأن بيئة التنفيذ المقيّدة منعت تشغيل عملية Git for Windows. أعدنا التشغيل بصلاحية التنفيذ اللازمة للنقل المحلي. ما احتجنا أي اتصال بـGitHub.
+All ten tests passed with exit code 0. They cover equality at the threshold, invalid values, rejection of an unexpected proposal, history comparisons and ignored files. The first local transfer exited with code 128 because the restricted session prevented Git for Windows from starting a subprocess. The retry succeeded with permission for local execution. No connection to GitHub was needed.
 
-### تجربتان محفوظتان للفحص
+### Two saved experiments
 
-- [قبل الـCommit](runs/team-9y8z928p/author/) نسخة مختبر مقصودة متوقّفة عند `MM`. استفدنا من مجلد المحاولة الأولى هنا. تعديل الملف غير المسجّل جزء من الشرح.
-- [بعد الدمج](runs/team-ru7nb99c/author/) نسخة المطوّر في التشغيل الكامل. معها [نسخة المراجع](runs/team-ru7nb99c/reviewer/) والمستودع المشترك. أسماء المجلدات ومعرّفات الـCommits ممكن تتغيّر عند إعادة التشغيل.
+- [Before the commit](runs/team-9y8z928p/author/) preserves the first attempt's working copy at the intentional `MM` state. The uncommitted edit is part of the lesson.
+- [After the merge](runs/team-ru7nb99c/author/) contains the author's completed run alongside the [reviewer's copy](runs/team-ru7nb99c/reviewer/) and the shared repository. New runs may generate different directory names and commit IDs.
 
-دي أوامر فحص للقراءة من جذر مشروع التعلّم. جرّبناها على النسختين.
+We used these read-only commands from the learning project root to inspect both working copies.
 
 ```powershell
 $paused = '.\00-setup-and-tooling\02-git-and-collaboration\runs\team-9y8z928p\author'
@@ -167,9 +167,9 @@ git -C $authorPath show experiment/strict:threshold.txt
 git -C $authorPath check-ignore -v demo.pt demo.pth demo.safetensors demo.ckpt
 ```
 
-`git diff --cached` ورّانا الانتقال من `0.50` إلى `0.70`. `git diff` ورّانا من `0.70` إلى `0.90`. وفي النسخة المكتملة طابقنا الفرعين مع القيم في الرسم.
+The output of `git diff --cached` showed the change from `0.50` to `0.70`. The output of `git diff` showed the change from `0.70` to `0.90`. In the completed run both branch values matched the diagram.
 
-راجعنا كمان تاريخ الكورس في المرجع بأوامر قراءة فقط.
+We also inspected the course repository's history with read-only commands.
 
 ```powershell
 $ref = 'C:\Learning\ai-engineering-from-scratch'
@@ -177,11 +177,11 @@ git --no-optional-locks -C $ref --no-pager log --oneline -6 -- phases/00-setup-a
 git --no-optional-locks -C $ref --no-pager show --stat --format="%h %s" 2b62eda33 -- phases/00-setup-and-tooling/02-git-and-collaboration
 ```
 
-الـCommit `2b62eda33` أضاف شرح الدرس في 99 سطراً. في `e6014b07f` اتضافت 8 أسطر تلميحات لنفس الملف. كده استخدمنا `log` عشان نعرف تسلسل التغييرات، و`show` عشان نفحص تغيير بعينه.
+Commit `2b62eda33` introduced the lesson in 99 lines. Commit `e6014b07f` added eight lines of hints to the same file. We used `log` to locate changes and `show` to inspect a specific change.
 
-## 9 · Production Approach | شنو يدخل المستودع؟
+## 9 · Production Approach | What belongs in the repository?
 
-عدّلنا [ملف التجاهل في جذر مشروع التعلّم](../../.gitignore) مع الحفاظ على قواعده السابقة. اختبرنا الاستبعاد عملياً في المختبر بأربعة ملفات فارغة. ظهرت بعلامة `!!` مع `git status --ignored`، وما اتنقلت لنسخة المراجع.
+We extended the [learning project's root ignore file](../../.gitignore) while retaining its existing rules. We checked four empty sample files in the lab. They appeared with `!!` under `git status --ignored` and stayed out of the reviewer's copy.
 
 ```gitignore
 *.pt
@@ -190,12 +190,12 @@ git --no-optional-locks -C $ref --no-pager show --stat --format="%h %s" 2b62eda3
 *.ckpt
 ```
 
-ملفات الـCheckpoints بتحفظ حالة من التدريب وممكن تكون كبيرة. من المفيد نخزّن الكود والإعدادات واختبارات التقييم ومعرّف نسخة النموذج في Git، ونحفظ الأوزان في مخزن مخصّص بإصدار محدد. قواعد `.gitignore` بتخص الملفات غير المتتبّعة، وإضافة نمط ما بتزيل ملف متتبّع من التاريخ. [توثيق gitignore](https://git-scm.com/docs/gitignore).
+Checkpoints capture training state and can be large. Keep code, configuration, evaluation tests and the model version identifier in Git. Store weights in a versioned artifact store. Ignore rules apply to untracked files. Adding a pattern leaves already tracked files and their history intact. See the [gitignore documentation](https://git-scm.com/docs/gitignore).
 
-في فريق عمل حقيقي المراجع بيشوف فرق الكود ونتائج التقييم على بيانات معروفة عبر Pull Request، وCI بيشغّل الاختبارات على الـCommit المحدد. شرط `proposal == 0.70` في مثالنا بيتحقق من النسخة اللي اتفقنا عليها فقط، وما بيقيس جودة النموذج.
+In a production team, the reviewer inspects code changes and evaluation results on known data through a pull request. CI tests the exact commit. Our condition `proposal == 0.70` checks that the proposed version matches the agreement. Model quality requires a separate evaluation.
 
-## 10 · Real World Applications | الرجوع لنتيجة قابلة للتفسير
+## 10 · Real World Applications | Explaining a change in behavior
 
-لو فريق الدعم لاحظ إنّ عدد الطلبات المستعجلة اتغيّر بعد النشر، بنراجع نسخة خدمة Java ونسخة كود Python ونسخة النموذج والـthreshold الفعلي وقت التشغيل ونسخة بيانات التقييم. نفس الـCommit ممكن يشتغل بإعداد خارجي مختلف. عشان كده بنسجّل الإعداد المستخدم فعلياً مع كل تجربة.
+If the support team sees a shift in urgent-ticket volume after deployment, check the Java service version, Python code revision, model version, effective runtime threshold and evaluation dataset version. The same commit can run with different external settings. Record the configuration actually used for each experiment.
 
-**نقطة التوقف** انتهى الدرس 02. عند «كمل» نبدأ [03 · GPU Setup & Cloud](../03-gpu-setup-and-cloud/).
+**Checkpoint** — Lesson 02 is complete. Continue with [03 · GPU Setup & Cloud](../03-gpu-setup-and-cloud/).
