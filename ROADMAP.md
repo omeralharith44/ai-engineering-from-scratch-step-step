@@ -53,9 +53,9 @@ We compared the README links, ROADMAP rows and phase folders in the local refere
 | 10 | [Terminal & Shell](00-setup-and-tooling/10-terminal-and-shell/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/10-terminal-and-shell) |
 | 11 | [Linux for AI](00-setup-and-tooling/11-linux-for-ai/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/11-linux-for-ai) |
 | 12 | [Debugging & Profiling](00-setup-and-tooling/12-debugging-and-profiling/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/12-debugging-and-profiling) |
-| 13 | Python for AI Engineering | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering) |
+| 13 | [Python for AI Engineering](00-setup-and-tooling/13-python-for-ai-engineering/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering) |
 
-Phase exam folder · `00-setup-and-tooling/exam/` · [Back to phases](#phases)
+[Phase 00 exam · 100 points](00-setup-and-tooling/exam/README.md) · [Back to phases](#phases)
 
 <a id="phase-01"></a>
 

@@ -1,20 +1,15 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/12-debugging-and-profiling/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/13-python-for-ai-engineering/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 12 of 13 labs complete. Overall progress is 12 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 13 of 13 labs complete. Overall progress is 13 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · 12 · Debugging & Profiling. Aligned ticket scores reduced the measured MSE from 0.34 to 0.04. A separate CPU run reached its lowest validation error at step 9 of 20.
-- **Next** · 13 · Python for AI Engineering. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering) and the corresponding course page.
-- **Verification** · 160 distinct automated tests have passed across the twelve labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
-
-| Remaining lessons | Phase 00 topics in order |
-|---|---|
-| 13 | Python for AI Engineering |
-
-The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
+- **Current** · 13 · Python for AI Engineering. Rebuilding the iterator restored all 16 training records on both passes. Training-only standardization kept the classifier's decisions stable across time units.
+- **Assessment** · The [Phase 00 exam](00-setup-and-tooling/exam/README.md) is ready. The first attempt is pending. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt.
+- **Next** · The next teaching topic after the phase assessment is [Phase 01 · Math Foundations](ROADMAP.md#phase-01), Lesson 01 · Linear Algebra Intuition. It has not started.
+- **Verification** · 186 distinct automated tests have passed across the thirteen labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -253,3 +248,26 @@ $lab = '.\00-setup-and-tooling\12-debugging-and-profiling'
 - Across 100,000 repeated pairs, eight timed runs per method yielded median times of 9.955 ms for a list and 9.883 ms for a streaming sum in one run. Both returned 0.04. Peak traced Python allocations were 3,198,640 and 464 bytes respectively, excluding prepared inputs. The timing gap varied. A warmed training profile with event writing disabled recorded 60 loss calls in 20 updates.
 - Three CPU recordings agreed with the [loss chart](00-setup-and-tooling/12-debugging-and-profiling/outputs/loss-curves.svg). Validation MSE reached 2.47289e-07 at step 9 and rose to 0.0395495 by step 20 as training MSE fell to 0.071312. Two validation records are insufficient to assess generalization. The local TensorBoard server exposed both losses, gradient norms and parameter and gradient histograms. It was stopped after verification.
 - All 17 software tests passed in the project environment. Black, Ruff and pip checks passed. The launch configuration was checked without running the VS Code GUI. The device guard used a metadata-only tensor. CUDA profiling remains untested. No open local blockers remain. The stopping point was interpreting the two curves and separating time from allocation measurements. Continue with Lesson 13 before the phase exam.
+
+### [00/13 · Python for AI Engineering](00-setup-and-tooling/13-python-for-ai-engineering/README.md)
+
+Run from the repository root in PowerShell using the project interpreter defined above. The core lab uses the standard library. The installed NumPy 2.5.5 enabled the optional comparison without additional packages.
+
+```powershell
+$lab = '.\00-setup-and-tooling\13-python-for-ai-engineering'
+& $python -B "$lab\pitfalls.py"
+& $python -B "$lab\main.py"
+& $python -B "$lab\main.py" --seed 8
+& $python -B "$lab\measure.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase guidance, local reference notes, Python implementation, tests and review prompt. The course page and remote Python source describe the same core experiment as the pinned local reference. The GitHub directory and separate remote test file were unavailable through the web reader. The local test source was readable. The course page links directly to Linear Algebra Intuition. The local sequence includes a phase assessment first.
+- The local fixture has 20 synthetic service windows with stable IDs. Both CSV and JSON round trips preserved all records. A private seeded shuffle on ID-sorted rows gave a 16/4 split. Batches had sizes 6, 6 and 4. The exhausted iterator visited 16 then 0 records. Fresh iterators visited 16 twice. The separate Python examples reproduced shared rows and a shared default argument.
+- For seed 7, changing latency units flipped the raw R18 prediction. The standardized squared distances stayed at 3.45 and 2.25 in both units. The scaled experiment classified three of four held-out records correctly, missing R19. Seed 8 held out a different set with four correct predictions. The comparison illustrates sensitivity to sample selection.
+- NumPy and Python agreed on the transformed training and test entries and the dot product of 100,000 pairs. One seven-run measurement gave medians of 11.768 ms for the Python generator and 0.273 ms for NumPy on prepared arrays. Timing varied across runs. Traced list and generator peaks were 3,198,616 and 448 bytes, excluding inputs.
+- All 26 [software tests](00-setup-and-tooling/13-python-for-ai-engineering/tests/test_pipeline.py) passed, including short batches, ID overlap, held-out isolation, unit conversion and the NumPy check. Black, Ruff and pip checks passed. No open local blockers remain.
+- **Stopping point** · Phase 00 lessons complete. The [assessment](00-setup-and-tooling/exam/README.md) includes seven sections, a [response template](00-setup-and-tooling/exam/attempt.md) and a [synthetic project fixture](00-setup-and-tooling/exam/data/predictions.csv). Await the first attempt. Software verification does not contribute to the learner's score.

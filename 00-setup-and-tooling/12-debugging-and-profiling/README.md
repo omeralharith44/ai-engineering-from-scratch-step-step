@@ -196,4 +196,4 @@ A Java endpoint might serialize a batch as `[[0.8], [0.2]]` while its Python con
 
 [Core tests](tests/test_main.py) · [Tensor and event tests](tests/test_tensors.py) · [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/debugging-and-profiling) · [Reference files](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/12-debugging-and-profiling) · [Broadcasting](https://docs.pytorch.org/docs/2.15/notes/broadcasting.html) · [TensorBoard](https://docs.pytorch.org/docs/stable/tensorboard.html) · [Python profilers](https://docs.python.org/3.14/library/profile.html) · [tracemalloc](https://docs.python.org/3/library/tracemalloc.html)
 
-[Previous · Linux for AI](../11-linux-for-ai/README.md) · **Next** · 13 · Python for AI Engineering
+[Previous · Linux for AI](../11-linux-for-ai/README.md) · [Next · Python for AI Engineering](../13-python-for-ai-engineering/README.md)
