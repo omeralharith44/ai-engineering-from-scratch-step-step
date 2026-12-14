@@ -257,4 +257,4 @@ Use [NumPy eig](https://numpy.org/doc/stable/reference/generated/numpy.linalg.ei
 
 [Explanation guide](outputs/prompt-transformation-visualizer.md) · [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/matrix-transformations) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/03-matrix-transformations/code/transformations.py)
 
-[Previous · Vectors, Matrices & Operations](../02-vectors-matrices-operations/README.md) · [Next · Calculus for ML — Derivatives & Gradients](../../ROADMAP.md#phase-01)
+[Previous · Vectors, Matrices & Operations](../02-vectors-matrices-operations/README.md) · [Next · Calculus for ML — Derivatives & Gradients](../04-calculus-for-ml/README.md)

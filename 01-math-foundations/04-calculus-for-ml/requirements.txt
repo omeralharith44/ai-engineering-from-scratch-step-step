@@ -1,0 +1,4 @@
+# Optional cross-checks only. The core lab needs Python 3.11+.
+# The pinned comparison environment uses Python 3.12+.
+numpy==2.5.5
+torch==2.15.0

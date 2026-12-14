@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/03-matrix-transformations/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/04-calculus-for-ml/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 3 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 16 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 4 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 17 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [03 · Matrix Transformations & Eigenvalues](01-math-foundations/03-matrix-transformations/README.md). The same area factor hid two different keypoint positions. Resolving a vector along two eigenvectors predicted the result of three linear updates.
+- **Current** · [04 · Calculus for ML — Derivatives & Gradients](01-math-foundations/04-calculus-for-ml/README.md). Equal losses required opposite updates. Duplicating a batch revealed an averaging bug. Manual gradients fitted a line and matched independent numerical and library checks.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 04 · Calculus for ML: Derivatives & Gradients. It has not started.
-- **Verification** · 274 distinct automated tests have passed across 16 labs, including 186 previously recorded in Phase 00 and 88 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 05 · Chain Rule & Automatic Differentiation. It has not started.
+- **Verification** · 308 distinct automated tests have passed across 17 labs, including 186 previously recorded in Phase 00 and 122 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -348,3 +348,30 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\03-matrix-tran
 - The [2D solver](01-math-foundations/03-matrix-transformations/spectrum.py) found the two diagonal eigenlines of the symmetric example. Both residuals printed as 0.00e+00. Reconstructing the matrix recovered rows (2, 1) and (1, 2). Three passes sent (2, 1) to (41, 40). The previous weights sent (3, 4) through (7, 2) to (9, 12) without bias or ReLU. A quarter turn produced the complex roots i and -i. The solver returns vectors only for real roots.
 - [NumPy 2.5.5](01-math-foundations/03-matrix-transformations/compare.py) agreed on the geometry and all ten spectra. Interpreting the symmetric example as covariance gave a 75% share of variance along the first principal direction. Both local runs, the comparison, all 29 [geometry](01-math-foundations/03-matrix-transformations/tests/test_transforms.py) and [spectrum](01-math-foundations/03-matrix-transformations/tests/test_spectrum.py) tests, Black, Ruff and dependency checks passed with exit code 0. No packages were added. Only synthetic coordinates were used on CPU. Pixel resampling and model training were outside this lab. No local blockers remain.
 - **Stopping point** · Completed the keypoint check, eigenvalue derivation, real diagonalization, repeated updates and failure cases. Continue with [Phase 01 · Lesson 04](ROADMAP.md#phase-01), Calculus for ML: Derivatives & Gradients. The Phase 00 assessment remains pending.
+
+### [01/04 · Calculus for ML — Derivatives & Gradients](01-math-foundations/04-calculus-for-ml/README.md)
+
+Run from the learning project root in Windows PowerShell.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\04-calculus-for-ml'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\04-calculus-for-ml'
+& $python -I -B -X utf8 "$ref\code\derivatives.py"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --details
+& $python -B "$lab\compare.py"
+& $python -B "$lab\compare.py" --torch
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase instructions, English notes, Python and Julia code and gradient guide. No upstream lesson tests were present. Julia was reviewed only. The page mentions automatic differentiation in Phase 03, while the next lesson and the verified roadmap introduce it in Phase 01, Lesson 05. All 542 roadmap rows match the local reference directories in order.
+- The isolated reference Python run exited with code 0. It found the gradient (8, 7), reached x = 0.057646 after 20 updates on the square and fitted approximately 2.08x + 0.73 after 200 updates on its five samples. Its regression log pairs pre-update loss with updated parameters. The local [driver](01-math-foundations/04-calculus-for-ml/main.py) evaluates each logged loss at the displayed parameters.
+- The [single-weight and line examples](01-math-foundations/04-calculus-for-ml/model.py) show the effect of step size and averaging. With slope -18, increasing the rate from 0.05 to 0.15 changed the next loss from 0.09 to 26.01. The two-row MSE gradient was (-10, -4). A mean update produced MSE 0.89 before and after duplicating the rows. Summed gradients at the same rate produced 0.16 and 8.84 respectively.
+- The [training path](01-math-foundations/04-calculus-for-ml/outputs/descent.svg) reached w = 1.999995, b = 4.000011 and MSE 2.404109e-11 after 600 updates. At the unused input 2, the prediction was 8.000002 for target 8. The [numerical checks](01-math-foundations/04-calculus-for-ml/calculus.py) covered partial derivatives, a corner, the previous Jacobian, second derivatives, Hessian eigenvalues, Taylor approximations and a midpoint integral. The extended run included one- and two-dimensional descent and a quartic comparison that took 65 plain steps and 42 with momentum 0.5.
+- [NumPy 2.5.5](01-math-foundations/04-calculus-for-ml/compare.py) matched all 601 states, least squares, Jacobian and Hessian checks. PyTorch 2.15.0+cpu verified the MSE, gradients, Hessian, gradcheck and ten binary loss and derivative pairs. Both program modes, both comparisons, all 34 [calculus](01-math-foundations/04-calculus-for-ml/tests/test_calculus.py) and [model](01-math-foundations/04-calculus-for-ml/tests/test_model.py) tests with and without site packages, Black, Ruff and dependency checks passed with exit code 0. No packages were added. The experiment used synthetic data on CPU. GPU training, live traffic and Java deployment were outside the lab. No local blockers remain.
+- **Stopping point** · Completed the derivations, manual line fit, gradient checks and curvature diagnostics. Continue with [Phase 01 · Lesson 05](ROADMAP.md#phase-01), Chain Rule & Automatic Differentiation. The Phase 00 assessment remains pending.
