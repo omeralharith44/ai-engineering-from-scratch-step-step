@@ -177,4 +177,4 @@ A Spring Boot service on the host can call the published endpoint. A service on 
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/docker-for-ai) · [Reference files](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/07-docker-for-ai) · [Compose networking](https://docs.docker.com/compose/how-tos/networking/) · [Volume lifecycle](https://docs.docker.com/engine/storage/volumes/) · [GPU support](https://docs.docker.com/desktop/features/gpu/) · [PyTorch builds](https://pytorch.org/get-started/previous-versions/) · [Qdrant collections](https://api.qdrant.tech/api-reference/collections/create-collection)
 
-[Previous · Python Environments](../06-python-environments/README.md) · **Next** · 08 · Editor Setup
+[Previous · Python Environments](../06-python-environments/README.md) · [Next · Editor Setup](../08-editor-setup/README.md)

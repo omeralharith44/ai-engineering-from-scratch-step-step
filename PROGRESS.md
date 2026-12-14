@@ -1,19 +1,19 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/07-docker-for-ai/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/08-editor-setup/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 7 of 13 labs complete. Overall progress is 7 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 8 of 13 labs complete. Overall progress is 8 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 07 · Docker for AI. Windows and Linux produced the same ticket IDs. The Qdrant collection survived container replacement and a Docker restart.
-- **Next** · 08 · Editor Setup. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/08-editor-setup) and the corresponding course page.
-- **Verification** · 83 distinct automated tests have passed across the seven labs. The same 13 Docker lab tests passed on both Windows and Linux. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU, CUDA container execution and live provider paths remain untested.
+- **Current** · 08 · Editor Setup. The debugger inspected T4 at the inclusive threshold. A fresh notebook kernel and the script agreed on both runs.
+- **Next** · 09 · Data Management. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/09-data-management) and the corresponding course page.
+- **Verification** · 95 distinct automated tests have passed across the eight labs. The 13 Docker lab tests passed on Windows and Linux. All 12 editor lab tests passed locally. Remote SSH, cloud GPU, CUDA container execution and live provider paths remain untested. The API experiment uses a simulated model.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 08 | Editor Setup |
-| 09–13 | Data Management, Terminal & Shell, Linux for AI, Debugging & Profiling, Python for AI Engineering |
+| 09 | Data Management |
+| 10–13 | Terminal & Shell, Linux for AI, Debugging & Profiling, Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
 
@@ -136,3 +136,27 @@ docker compose -f $file down
 - The first tensor build reported missing NumPy support. Adding NumPy 2.5.5 to the tensor stage removed the warning. PyTorch 2.6.0+cpu selected T4 and T5 at 0.70, matching the standard-library result. Docker listed the API image at 177 MB and the CPU tensor image at 1.37 GB.
 - The [stack check](00-setup-and-tooling/07-docker-for-ai/verify_stack.ps1) confirmed a new Qdrant container ID and verified the existing empty lab collection with a read-only request. After a Docker restart, `docker compose -f $file up -d --no-build --pull never --wait` and `docker compose -f $file exec -T api python check_db.py` verified persistence again. The final shutdown left zero lab containers and retained the named volume.
 - The Windows host has Intel Iris Xe graphics. The optional CUDA configuration passed `docker build --check`. No NVIDIA image build or CUDA execution was performed. The CPU lab has no open blockers. The final comparison covered storage lifetime and separation of the backend, application runtime and database.
+
+### [00/08 · Editor Setup](00-setup-and-tooling/08-editor-setup/README.md)
+
+Run from the repository root in PowerShell. The [launcher](00-setup-and-tooling/08-editor-setup/open-editor.ps1) gives the editor a separate data directory and extension directory under the project environment.
+
+```powershell
+$lab = '.\00-setup-and-tooling\08-editor-setup'
+& $python -m pip install -r "$lab\requirements.txt"
+& "$lab\open-editor.ps1" -Install -Check
+& $python -B "$lab\main.py"
+& $python -B "$lab\main.py" --threshold 0.71
+& $python -B "$lab\main.py" --threshold 1.5
+& .\00-setup-and-tooling\06-python-environments\modern\.venv\Scripts\python.exe -B "$lab\main.py"
+& $python -B -m black --check --no-cache "$lab\main.py" "$lab\tests"
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase instructions, reference text and both VS Code configuration files. The reference lesson has no tests or generated outputs. The local [settings](.vscode/settings.json) use supported Ruff options, Python-only formatting and an explicit project interpreter default. The lab leaves auto-save and Git synchronization preferences unchanged.
+- VS Code 1.150.0 found all eight recommended extensions in the isolated installation. The new profile opened the real workspace in Restricted Mode. Its trust state was left unchanged. Editor integration checks ran on a separate temporary copy of the script, settings and launch configuration with its own environment. The test session alone ran with Workspace Trust disabled.
+- The isolated editor resolved its project interpreter. Pylance displayed the two float parameters and a boolean result, then reported an incorrect argument type in a scratch file. Ruff reported an unused import and Black formatted a comparison on save. The [launch profile](.vscode/launch.json) stopped on the conditional breakpoint for T4, evaluated `(0.7, 0.7, True)` and exited with code 0.
+- The script and [notebook](00-setup-and-tooling/08-editor-setup/kernel_check.ipynb) selected T4 and T5 at 0.70, then T5 at 0.71. An invalid threshold returned 2. The nested environment from Lesson 06 returned 1 as expected. Temporarily substituting a strict comparison in memory dropped T4 and failed the equality test. Restoring the inclusive rule passed the test.
+- All 12 tests passed, including the [boundary and launcher tests](00-setup-and-tooling/08-editor-setup/tests/test_main.py) and [clean kernel replay](00-setup-and-tooling/08-editor-setup/tests/test_kernel.py). Black 26.12.0, Ruff 0.17.7 and pip dependency checks passed. Notebook execution used nbclient and a fresh local kernel. The interactive kernel picker and remote SSH session were not exercised. No host credentials or global editor settings were changed. The stopping point was the comparison of static analysis, runtime inspection and boundary tests.

@@ -1,0 +1,35 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/.venv",
+    "python.analysis.typeCheckingMode": "basic",
+    "python.analysis.autoImportCompletions": true,
+    "python.analysis.inlayHints.functionReturnTypes": true,
+    "[python]": {
+        "editor.defaultFormatter": "ms-python.black-formatter",
+        "editor.formatOnSave": true,
+        "editor.formatOnSaveMode": "file",
+        "editor.rulers": [88, 120],
+        "editor.codeActionsOnSave": {
+            "source.organizeImports.ruff": "explicit"
+        }
+    },
+    "black-formatter.args": ["--line-length", "88"],
+    "black-formatter.importStrategy": "fromEnvironment",
+    "ruff.lint.enable": true,
+    "ruff.importStrategy": "fromEnvironment",
+    "notebook.output.scrolling": true,
+    "notebook.output.textLineLimit": 500,
+    "terminal.integrated.scrollback": 10000,
+    "files.exclude": {
+        "**/__pycache__": true,
+        "**/.ipynb_checkpoints": true,
+        "**/.ruff_cache": true
+    },
+    "files.watcherExclude": {
+        "**/.venv/editor-lab/**": true
+    },
+    "search.exclude": {
+        "**/.venv": true,
+        "**/dist": true,
+        "**/02-git-and-collaboration/runs": true
+    }
+}

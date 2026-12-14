@@ -1,0 +1,19 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "08 | Inspect the ticket threshold",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/00-setup-and-tooling/08-editor-setup/main.py",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "args": ["--threshold", "0.70"],
+            "console": "integratedTerminal",
+            "justMyCode": true
+        }
+    ]
+}
