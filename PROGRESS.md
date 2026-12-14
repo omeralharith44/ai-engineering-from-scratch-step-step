@@ -1,19 +1,19 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/08-editor-setup/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/09-data-management/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 8 of 13 labs complete. Overall progress is 8 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 9 of 13 labs complete. Overall progress is 9 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 08 · Editor Setup. The debugger inspected T4 at the inclusive threshold. A fresh notebook kernel and the script agreed on both runs.
-- **Next** · 09 · Data Management. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/09-data-management) and the corresponding course page.
-- **Verification** · 95 distinct automated tests have passed across the eight labs. The 13 Docker lab tests passed on Windows and Linux. All 12 editor lab tests passed locally. Remote SSH, cloud GPU, CUDA container execution and live provider paths remain untested. The API experiment uses a simulated model.
+- **Current** · 09 · Data Management. The stratified split restored urgent cases to validation. The saved manifest and offline Hub cache checks passed.
+- **Next** · 10 · Terminal & Shell. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/10-terminal-and-shell) and the corresponding course page.
+- **Verification** · 114 distinct automated tests have passed across the nine labs, including 19 data management checks. The 13 Docker lab tests passed on Windows and Linux. Remote SSH, cloud GPU, CUDA container execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 09 | Data Management |
-| 10–13 | Terminal & Shell, Linux for AI, Debugging & Profiling, Python for AI Engineering |
+| 10 | Terminal & Shell |
+| 11–13 | Linux for AI, Debugging & Profiling, Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
 
@@ -160,3 +160,29 @@ $lab = '.\00-setup-and-tooling\08-editor-setup'
 - The isolated editor resolved its project interpreter. Pylance displayed the two float parameters and a boolean result, then reported an incorrect argument type in a scratch file. Ruff reported an unused import and Black formatted a comparison on save. The [launch profile](.vscode/launch.json) stopped on the conditional breakpoint for T4, evaluated `(0.7, 0.7, True)` and exited with code 0.
 - The script and [notebook](00-setup-and-tooling/08-editor-setup/kernel_check.ipynb) selected T4 and T5 at 0.70, then T5 at 0.71. An invalid threshold returned 2. The nested environment from Lesson 06 returned 1 as expected. Temporarily substituting a strict comparison in memory dropped T4 and failed the equality test. Restoring the inclusive rule passed the test.
 - All 12 tests passed, including the [boundary and launcher tests](00-setup-and-tooling/08-editor-setup/tests/test_main.py) and [clean kernel replay](00-setup-and-tooling/08-editor-setup/tests/test_kernel.py). Black 26.12.0, Ruff 0.17.7 and pip dependency checks passed. Notebook execution used nbclient and a fresh local kernel. The interactive kernel picker and remote SSH session were not exercised. No host credentials or global editor settings were changed. The stopping point was the comparison of static analysis, runtime inspection and boundary tests.
+
+### [00/09 · Data Management](00-setup-and-tooling/09-data-management/README.md)
+
+Run from the repository root in PowerShell. The standard-library split works independently of the format and Hub examples.
+
+```powershell
+$lab = '.\00-setup-and-tooling\09-data-management'
+& $python -B "$lab\main.py" --plain
+& $python -B "$lab\main.py" --train 70 --validation 15
+& $python -B "$lab\main.py" --verify
+& $python -B "$lab\main.py" --seed 43 --verify
+& $python -B -m pip install -r "$lab\requirements.txt"
+& $python -B "$lab\formats.py"
+& $python -B "$lab\hub_cache.py"
+& $python -B "$lab\hub_cache.py" --offline
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache "$lab\main.py" "$lab\formats.py" "$lab\hub_cache.py" "$lab\tests"
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase instructions, lesson text, reference utility and dataset helper. The reference provides no separate tests. Its page reserves 20% for test alone, then 12.5% of the remaining rows for validation. This gives 70/10/20 on the sample. The utility aims for 80/10/10 by dividing a combined holdout. The local version uses integer sizes and an independent [selection brief](00-setup-and-tooling/09-data-management/outputs/prompt-data-helper.md).
+- With seed 42, the plain split contained 8/0/1 urgent tickets. Stratification produced 7/1/1 while keeping the sizes at 16/2/2. The alternate percentages gave 14/3/3. The [saved manifest](00-setup-and-tooling/09-data-management/outputs/split-manifest.json) matched with zero ID overlap and full coverage. Seed 43 failed verification as expected with exit code 2.
+- Installed datasets 5.2.0, huggingface_hub 2.7.0 and PyArrow 26.0.1 inside the project environment. The offline CSV loader reused its Arrow cache. Streaming returned the same three preview records. CSV, JSONL, Parquet and Arrow IPC preserved every value in both batches. CSV used 786 bytes against 1,685 for Parquet on the original table. Repeating summaries with unique IDs for a storage-only sample gave 81,925 and 6,919 bytes respectively.
+- Downloaded a pinned public training file with 8,530 rows and a 612-byte model configuration. The offline replay read both from the lesson cache. Windows used the Hub fallback for unavailable symlinks. No system setting changed. Git ignores the generated work directory. Full model weights, remote streaming, Git LFS, DVC and cloud storage were outside the local run.
+- All 19 [tests](00-setup-and-tooling/09-data-management/tests/test_main.py), formatting, lint and dependency checks passed. The stopping point was the difference between cached files, source fingerprints and reproducible assignments. No open local execution issues remain.

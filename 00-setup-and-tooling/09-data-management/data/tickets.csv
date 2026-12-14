@@ -1,0 +1,21 @@
+ticket_id,summary,urgent
+T1,Change the dashboard theme,0
+T2,Send a copy of an invoice,0
+T3,Export a monthly report,0
+T4,All payment requests time out,1
+T5,Support portal unavailable for every team,1
+T6,Add a second notification address,0
+T7,Restore missing production records,1
+T8,Update the default language,0
+T9,Checkout charges each order twice,1
+T10,Show archived tickets in search,0
+T11,Production API returns empty responses,1
+T12,Add a column to the export,0
+T13,Order processing has stopped,1
+T14,"Update the help page, including screenshots",0
+T15,Incoming requests disappear after submission,1
+T16,Change the weekly report format,0
+T17,Live inventory shows incorrect stock,1
+T18,Sort saved searches by title,0
+T19,Every login request fails,1
+T20,Enable a compact table view,0

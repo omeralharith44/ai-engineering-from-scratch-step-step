@@ -155,4 +155,4 @@ When a model update changes the escalation count, inspect the raw score, thresho
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/editor-setup) · [Reference files](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/08-editor-setup) · [VS Code CLI](https://code.visualstudio.com/docs/configure/command-line) · [Python settings](https://code.visualstudio.com/docs/python/settings-reference) · [Environments](https://code.visualstudio.com/docs/python/environments) · [Debugging](https://code.visualstudio.com/docs/python/debugging) · [Workspace Trust](https://code.visualstudio.com/docs/editing/workspaces/workspace-trust) · [Remote SSH](https://code.visualstudio.com/docs/remote/ssh)
 
-[Previous · Docker for AI](../07-docker-for-ai/README.md) · **Next** · 09 · Data Management
+[Previous · Docker for AI](../07-docker-for-ai/README.md) · [Next · Data Management](../09-data-management/README.md)
