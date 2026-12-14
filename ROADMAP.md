@@ -55,7 +55,7 @@ We compared the README links, ROADMAP rows and phase folders in the local refere
 | 12 | [Debugging & Profiling](00-setup-and-tooling/12-debugging-and-profiling/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/12-debugging-and-profiling) |
 | 13 | [Python for AI Engineering](00-setup-and-tooling/13-python-for-ai-engineering/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering) |
 
-[Phase 00 exam · 100 points](00-setup-and-tooling/exam/README.md) · [Back to phases](#phases)
+[Phase 00 summary](00-setup-and-tooling/SUMMARY.md) · [PDF](00-setup-and-tooling/SUMMARY.pdf) · [Phase 00 exam · 100 points](00-setup-and-tooling/exam/README.md) · [Back to phases](#phases)
 
 <a id="phase-01"></a>
 

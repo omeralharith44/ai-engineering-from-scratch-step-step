@@ -2,6 +2,8 @@
 
 [Course map](../../ROADMAP.md#phase-00) · [Last lab](../13-python-for-ai-engineering/README.md) · [Response template](attempt.md) · [Project data](data/predictions.csv)
 
+Review the 13 lessons in the [Phase 00 concept guide](../SUMMARY.md) or open the [printable PDF](../SUMMARY.pdf).
+
 The assessment covers all 13 labs. The maximum is **100 points**. Software tests from the labs carry no exam credit.
 
 Use the question IDs in the [response template](attempt.md) or submit your responses in chat. Include the source files and execution evidence for sections F and G. Use English for project files, code and commands. Keep all inputs synthetic. Use relative paths and omit credentials, personal details and timestamps. No paid account, external service, GPU or running Docker daemon is required.

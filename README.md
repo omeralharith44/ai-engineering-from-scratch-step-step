@@ -6,6 +6,8 @@ Hands-on Python labs for building and testing AI systems. The first phase covers
 
 ## Setup & Tooling
 
+Review all 13 lessons in the [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) or open the [15-page PDF](00-setup-and-tooling/SUMMARY.pdf).
+
 | Lab | What the program demonstrates |
 |---|---|
 | [01 · Dev Environment](00-setup-and-tooling/01-dev-environment/README.md) | Check the interpreter and compare one calculation across Python, NumPy and PyTorch. |

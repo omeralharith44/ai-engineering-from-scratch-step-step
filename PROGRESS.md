@@ -7,6 +7,7 @@
 **Phase 00 · Setup & Tooling** has 13 of 13 labs complete. Overall progress is 13 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
 - **Current** · 13 · Python for AI Engineering. Rebuilding the iterator restored all 16 training records on both passes. Training-only standardization kept the classifier's decisions stable across time units.
+- **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · The [Phase 00 exam](00-setup-and-tooling/exam/README.md) is ready. The first attempt is pending. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt.
 - **Next** · The next teaching topic after the phase assessment is [Phase 01 · Math Foundations](ROADMAP.md#phase-01), Lesson 01 · Linear Algebra Intuition. It has not started.
 - **Verification** · 186 distinct automated tests have passed across the thirteen labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
