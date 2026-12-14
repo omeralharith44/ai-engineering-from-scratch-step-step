@@ -1,0 +1,7 @@
+# main.py and the standard profiling demo need only Python.
+# CPU tensor checks and event logging
+torch==2.15.0
+tensorboard==2.22.0
+# Optional line-level inspection
+line_profiler==5.1.0
+memory_profiler==0.61.0

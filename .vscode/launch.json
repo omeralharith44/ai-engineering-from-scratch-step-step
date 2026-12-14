@@ -14,6 +14,20 @@
             "args": ["--threshold", "0.70"],
             "console": "integratedTerminal",
             "justMyCode": true
+        },
+        {
+            "name": "12 | Inspect tensor shapes",
+            "type": "debugpy",
+            "request": "launch",
+            "program": "${workspaceFolder}/00-setup-and-tooling/12-debugging-and-profiling/tensor_lab.py",
+            "cwd": "${workspaceFolder}",
+            "python": "${workspaceFolder}/.venv/bin/python",
+            "windows": {
+                "python": "${workspaceFolder}/.venv/Scripts/python.exe"
+            },
+            "args": ["--debug"],
+            "console": "integratedTerminal",
+            "justMyCode": true
         }
     ]
 }

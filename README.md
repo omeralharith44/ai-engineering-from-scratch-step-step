@@ -1,6 +1,6 @@
 # AI Engineering from Scratch
 
-Hands-on Python labs for building and testing AI systems. The labs cover environment checks, Git experiments, hardware benchmarks, API calls, notebooks, isolated Python environments, containers, editor debugging, dataset management, shell pipelines and Linux permissions.
+Hands-on Python labs for building and testing AI systems. The labs cover environment checks, Git experiments, hardware benchmarks, API calls, notebooks, isolated Python environments, containers, editor debugging, dataset management, shell pipelines, Linux permissions, tensor diagnostics and performance profiling.
 
 [Curriculum](ROADMAP.md) · [Lab results](PROGRESS.md) · [Project guidelines](AGENTS.md)
 
@@ -19,6 +19,7 @@ Hands-on Python labs for building and testing AI systems. The labs cover environ
 | [09 · Data Management](00-setup-and-tooling/09-data-management/README.md) | Find a missing class in validation, reproduce split membership and compare four storage formats. |
 | [10 · Terminal & Shell](00-setup-and-tooling/10-terminal-and-shell/README.md) | Catch a failed process hidden by a successful pipeline, monitor a tmux session and verify a local SSH transfer. |
 | [11 · Linux for AI](00-setup-and-tooling/11-linux-for-ai/README.md) | Reproduce a directory access failure, fix one permission bit and verify a ticket report over loopback. |
+| [12 · Debugging & Profiling](00-setup-and-tooling/12-debugging-and-profiling/README.md) | Catch a scoring error caused by broadcasting, measure Python allocations and inspect a CPU run in TensorBoard. |
 
 ## Quick start
 

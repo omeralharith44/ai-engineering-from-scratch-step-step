@@ -180,4 +180,4 @@ On a GPU host, check the intended data mount and available disk space before dow
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/linux-for-ai) · [Reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/11-linux-for-ai) · [Linux path resolution](https://man7.org/linux/man-pages/man7/path_resolution.7.html) · [chmod](https://www.man7.org/linux/man-pages/man1/chmod.1.html) · [APT](https://documentation.ubuntu.com/server/how-to/software/package-management/) · [WSL file permissions](https://learn.microsoft.com/en-us/windows/wsl/file-permissions) · [systemctl](https://man7.org/linux/man-pages/man1/systemctl.1.html)
 
-[Previous · Terminal & Shell](../10-terminal-and-shell/README.md) · **Next** · 12 · Debugging & Profiling
+[Previous · Terminal & Shell](../10-terminal-and-shell/README.md) · [Next · Debugging & Profiling](../12-debugging-and-profiling/README.md)

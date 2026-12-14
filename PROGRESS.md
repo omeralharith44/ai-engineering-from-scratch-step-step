@@ -1,18 +1,17 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/11-linux-for-ai/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/12-debugging-and-profiling/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 11 of 13 labs complete. Overall progress is 11 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 12 of 13 labs complete. Overall progress is 12 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 11 · Linux for AI. A non-root process reproduced directory access failures and read the ticket report after a one-bit change. The loopback download matched the report.
-- **Next** · 12 · Debugging & Profiling. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/12-debugging-and-profiling) and the corresponding course page.
-- **Verification** · 143 distinct automated tests have passed across the eleven labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA container execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Current** · 12 · Debugging & Profiling. Aligned ticket scores reduced the measured MSE from 0.34 to 0.04. A separate CPU run reached its lowest validation error at step 9 of 20.
+- **Next** · 13 · Python for AI Engineering. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering) and the corresponding course page.
+- **Verification** · 160 distinct automated tests have passed across the twelve labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 12 | Debugging & Profiling |
 | 13 | Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
@@ -230,3 +229,27 @@ $lab = '.\00-setup-and-tooling\11-linux-for-ai'
 - The Debian-based image installed curl and procps through APT. The worker ran with UID and GID 10001. It read the group-readable source at mode 640 and copied it to temporary storage. Directory mode 400 allowed listing and blocked opening the known file with exit code 3. Adding owner search access changed the directory to 500 while leaving the file at 640. The wrong filename case returned 4. Mode 100 allowed the known path while denying a listing.
 - Both environments counted 20 tickets, including nine urgent and eleven routine. The script used a creation mask of 027 and verified a report mode of 640. The first HTTP attempt raced server startup. Waiting for the listening message fixed it. The final run checked the process and disk usage, downloaded the report over loopback, verified byte equality and stopped the child with SIGTERM.
 - All 15 [tests](00-setup-and-tooling/11-linux-for-ai/tests/test_main.py) passed in both environments, including comparison of 512 basic modes against the standard library. Black, Ruff and pip checks passed. No host packages or permission settings changed. Both temporary containers were removed. No WSL setup, systemd service or GPU host was required or tested. The stopping point was distinguishing directory listing, path traversal and file access. No open local blockers remain.
+
+### [00/12 · Debugging & Profiling](00-setup-and-tooling/12-debugging-and-profiling/README.md)
+
+Run from the repository root in PowerShell. Use the project interpreter defined above. The standard library path reads the ticket labels and split manifest from Lesson 09. The [optional packages](00-setup-and-tooling/12-debugging-and-profiling/requirements.txt) enable the tensor, event and line profiling experiments.
+
+```powershell
+$lab = '.\00-setup-and-tooling\12-debugging-and-profiling'
+& $python -B -m pip install -r "$lab\requirements.txt"
+& $python -B "$lab\main.py"
+@('p scores.shape', 'p labels.shape', 'p (scores - labels).shape', 'p scores.device', 'p scores.dtype', 'p torch.isfinite(scores).all().item()', 'c') | & $python -B "$lab\tensor_lab.py" --debug --record
+& $python -B "$lab\profile_scores.py"
+& $python -B "$lab\profile_scores.py" --lines
+& $python -B "$lab\profile_scores.py" --training
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache "$lab\main.py" "$lab\profile_scores.py" "$lab\tensor_lab.py" "$lab\tests"
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase guidance, reference notes, debugging script and output prompt. There were no upstream lesson tests. The local lab uses a real conditional breakpoint and a separate [Python calculation](00-setup-and-tooling/12-debugging-and-profiling/main.py) to check PyTorch results.
+- In pdb, subtracting shapes `[2, 1]` and `[2]` produced `[2, 2]`. Removing the singleton output axis preserved the batch and changed four comparisons into two. Both implementations agreed on 0.04. Guards rejected wrong shapes, non-finite values, incompatible dtypes, a simulated device mismatch and repeated split IDs.
+- Across 100,000 repeated pairs, eight timed runs per method yielded median times of 9.955 ms for a list and 9.883 ms for a streaming sum in one run. Both returned 0.04. Peak traced Python allocations were 3,198,640 and 464 bytes respectively, excluding prepared inputs. The timing gap varied. A warmed training profile with event writing disabled recorded 60 loss calls in 20 updates.
+- Three CPU recordings agreed with the [loss chart](00-setup-and-tooling/12-debugging-and-profiling/outputs/loss-curves.svg). Validation MSE reached 2.47289e-07 at step 9 and rose to 0.0395495 by step 20 as training MSE fell to 0.071312. Two validation records are insufficient to assess generalization. The local TensorBoard server exposed both losses, gradient norms and parameter and gradient histograms. It was stopped after verification.
+- All 17 software tests passed in the project environment. Black, Ruff and pip checks passed. The launch configuration was checked without running the VS Code GUI. The device guard used a metadata-only tensor. CUDA profiling remains untested. No open local blockers remain. The stopping point was interpreting the two curves and separating time from allocation measurements. Continue with Lesson 13 before the phase exam.

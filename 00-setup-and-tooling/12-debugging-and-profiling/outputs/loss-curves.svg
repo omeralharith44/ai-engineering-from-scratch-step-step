@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="492" viewBox="0 0 980 492" role="img" aria-labelledby="title detail">
+  <title id="title">Validation loss reaches its minimum at step 9</title>
+  <desc id="detail">Training mean squared error falls from 0.153664 to 0.071312. Validation error falls from 0.030976 to about 2.47 times ten to the power minus seven before rising to 0.039549.</desc>
+  <rect width="980" height="492" rx="16" fill="#f8fafc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#162f48">
+    <text x="34" y="42" font-size="26" font-weight="700">Validation loss reaches its minimum at step 9</text>
+    <text x="35" y="70" font-size="16" fill="#41617b">Mean squared error after each update  ·  Two training tickets and two validation tickets</text>
+    <rect x="371.47" y="124" width="392.53" height="250" fill="#fff3e8"/>
+    <g font-size="14" fill="#415c70">
+      <path d="M86 374 H764" stroke="#cbd9e5"/>
+      <text x="69" y="379" text-anchor="end">0.00</text>
+      <path d="M86 311.5 H764" stroke="#cbd9e5"/>
+      <text x="69" y="316.5" text-anchor="end">0.04</text>
+      <path d="M86 249 H764" stroke="#cbd9e5"/>
+      <text x="69" y="254" text-anchor="end">0.08</text>
+      <path d="M86 186.5 H764" stroke="#cbd9e5"/>
+      <text x="69" y="191.5" text-anchor="end">0.12</text>
+      <path d="M86 124 H764" stroke="#cbd9e5"/>
+      <text x="69" y="129" text-anchor="end">0.16</text>
+      <text x="86" y="401" text-anchor="middle">1</text>
+      <text x="228.74" y="401" text-anchor="middle">5</text>
+      <text x="371.47" y="401" text-anchor="middle">9</text>
+      <text x="478.53" y="401" text-anchor="middle">12</text>
+      <text x="621.26" y="401" text-anchor="middle">16</text>
+      <text x="764" y="401" text-anchor="middle">20</text>
+      <text x="425" y="425" text-anchor="middle">Training step</text>
+    </g>
+    <path d="M371.47 114 V374" stroke="#687485" stroke-dasharray="4 4"/>
+    <text x="371.47" y="106" font-size="14" font-weight="600" text-anchor="middle">Step 9</text>
+    <g fill="#1467B1">
+      <polyline points="86,133.9 121.68,143.41 157.37,152.54 193.05,161.31 228.74,169.73 264.42,177.82 300.11,185.59 335.79,193.05 371.47,200.22 407.16,207.1 442.84,213.71 478.53,220.05 514.21,226.15 549.89,232.01 585.58,237.63 621.26,243.03 656.95,248.22 692.63,253.2 728.32,257.98 764,262.57" fill="none" stroke="#1467B1" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="371.47" cy="200.22" r="6" stroke="#fff" stroke-width="2"/>
+      <circle cx="764" cy="262.57" r="4.5"/>
+      <text x="786" y="259.57" font-size="16" font-weight="700">Training</text>
+      <text x="786" y="280.57" font-size="16">0.071312</text>
+    </g>
+    <g fill="#B6491D">
+      <polyline points="86,325.6 121.68,337.67 157.37,347.82 193.05,356.16 228.74,362.79 264.42,367.8 300.11,371.28 335.79,373.32 371.47,374 407.16,373.41 442.84,371.61 478.53,368.68 514.21,364.69 549.89,359.71 585.58,353.79 621.26,347 656.95,339.4 692.63,331.03 728.32,321.95 764,312.2" fill="none" stroke="#B6491D" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+      <circle cx="371.47" cy="374" r="6" stroke="#fff" stroke-width="2"/>
+      <circle cx="764" cy="312.2" r="4.5"/>
+      <text x="786" y="309.2" font-size="16" font-weight="700">Validation</text>
+      <text x="786" y="330.2" font-size="16">0.039549</text>
+    </g>
+    <text x="35" y="466" font-size="16" fill="#324e65">At step 9, validation MSE is 2.47e-7. After that point, training error keeps falling while validation error rises.</text>
+  </g>
+</svg>
