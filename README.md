@@ -1,6 +1,6 @@
 # AI Engineering from Scratch
 
-Hands-on Python labs for building and testing AI systems. The first phase covers development environments, collaboration, compute, APIs, notebooks, containers, data management, shells, Linux permissions and debugging. The final lab combines these Python skills in a reproducible classification experiment.
+Hands-on Python labs for building and testing AI systems. Setup & Tooling ends with a reproducible classification experiment. Math Foundations starts with the geometry behind ranking, similarity and linear layers.
 
 [Curriculum](ROADMAP.md) · [Lab results](PROGRESS.md) · [Project guidelines](AGENTS.md)
 
@@ -25,6 +25,16 @@ Review all 13 lessons in the [Phase 00 concept guide](00-setup-and-tooling/SUMMA
 | [13 · Python for AI Engineering](00-setup-and-tooling/13-python-for-ai-engineering/README.md) | Rebuild an exhausted iterator and explain why switching time units changes a classifier's decision. |
 
 The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and includes a practical project. Its 100 points are separate from the automated tests.
+
+## Math Foundations
+
+[Phase 01 curriculum](ROADMAP.md#phase-01) · 22 lessons
+
+| Lab | What the program demonstrates |
+|---|---|
+| [01 · Linear Algebra Intuition](01-math-foundations/01-linear-algebra-intuition/README.md) | Trace a search result that outranks an exact match, compare dot product with cosine, then build a projection, a basis and a linear layer. |
+
+The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 
 ## Quick start
 

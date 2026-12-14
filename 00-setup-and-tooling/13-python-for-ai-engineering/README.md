@@ -160,4 +160,4 @@ Publish the unit, feature order, fitted statistics and class mapping with a mode
 
 [Review guide](outputs/prompt-python-review.md) · [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/python-for-ai-engineering) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering/code/main.py) · [Python generators](https://docs.python.org/3/tutorial/classes.html#generators) · [NumPy broadcasting](https://numpy.org/doc/stable/user/basics.broadcasting.html)
 
-[Previous · Debugging & Profiling](../12-debugging-and-profiling/README.md) · [Phase 00 exam](../exam/README.md)
+[Previous · Debugging & Profiling](../12-debugging-and-profiling/README.md) · [Phase 00 exam](../exam/README.md) · [Next · Linear Algebra Intuition](../../01-math-foundations/01-linear-algebra-intuition/README.md)

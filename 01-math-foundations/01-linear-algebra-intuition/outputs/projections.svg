@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 910 486" width="910" height="486" role="img" aria-labelledby="title description">
+  <title id="title">Two projections of the same incident</title>
+  <desc id="description">Both plots have equal scales and show a query at three retries and four timeouts. The horizontal line gives the closest point (3, 0). The diagonal gives (3.5, 3.5). In each case the dashed residual meets the line at a right angle.</desc>
+  <defs>
+    <g id="grid">
+      <path d="M0 -56H280 M0 -112H280 M0 -168H280 M0 -224H280 M0 -280H280 M56 0V-280 M112 0V-280 M168 0V-280 M224 0V-280 M280 0V-280" fill="none" stroke="#dce5ec"/>
+      <path d="M0 -288V0H288" fill="none" stroke="#687c91" stroke-width="1.5"/>
+      <g font-size="15" text-anchor="middle" fill="#465d72">
+        <text x="-14" y="20">0</text>
+        <text x="56" y="22">1</text><text x="112" y="22">2</text>
+        <text x="168" y="22">3</text><text x="224" y="22">4</text><text x="280" y="22">5</text>
+        <text x="-16" y="-51">1</text><text x="-16" y="-107">2</text>
+        <text x="-16" y="-163">3</text><text x="-16" y="-219">4</text><text x="-16" y="-275">5</text>
+        <text x="140" y="51">Retries</text>
+        <text transform="translate(-42 -140) rotate(-90)">Timeouts</text>
+      </g>
+    </g>
+    <g id="query" fill="#1749a5">
+      <path d="M0 0L168 -224" stroke="#1749a5" stroke-width="4"/>
+      <path d="M168 -224l-15 8 10 8Z"/>
+      <text x="168" y="-240" text-anchor="middle" font-size="17" font-weight="600">Query (3, 4)</text>
+    </g>
+  </defs>
+  <rect width="910" height="486" fill="#fbfcfe" rx="16"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#193143">
+    <text x="34" y="40" font-size="26" font-weight="700">One query, two projections</text>
+    <path d="M492 32h34" stroke="#007367" stroke-width="4"/>
+    <text x="537" y="38" font-size="16">Reference line</text>
+    <path d="M695 32h34" stroke="#ad480c" stroke-width="3" stroke-dasharray="6 4"/>
+    <text x="740" y="38" font-size="16">Residual</text>
+    <path d="M456 75V455" stroke="#dce5ec"/>
+    <g transform="translate(86 405)">
+      <text y="-322" font-size="19" font-weight="600">Along the retries axis</text>
+      <use href="#grid"/>
+      <path d="M0 0H280" stroke="#007367" stroke-width="4"/>
+      <use href="#query"/>
+      <path d="M168 0V-224" stroke="#ad480c" stroke-width="3" stroke-dasharray="6 4"/>
+      <path d="M168 -13H181V0" stroke="#ad480c" stroke-width="2" fill="none"/>
+      <circle cx="168" cy="0" r="6" fill="#007367"/>
+      <text x="189" y="-95" fill="#963a09" font-size="16">r = (0, 4)</text>
+      <text x="193" y="-20" fill="#006358" font-size="17" font-weight="600">p = (3, 0)</text>
+    </g>
+    <g transform="translate(536 405)">
+      <text y="-322" font-size="19" font-weight="600">Along the equal-count line</text>
+      <use href="#grid"/>
+      <path d="M0 0L280 -280" stroke="#007367" stroke-width="4"/>
+      <use href="#query"/>
+      <path d="M196 -196L168 -224" stroke="#ad480c" stroke-width="3" stroke-dasharray="6 4"/>
+      <path d="M187 -205l9 -9 9 9" stroke="#ad480c" stroke-width="2" fill="none"/>
+      <text x="230" y="-205" fill="#963a09" font-size="16">r = (-0.5, 0.5)</text>
+      <circle cx="196" cy="-196" r="6" fill="#007367"/>
+      <path d="M196 -190V-147" stroke="#007367" fill="none"/>
+      <text x="173" y="-127" fill="#006358" font-size="17" font-weight="600">p = (3.5, 3.5)</text>
+    </g>
+  </g>
+</svg>

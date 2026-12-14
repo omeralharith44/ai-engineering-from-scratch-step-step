@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/13-python-for-ai-engineering/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/01-linear-algebra-intuition/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 13 of 13 labs complete. Overall progress is 13 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 1 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 14 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · 13 · Python for AI Engineering. Rebuilding the iterator restored all 16 training records on both passes. Training-only standardization kept the classifier's decisions stable across time units.
+- **Current** · [01 · Linear Algebra Intuition](01-math-foundations/01-linear-algebra-intuition/README.md). A shorter candidate changed the raw ranking. Its direction and the projection stayed fixed.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
-- **Assessment** · The [Phase 00 exam](00-setup-and-tooling/exam/README.md) is ready. The first attempt is pending. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt.
-- **Next** · The next teaching topic after the phase assessment is [Phase 01 · Math Foundations](ROADMAP.md#phase-01), Lesson 01 · Linear Algebra Intuition. It has not started.
-- **Verification** · 186 distinct automated tests have passed across the thirteen labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 02 · Vectors, Matrices & Operations. It has not started.
+- **Verification** · 215 distinct automated tests have passed across 14 labs, including 186 previously recorded in Phase 00 and 29 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -272,3 +272,29 @@ $lab = '.\00-setup-and-tooling\13-python-for-ai-engineering'
 - NumPy and Python agreed on the transformed training and test entries and the dot product of 100,000 pairs. One seven-run measurement gave medians of 11.768 ms for the Python generator and 0.273 ms for NumPy on prepared arrays. Timing varied across runs. Traced list and generator peaks were 3,198,616 and 448 bytes, excluding inputs.
 - All 26 [software tests](00-setup-and-tooling/13-python-for-ai-engineering/tests/test_pipeline.py) passed, including short batches, ID overlap, held-out isolation, unit conversion and the NumPy check. Black, Ruff and pip checks passed. No open local blockers remain.
 - **Stopping point** · Phase 00 lessons complete. The [assessment](00-setup-and-tooling/exam/README.md) includes seven sections, a [response template](00-setup-and-tooling/exam/attempt.md) and a [synthetic project fixture](00-setup-and-tooling/exam/data/predictions.csv). Await the first attempt. Software verification does not contribute to the learner's score.
+
+### [01/01 · Linear Algebra Intuition](01-math-foundations/01-linear-algebra-intuition/README.md)
+
+Run from the learning project root in Windows PowerShell with the interpreter defined above. The reference command uses the sibling checkout in read-only mode after inspection. The application uses the standard library. Both [optional dependencies](01-math-foundations/01-linear-algebra-intuition/requirements.txt) were already installed.
+
+```powershell
+$lab = '.\01-math-foundations\01-linear-algebra-intuition'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\01-linear-algebra-intuition'
+& $python -I -B -X utf8 "$ref\code\vectors.py"
+& $python -B "$lab\main.py"
+& $python -B "$lab\main.py" --archive-retries 2
+& $python -B "$lab\main.py" --archive-retries 0
+& $python -B "$lab\compare.py"
+& $python -B "$lab\compare.py" --torch
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- The course page and the local lesson agree on the sequence from Python for AI Engineering through Linear Algebra Intuition to Vectors, Matrices & Operations. The pinned reference directories matched all 542 roadmap paths in order. Reviewed the phase instructions, English lesson, Python and Julia files and tutor prompt. The reference lesson has no separate software tests. The page shows selected snippets. The full Python file adds methods for angles, projection and rank. The Julia file covers a smaller set of operations and was reviewed only.
+- The isolated reference run exited with code 0. It normalized (1, 2, 3) to approximately (0.267261, 0.534522, 0.801784), projected (3, 4) onto the horizontal axis and reported a residual of (0, 4) with dot product 0.
+- The local application scored A and B at 25 and 30 by dot product and 1 and 0.6 by cosine. Reducing B from (10, 0) to (2, 0) changed its dot product to 6 as predicted. Both runs returned unit query (0.6, 0.8), angle 53.13 degrees, projection (3, 0), residual (0, 4) and exit code 0. The zero direction triggered the expected CLI error with exit code 2.
+- Row elimination found rank 2 in the three-column feature matrix. Modified Gram–Schmidt retained two perpendicular unit vectors. A matrix-vector product computes the weighted sum for each output of a bias-free linear layer. The two-stage and composed transformations both returned (7, -1). Reversing the field order flipped the second output to +1.
+- NumPy 2.5.5 agreed on vector calculations, projection, matrix products, rank and the plane from reduced QR. PyTorch 2.15.0+cpu reproduced the layer output and the dot-product gradient (10, 0). Both comparison runs, all 29 [geometry](01-math-foundations/01-linear-algebra-intuition/tests/test_geometry.py) and [application](01-math-foundations/01-linear-algebra-intuition/tests/test_lab.py) tests, Black, Ruff and pip checks passed with exit code 0. No GPU execution or live incident service was used. No open local execution issues remain.
+- **Stopping point** · Completed the geometric interpretation of the search result, projection, independent directions and linear layer. Continue with [Phase 01 · Lesson 02](ROADMAP.md#phase-01), Vectors, Matrices & Operations. The Phase 00 exam remains pending independently.
