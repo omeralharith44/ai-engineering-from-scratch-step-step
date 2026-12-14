@@ -1,19 +1,19 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/09-data-management/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/11-linux-for-ai/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 9 of 13 labs complete. Overall progress is 9 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 11 of 13 labs complete. Overall progress is 11 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 09 · Data Management. The stratified split restored urgent cases to validation. The saved manifest and offline Hub cache checks passed.
-- **Next** · 10 · Terminal & Shell. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/10-terminal-and-shell) and the corresponding course page.
-- **Verification** · 114 distinct automated tests have passed across the nine labs, including 19 data management checks. The 13 Docker lab tests passed on Windows and Linux. Remote SSH, cloud GPU, CUDA container execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Current** · 11 · Linux for AI. A non-root process reproduced directory access failures and read the ticket report after a one-bit change. The loopback download matched the report.
+- **Next** · 12 · Debugging & Profiling. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/12-debugging-and-profiling) and the corresponding course page.
+- **Verification** · 143 distinct automated tests have passed across the eleven labs. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA container execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 10 | Terminal & Shell |
-| 11–13 | Linux for AI, Debugging & Profiling, Python for AI Engineering |
+| 12 | Debugging & Profiling |
+| 13 | Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
 
@@ -186,3 +186,47 @@ $lab = '.\00-setup-and-tooling\09-data-management'
 - Installed datasets 5.2.0, huggingface_hub 2.7.0 and PyArrow 26.0.1 inside the project environment. The offline CSV loader reused its Arrow cache. Streaming returned the same three preview records. CSV, JSONL, Parquet and Arrow IPC preserved every value in both batches. CSV used 786 bytes against 1,685 for Parquet on the original table. Repeating summaries with unique IDs for a storage-only sample gave 81,925 and 6,919 bytes respectively.
 - Downloaded a pinned public training file with 8,530 rows and a 612-byte model configuration. The offline replay read both from the lesson cache. Windows used the Hub fallback for unavailable symlinks. No system setting changed. Git ignores the generated work directory. Full model weights, remote streaming, Git LFS, DVC and cloud storage were outside the local run.
 - All 19 [tests](00-setup-and-tooling/09-data-management/tests/test_main.py), formatting, lint and dependency checks passed. The stopping point was the difference between cached files, source fingerprints and reproducible assignments. No open local execution issues remain.
+
+### [00/10 · Terminal & Shell](00-setup-and-tooling/10-terminal-and-shell/README.md)
+
+Run from the repository root in PowerShell 7 on Windows. The Bash command uses the Git for Windows installation. The optional container requires Docker Desktop in Linux container mode.
+
+```powershell
+$lab = '.\00-setup-and-tooling\10-terminal-and-shell'
+& "$lab\run_lab.ps1"
+$gitRoot = Split-Path (Split-Path (Get-Command git.exe).Source)
+& "$gitRoot\bin\bash.exe" --noprofile --norc ./00-setup-and-tooling/10-terminal-and-shell/run_bash.sh
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache "$lab\main.py" "$lab\tests"
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+docker build --tag ai-shell-lab:local $lab
+docker run --rm --network none --pids-limit 128 --memory 256m ai-shell-lab:local
+```
+
+- Reviewed the course page, phase instructions, lesson text and reference shell helpers. The reference has no separate tests or outputs for this lesson. The local helpers stay within the calling shell. The PowerShell runner monitors only the Python process it starts. Neither runner changes a startup profile.
+- PowerShell 7.7.0 and Git Bash 5.3.15 generated matching 100-row logs. The first and last simulated losses were 1.0000 and 0.0100. A deliberately combined log failed validation on the first diagnostic line. Interrupting before epoch 4 produced three rows, producer status 3 and summary status 1.
+- The Bash pipeline reported stage statuses 3, 0 and 0. The overall status changed from 0 to 3 with `pipefail`. The first run also revealed that alias expansion was disabled in noninteractive Bash. Enabling it inside the runner fixed the error filter. The final PowerShell and Bash scripts both passed.
+- Docker Engine 29.7.2 ran the [session check](00-setup-and-tooling/10-terminal-and-shell/linux_lab.sh) with no external network, host mounts or published ports. A temporary terminal client attached twice. The three panes ran the simulator, htop and a live tail. The final row and completion marker were verified. An SSH loopback connection, scp upload and rsync download passed byte comparison. The container was removed after the run. GPU monitors, port forwarding and external SSH hosts were not exercised.
+- All 14 [tests](00-setup-and-tooling/10-terminal-and-shell/tests/test_main.py), Black, Ruff and dependency checks passed. No additional host Python packages were required. The stopping point was checking both process status and log completeness before accepting a run.
+
+### [00/11 · Linux for AI](00-setup-and-tooling/11-linux-for-ai/README.md)
+
+Run from the repository root in PowerShell. The [launcher](00-setup-and-tooling/11-linux-for-ai/run_linux.ps1) uses Docker Desktop in Linux container mode and a second build context for the [synthetic input](00-setup-and-tooling/09-data-management/data/tickets.csv).
+
+```powershell
+$lab = '.\00-setup-and-tooling\11-linux-for-ai'
+& $python -B "$lab\main.py" mode 640
+& $python -B "$lab\main.py" mode 750
+& $python -B "$lab\main.py" report
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache "$lab\main.py" "$lab\tests"
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+& "$lab\run_linux.ps1"
+```
+
+- Reviewed the course page, phase guidance and reference lesson. The reference provides no separate implementation, tests or outputs. The local application pairs permission decoding with a real CSV report and a [Linux integration check](00-setup-and-tooling/11-linux-for-ai/check_linux.sh).
+- The Debian-based image installed curl and procps through APT. The worker ran with UID and GID 10001. It read the group-readable source at mode 640 and copied it to temporary storage. Directory mode 400 allowed listing and blocked opening the known file with exit code 3. Adding owner search access changed the directory to 500 while leaving the file at 640. The wrong filename case returned 4. Mode 100 allowed the known path while denying a listing.
+- Both environments counted 20 tickets, including nine urgent and eleven routine. The script used a creation mask of 027 and verified a report mode of 640. The first HTTP attempt raced server startup. Waiting for the listening message fixed it. The final run checked the process and disk usage, downloaded the report over loopback, verified byte equality and stopped the child with SIGTERM.
+- All 15 [tests](00-setup-and-tooling/11-linux-for-ai/tests/test_main.py) passed in both environments, including comparison of 512 basic modes against the standard library. Black, Ruff and pip checks passed. No host packages or permission settings changed. Both temporary containers were removed. No WSL setup, systemd service or GPU host was required or tested. The stopping point was distinguishing directory listing, path traversal and file access. No open local blockers remain.

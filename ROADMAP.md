@@ -50,8 +50,8 @@ We compared the README links, ROADMAP rows and phase folders in the local refere
 | 07 | [Docker for AI](00-setup-and-tooling/07-docker-for-ai/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/07-docker-for-ai) |
 | 08 | [Editor Setup](00-setup-and-tooling/08-editor-setup/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/08-editor-setup) |
 | 09 | [Data Management](00-setup-and-tooling/09-data-management/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/09-data-management) |
-| 10 | Terminal & Shell | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/10-terminal-and-shell) |
-| 11 | Linux for AI | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/11-linux-for-ai) |
+| 10 | [Terminal & Shell](00-setup-and-tooling/10-terminal-and-shell/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/10-terminal-and-shell) |
+| 11 | [Linux for AI](00-setup-and-tooling/11-linux-for-ai/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/11-linux-for-ai) |
 | 12 | Debugging & Profiling | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/12-debugging-and-profiling) |
 | 13 | Python for AI Engineering | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/13-python-for-ai-engineering) |
 

@@ -170,4 +170,4 @@ A Java backend can emit a stable ticket ID and the original request. A Python jo
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/data-management) · [Reference files](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/09-data-management) · [Dataset cache](https://huggingface.co/docs/datasets/en/cache) · [Hub downloads](https://huggingface.co/docs/huggingface_hub/en/guides/download) · [Apache Parquet](https://parquet.apache.org/docs/overview/) · [Apache Arrow](https://arrow.apache.org/docs/format/Columnar.html)
 
-[Previous · Editor Setup](../08-editor-setup/README.md) · **Next** · 10 · Terminal & Shell
+[Previous · Editor Setup](../08-editor-setup/README.md) · [Next · Terminal & Shell](../10-terminal-and-shell/README.md)

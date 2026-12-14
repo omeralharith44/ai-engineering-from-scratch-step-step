@@ -1,0 +1,6 @@
+*
+!Dockerfile
+!main.py
+!check_linux.sh
+!tests/
+!tests/*.py
