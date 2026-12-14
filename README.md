@@ -33,6 +33,7 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | Lab | What the program demonstrates |
 |---|---|
 | [01 · Linear Algebra Intuition](01-math-foundations/01-linear-algebra-intuition/README.md) | Trace a search result that outranks an exact match, compare dot product with cosine, then build a projection, a basis and a linear layer. |
+| [02 · Vectors, Matrices & Operations](01-math-foundations/02-vectors-matrices-operations/README.md) | Find a bias that changes results with batch order, build a dense layer, and trace which transformations can be reversed. |
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 

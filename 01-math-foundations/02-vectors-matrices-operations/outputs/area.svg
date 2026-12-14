@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="410" viewBox="0 0 924 410" role="img" aria-labelledby="title desc">
+  <title id="title">How much area survives a matrix product?</title>
+  <desc id="desc">A square of area one maps to a parallelogram of area three under W. The order of its two edges reverses. If both columns are (1, 0), the square collapses to a line of zero area.</desc>
+  <defs>
+    <g id="grid">
+      <path d="M0 -136H136 M0 -68H136 M0 68H136 M68 -136V68 M136 -136V68" stroke="#d6e1ec" fill="none"/>
+      <path d="M-14 0H163 M0 -152V81" fill="none" stroke="#698097" stroke-width="1.5"/>
+      <g font-size="14" fill="#405770" text-anchor="middle">
+        <text x="-15" y="5">0</text><text x="-15" y="-63">1</text><text x="-15" y="-131">2</text>
+        <text x="-18" y="73">-1</text><text x="68" y="21">1</text><text x="136" y="21">2</text>
+        <text x="175" y="5">x</text><text x="0" y="-160">y</text>
+      </g>
+    </g>
+    <g id="start" fill="#203b50">
+      <circle r="4"/>
+    </g>
+  </defs>
+  <rect width="924" height="410" rx="16" fill="#f8fafc"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#193047">
+    <g font-size="21" font-weight="600" text-anchor="middle">
+      <text x="154" y="36">Original square</text>
+      <text x="462" y="36">After W</text>
+      <text x="770" y="36">Collapsed square</text>
+    </g>
+    <path d="M308 21V389 M616 21V389" stroke="#d7e0ea"/>
+    <g transform="translate(85 238)">
+      <use href="#grid"/>
+      <path d="M0 0H68V-68H0Z" fill="#deedfb" stroke="#30568e" stroke-width="2"/>
+      <path d="M0 0H68" stroke="#1658ae" stroke-width="4"/>
+      <path d="M0 0V-68" stroke="#af4610" stroke-width="4" stroke-dasharray="7 3"/>
+      <circle cx="68" r="5" fill="#1658ae"/>
+      <circle cy="-68" r="5" fill="#af4610"/>
+      <use href="#start"/>
+      <text x="34" y="-29" font-weight="600" text-anchor="middle" font-size="16">1</text>
+    </g>
+    <g transform="translate(393 238)">
+      <use href="#grid"/>
+      <path d="M0 0L68 -136L136 -68L68 68Z" fill="#d6eee6" stroke="#227867" stroke-width="2"/>
+      <path d="M0 0L68 -136" stroke="#1658ae" stroke-width="4"/>
+      <path d="M0 0L68 68" stroke="#af4610" stroke-width="4" stroke-dasharray="7 3"/>
+      <circle cx="68" cy="-136" r="5" fill="#1658ae"/>
+      <circle cx="68" cy="68" r="5" fill="#af4610"/>
+      <use href="#start"/>
+      <g font-size="16" font-weight="600">
+        <text x="81" y="-135" fill="#1658ae">(1, 2)</text>
+        <text x="82" y="76" fill="#993c0c">(1, -1)</text>
+        <text x="68" y="-29" text-anchor="middle">3</text>
+      </g>
+    </g>
+    <g transform="translate(701 238)">
+      <use href="#grid"/>
+      <path d="M0 0H136" stroke="#30568e" stroke-width="4"/>
+      <path d="M0 0H68" stroke="#af4610" stroke-width="4" stroke-dasharray="7 3"/>
+      <circle cx="68" r="6" fill="#af4610"/>
+      <circle cx="136" r="4" fill="#30568e"/>
+      <use href="#start"/>
+      <text x="70" y="-35" font-size="16" text-anchor="middle" fill="#7f360e">Both edges at (1, 0)</text>
+    </g>
+    <g text-anchor="middle" font-size="17" font-weight="600">
+      <text x="154" y="356">Area 1</text>
+      <text x="462" y="356">Area 3</text>
+      <text x="770" y="356">Area 0</text>
+    </g>
+    <g text-anchor="middle" font-size="16" fill="#405770">
+      <text x="154" y="383">det(I) = 1</text>
+      <text x="462" y="383">det(W) = -3</text>
+      <text x="770" y="383">det(S) = 0</text>
+    </g>
+  </g>
+</svg>

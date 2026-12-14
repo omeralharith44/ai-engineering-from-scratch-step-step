@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/01-linear-algebra-intuition/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/02-vectors-matrices-operations/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 1 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 14 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 2 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 15 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [01 · Linear Algebra Intuition](01-math-foundations/01-linear-algebra-intuition/README.md). A shorter candidate changed the raw ranking. Its direction and the projection stayed fixed.
+- **Current** · [02 · Vectors, Matrices & Operations](01-math-foundations/02-vectors-matrices-operations/README.md). A bias on the wrong axis passed a shape check. Matching each window to its single prediction exposed the error.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 02 · Vectors, Matrices & Operations. It has not started.
-- **Verification** · 215 distinct automated tests have passed across 14 labs, including 186 previously recorded in Phase 00 and 29 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 03 · Matrix Transformations & Eigenvalues. It has not started.
+- **Verification** · 245 distinct automated tests have passed across 15 labs, including 186 previously recorded in Phase 00 and 59 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -298,3 +298,29 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\01-linear-alge
 - Row elimination found rank 2 in the three-column feature matrix. Modified Gram–Schmidt retained two perpendicular unit vectors. A matrix-vector product computes the weighted sum for each output of a bias-free linear layer. The two-stage and composed transformations both returned (7, -1). Reversing the field order flipped the second output to +1.
 - NumPy 2.5.5 agreed on vector calculations, projection, matrix products, rank and the plane from reduced QR. PyTorch 2.15.0+cpu reproduced the layer output and the dot-product gradient (10, 0). Both comparison runs, all 29 [geometry](01-math-foundations/01-linear-algebra-intuition/tests/test_geometry.py) and [application](01-math-foundations/01-linear-algebra-intuition/tests/test_lab.py) tests, Black, Ruff and pip checks passed with exit code 0. No GPU execution or live incident service was used. No open local execution issues remain.
 - **Stopping point** · Completed the geometric interpretation of the search result, projection, independent directions and linear layer. Continue with [Phase 01 · Lesson 02](ROADMAP.md#phase-01), Vectors, Matrices & Operations. The Phase 00 exam remains pending independently.
+
+### [01/02 · Vectors, Matrices & Operations](01-math-foundations/02-vectors-matrices-operations/README.md)
+
+Run from the learning project root in Windows PowerShell using the interpreter defined above. The core run disables site packages. The [optional comparisons](01-math-foundations/02-vectors-matrices-operations/compare.py) used the existing project environment.
+
+```powershell
+$lab = '.\01-math-foundations\02-vectors-matrices-operations'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\02-vectors-matrices-operations'
+& $python -I -B -X utf8 "$ref\code\matrices.py"
+& $python -B -S "$lab\main.py"
+& $python -B "$lab\main.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\compare.py" --torch
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase instructions, English notes, Python and Julia implementations and matrix prompt. There are no separate upstream lesson tests. The page builds one layer. The full Python file adds broadcast checks and a seeded two-layer run. The Julia file also previews later topics and was reviewed only. The website shortens the next title to Matrix Transformations. The roadmap retains the original folder and full title.
+- The isolated read-only reference run returned determinant 10 for its example and final values (-0.1037, 0.0308) for its seeded network. It exited with code 0.
+- The local [classes](01-math-foundations/02-vectors-matrices-operations/algebra.py) cover vector arithmetic, element-wise multiplication, matrix products, transpose, broadcasting, ReLU, identity, recursive determinants and adjugate inverses. The [area diagram](01-math-foundations/02-vectors-matrices-operations/outputs/area.svg) shows orientation reversal and loss of a dimension.
+- The two raw rows (7, 2) and (7, 11) became (2, 0) and (2, 8) with one bias per output. A deliberate column bias gave B (4, 8). Reversing the inputs gave B (2, 6) with that same error. The guarded computation matched individual results and preserved ordering. The weight determinant was -3. Undoing the offsets and weights recovered both original inputs before ReLU.
+- The untrained 3 to 4 to 2 example had four zero hidden outputs at seed 7. Seed 42 left one active value and produced (-1.62918, 0.482896). NumPy 2.5.5 agreed on both runs, the products, the correct and wrong broadcasts, the 2 × 2 and 3 × 3 inverses and a direct solve. PyTorch 2.15.0+cpu agreed before and after ReLU.
+- Both application runs, both comparison modes, all 30 [algebra](01-math-foundations/02-vectors-matrices-operations/tests/test_algebra.py) and [layer](01-math-foundations/02-vectors-matrices-operations/tests/test_layer.py) tests, Black, Ruff and dependency checks passed with exit code 0. No packages were added. The demonstration used synthetic inputs on CPU. Training, GPU execution and a live Java endpoint were outside this lab. No open local blockers remain.
+- **Stopping point** · Completed the forward calculation, the batch-order check and the limits of reversing a layer. Continue with [Phase 01 · Lesson 03](ROADMAP.md#phase-01), Matrix Transformations & Eigenvalues. The Phase 00 assessment remains pending.

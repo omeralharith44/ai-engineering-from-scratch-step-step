@@ -64,7 +64,7 @@ We compared the README links, ROADMAP rows and phase folders in the local refere
 | No. | Lesson | Reference |
 |---|---|---|
 | 01 | [Linear Algebra Intuition](01-math-foundations/01-linear-algebra-intuition/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/01-linear-algebra-intuition) |
-| 02 | Vectors, Matrices & Operations | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/02-vectors-matrices-operations) |
+| 02 | [Vectors, Matrices & Operations](01-math-foundations/02-vectors-matrices-operations/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/02-vectors-matrices-operations) |
 | 03 | Matrix Transformations & Eigenvalues | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/03-matrix-transformations) |
 | 04 | Calculus for ML: Derivatives & Gradients | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/04-calculus-for-ml) |
 | 05 | Chain Rule & Automatic Differentiation | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/05-chain-rule-and-autodiff) |
