@@ -1,0 +1,2 @@
+# Optional comparison only. The geometry and eigensolver use the standard library.
+numpy==2.5.5

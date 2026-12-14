@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/02-vectors-matrices-operations/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/03-matrix-transformations/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 2 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 15 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 3 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 16 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [02 · Vectors, Matrices & Operations](01-math-foundations/02-vectors-matrices-operations/README.md). A bias on the wrong axis passed a shape check. Matching each window to its single prediction exposed the error.
+- **Current** · [03 · Matrix Transformations & Eigenvalues](01-math-foundations/03-matrix-transformations/README.md). The same area factor hid two different keypoint positions. Resolving a vector along two eigenvectors predicted the result of three linear updates.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 03 · Matrix Transformations & Eigenvalues. It has not started.
-- **Verification** · 245 distinct automated tests have passed across 15 labs, including 186 previously recorded in Phase 00 and 59 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 04 · Calculus for ML: Derivatives & Gradients. It has not started.
+- **Verification** · 274 distinct automated tests have passed across 16 labs, including 186 previously recorded in Phase 00 and 88 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -324,3 +324,27 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\02-vectors-mat
 - The untrained 3 to 4 to 2 example had four zero hidden outputs at seed 7. Seed 42 left one active value and produced (-1.62918, 0.482896). NumPy 2.5.5 agreed on both runs, the products, the correct and wrong broadcasts, the 2 × 2 and 3 × 3 inverses and a direct solve. PyTorch 2.15.0+cpu agreed before and after ReLU.
 - Both application runs, both comparison modes, all 30 [algebra](01-math-foundations/02-vectors-matrices-operations/tests/test_algebra.py) and [layer](01-math-foundations/02-vectors-matrices-operations/tests/test_layer.py) tests, Black, Ruff and dependency checks passed with exit code 0. No packages were added. The demonstration used synthetic inputs on CPU. Training, GPU execution and a live Java endpoint were outside this lab. No open local blockers remain.
 - **Stopping point** · Completed the forward calculation, the batch-order check and the limits of reversing a layer. Continue with [Phase 01 · Lesson 03](ROADMAP.md#phase-01), Matrix Transformations & Eigenvalues. The Phase 00 assessment remains pending.
+
+### [01/03 · Matrix Transformations & Eigenvalues](01-math-foundations/03-matrix-transformations/README.md)
+
+Run from the learning project root in Windows PowerShell.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\03-matrix-transformations'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\03-matrix-transformations'
+& $python -I -B -X utf8 "$ref\code\transformations.py"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --geometry
+& $python -B "$lab\compare.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase instructions, English notes, Python and Julia implementations and visualization prompt. The reference lesson has no separate tests. The isolated reference Python run exited with code 0. The two operation orders sent (1, 0) to (0, 0.5) and (0, 2). The symmetric example had eigenvalues 3 and 1. Julia was reviewed only. The page points ahead to PCA in Phase 02. The verified roadmap introduces dimensionality reduction in Phase 01, Lesson 10. The order is unchanged.
+- The [geometry implementation](01-math-foundations/03-matrix-transformations/transforms.py) covers 2D and 3D rotation, scaling, shear, reflection and composition. The [corner diagram](01-math-foundations/03-matrix-transformations/outputs/order.svg) shows (2, 1) moving to (-2, 1) or (-0.5, 4) with determinant 1 in both cases. The extended run without site packages traced four square corners, three rotation axes and eight circle points. The combined determinant matched the product 1.2.
+- The [2D solver](01-math-foundations/03-matrix-transformations/spectrum.py) found the two diagonal eigenlines of the symmetric example. Both residuals printed as 0.00e+00. Reconstructing the matrix recovered rows (2, 1) and (1, 2). Three passes sent (2, 1) to (41, 40). The previous weights sent (3, 4) through (7, 2) to (9, 12) without bias or ReLU. A quarter turn produced the complex roots i and -i. The solver returns vectors only for real roots.
+- [NumPy 2.5.5](01-math-foundations/03-matrix-transformations/compare.py) agreed on the geometry and all ten spectra. Interpreting the symmetric example as covariance gave a 75% share of variance along the first principal direction. Both local runs, the comparison, all 29 [geometry](01-math-foundations/03-matrix-transformations/tests/test_transforms.py) and [spectrum](01-math-foundations/03-matrix-transformations/tests/test_spectrum.py) tests, Black, Ruff and dependency checks passed with exit code 0. No packages were added. Only synthetic coordinates were used on CPU. Pixel resampling and model training were outside this lab. No local blockers remain.
+- **Stopping point** · Completed the keypoint check, eigenvalue derivation, real diagonalization, repeated updates and failure cases. Continue with [Phase 01 · Lesson 04](ROADMAP.md#phase-01), Calculus for ML: Derivatives & Gradients. The Phase 00 assessment remains pending.

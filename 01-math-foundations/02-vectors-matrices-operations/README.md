@@ -271,4 +271,4 @@ A Java batch endpoint can attach a request ID to each row and define the feature
 
 [Matrix explanation guide](outputs/prompt-matrix-operations.md) · [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/vectors-matrices-operations) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/02-vectors-matrices-operations/code/matrices.py)
 
-[Previous · Linear Algebra Intuition](../01-linear-algebra-intuition/README.md) · [Next · Matrix Transformations & Eigenvalues](../../ROADMAP.md#phase-01)
+[Previous · Linear Algebra Intuition](../01-linear-algebra-intuition/README.md) · [Next · Matrix Transformations & Eigenvalues](../03-matrix-transformations/README.md)

@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="924" height="382" viewBox="0 0 924 382" role="img" aria-labelledby="title desc">
+  <title id="title">Identical area, different keypoint</title>
+  <desc id="desc">The orange marker on a two-by-one rectangle starts at (2, 1). Rotating then scaling sends it to (-2, 1). Scaling then rotating sends it to (-0.5, 4). Each rectangle has area two, with equal units on both axes.</desc>
+  <defs>
+    <g id="grid">
+      <g fill="none" stroke-width="1">
+        <path d="M-86 -172V15 M-43 -172V15 M43 -172V15 M86 -172V15 M-106 -43H106 M-106 -86H106 M-106 -129H106 M-106 -172H106" stroke="#d8e2e9"/>
+        <path d="M-112 0H112 M0 15V-189" stroke="#5d7489" stroke-width="1.5"/>
+      </g>
+      <g fill="#405770" font-size="15" text-anchor="middle">
+        <text x="-86" y="24">-2</text><text x="-43" y="24">-1</text>
+        <text y="24">0</text><text x="43" y="24">1</text><text x="86" y="24">2</text>
+        <text x="-122" y="-38">1</text><text x="-122" y="-81">2</text>
+        <text x="-122" y="-124">3</text><text x="-122" y="-167">4</text>
+        <text x="125" y="5">x</text><text x="14" y="-185">y</text>
+      </g>
+    </g>
+    <g id="origin"><circle r="4" fill="#152d46"/></g>
+    <g id="point"><circle r="7" fill="#cb4a13" stroke="#fff" stroke-width="2"/></g>
+  </defs>
+  <rect width="924" height="382" fill="#f9fbfd" rx="16"/>
+  <g font-family="Segoe UI, Arial, sans-serif" fill="#193047" text-anchor="middle">
+    <path d="M308 20V360 M616 20V360" stroke="#d8e2e9"/>
+    <g font-weight="600" font-size="21">
+      <text x="154" y="38">Input</text>
+      <text x="462" y="38">Rotate, then scale</text>
+      <text x="770" y="38">Scale, then rotate</text>
+    </g>
+    <g transform="translate(154 257)">
+      <use href="#grid"/>
+      <rect x="0" y="-43" width="86" height="43" fill="#d6e8fa" stroke="#245797" stroke-width="2.5"/>
+      <use href="#origin"/><use href="#point" x="86" y="-43"/>
+    </g>
+    <g transform="translate(462 257)">
+      <use href="#grid"/>
+      <rect x="-86" y="-43" width="86" height="43" fill="#ccece4" stroke="#067965" stroke-width="2.5"/>
+      <use href="#origin"/><use href="#point" x="-86" y="-43"/>
+    </g>
+    <g transform="translate(770 257)">
+      <use href="#grid"/>
+      <rect x="-21.5" y="-172" width="21.5" height="172" fill="#ccece4" stroke="#067965" stroke-width="2.5"/>
+      <use href="#origin"/><use href="#point" x="-21.5" y="-172"/>
+    </g>
+    <g font-size="19" font-weight="600">
+      <text x="154" y="320">p = (2, 1)</text>
+      <text x="462" y="320">S R p = (-2, 1)</text>
+      <text x="770" y="320">R S p = (-0.5, 4)</text>
+    </g>
+    <g font-size="16" fill="#405770">
+      <text x="154" y="350">Area 2 × 1 = 2</text>
+      <text x="462" y="350">Area 2 × 1 = 2</text>
+      <text x="770" y="350">Area 0.5 × 4 = 2</text>
+    </g>
+  </g>
+</svg>
