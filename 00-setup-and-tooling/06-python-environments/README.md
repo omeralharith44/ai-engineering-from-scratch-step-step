@@ -169,4 +169,4 @@ A Java support backend can compare the ticket IDs returned by an existing Python
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/setup-and-tooling/python-environments) · [Reference script](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/06-python-environments/code/env_setup.sh) · [Python packaging](https://packaging.python.org/en/latest/guides/writing-pyproject-toml/) · [uv lock generation](https://docs.astral.sh/uv/pip/compile/) · [Conda guidance](https://docs.conda.io/projects/conda/en/stable/user-guide/tasks/manage-environments.html) · [CUDA compatibility](https://docs.nvidia.com/deploy/cuda-compatibility/latest/minor-version-compatibility.html)
 
-[Previous · Jupyter Notebooks](../05-jupyter-notebooks/README.md) · **Next** · 07 · Docker for AI
+[Previous · Jupyter Notebooks](../05-jupyter-notebooks/README.md) · **Next** · [07 · Docker for AI](../07-docker-for-ai/README.md)

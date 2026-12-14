@@ -1,18 +1,18 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/06-python-environments/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](00-setup-and-tooling/07-docker-for-ai/README.md)
 
 ## Current position
 
-**Phase 00 · Setup & Tooling** has 6 of 13 labs complete. Overall progress is 6 of 542 lessons and 0 of 20 phases.
+**Phase 00 · Setup & Tooling** has 7 of 13 labs complete. Overall progress is 7 of 542 lessons and 0 of 20 phases.
 
-- **Current** · 06 · Python Environments. Two isolated interpreters verified an API migration against the same five tickets.
-- **Next** · 07 · Docker for AI. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/07-docker-for-ai) and the corresponding course page.
-- **Verification** · 70 automated tests have passed across the six labs, including 11 in the environment lab. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU and live provider paths remain untested.
+- **Current** · 07 · Docker for AI. Windows and Linux produced the same ticket IDs. The Qdrant collection survived container replacement and a Docker restart.
+- **Next** · 08 · Editor Setup. Start with the [reference lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/00-setup-and-tooling/08-editor-setup) and the corresponding course page.
+- **Verification** · 83 distinct automated tests have passed across the seven labs. The same 13 Docker lab tests passed on both Windows and Linux. No local execution blockers remain. The API experiment uses a simulated model. Cloud GPU, CUDA container execution and live provider paths remain untested.
 
 | Remaining lessons | Phase 00 topics in order |
 |---|---|
-| 07–08 | Docker for AI, Editor Setup |
+| 08 | Editor Setup |
 | 09–13 | Data Management, Terminal & Shell, Linux for AI, Debugging & Profiling, Python for AI Engineering |
 
 The phase exam is due after Lesson 13. Follow the [roadmap](ROADMAP.md) for subsequent phases.
@@ -114,3 +114,25 @@ $lab = '.\00-setup-and-tooling\06-python-environments'
 - Compiled [legacy.lock](00-setup-and-tooling/06-python-environments/legacy.lock) and [modern.lock](00-setup-and-tooling/06-python-environments/modern.lock) from [pyproject.toml](00-setup-and-tooling/06-python-environments/pyproject.toml) with `uv pip compile` and SHA-256 hashes. Both isolated environments use Python 3.14.7. The project retained NumPy 2.5.5.
 - Requesting both exact pins in a single pip dry run produced the expected `ResolutionImpossible` and exit code 1. The same [probe](00-setup-and-tooling/06-python-environments/probe.py) observed `DeprecationWarning` for `np.in1d` on NumPy 2.3.5 and `AttributeError` on 2.5.5. Both versions selected T4 and T5 using `np.isin`.
 - Initial and repeat setup, comparison, all 11 [tests](00-setup-and-tooling/06-python-environments/tests/test_environments.py) and dependency checks for all three environments passed with exit code 0. Both lesson environments are ignored by Git. The last step connected import paths, lockfiles and behavior checks to safe upgrades.
+
+### [00/07 · Docker for AI](00-setup-and-tooling/07-docker-for-ai/README.md)
+
+Run from the project root in PowerShell 7 with Docker Desktop in Linux container mode. The [lesson](00-setup-and-tooling/07-docker-for-ai/README.md) includes the CPU tensor build and Linux test commands.
+
+```powershell
+$lab = '.\00-setup-and-tooling\07-docker-for-ai'
+$file = "$lab\compose.yaml"
+& $python -B "$lab\main.py"
+& $python -B -m unittest discover -s $lab -v
+docker compose -f $file config --quiet
+docker compose -f $file up -d --build --wait --wait-timeout 90
+& "$lab\verify_stack.ps1"
+docker compose -f $file down
+```
+
+- Reviewed the course page, phase instructions, lesson text and reference Dockerfile and Compose configuration. The reference lesson includes no separate test or output directory. The local adaptation uses a CPU service, synthetic CSV data and a separate Qdrant database.
+- Compared image layers, build caching, port publication, service discovery, bind mounts and named volumes. The API ran as UID 10001. The CSV mount was read-only. Only the API port was published, on loopback.
+- Docker Engine 29.7.2 and Compose 5.3.1 built the service and started Qdrant. The HTTP calls returned 4, 2 and 1 urgent IDs at 0.50, 0.70 and 0.90. Invalid thresholds returned 400 and unknown routes returned 404. The 13 [tests](00-setup-and-tooling/07-docker-for-ai/tests/test_main.py) passed on Windows with Python 3.14.7 and in Linux with Python 3.12.16.
+- The first tensor build reported missing NumPy support. Adding NumPy 2.5.5 to the tensor stage removed the warning. PyTorch 2.6.0+cpu selected T4 and T5 at 0.70, matching the standard-library result. Docker listed the API image at 177 MB and the CPU tensor image at 1.37 GB.
+- The [stack check](00-setup-and-tooling/07-docker-for-ai/verify_stack.ps1) confirmed a new Qdrant container ID and verified the existing empty lab collection with a read-only request. After a Docker restart, `docker compose -f $file up -d --no-build --pull never --wait` and `docker compose -f $file exec -T api python check_db.py` verified persistence again. The final shutdown left zero lab containers and retained the named volume.
+- The Windows host has Intel Iris Xe graphics. The optional CUDA configuration passed `docker build --check`. No NVIDIA image build or CUDA execution was performed. The CPU lab has no open blockers. The final comparison covered storage lifetime and separation of the backend, application runtime and database.
