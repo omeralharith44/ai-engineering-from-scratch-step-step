@@ -1,0 +1,7 @@
+# Optional CPU experiments and figures. The small lab needs only Python.
+numpy==2.5.5
+scipy==1.18.1
+scikit-learn==1.10.0
+threadpoolctl==3.8.0
+umap-learn==0.6.1
+matplotlib==3.11.2

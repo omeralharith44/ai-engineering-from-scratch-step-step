@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/09-information-theory/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/10-dimensionality-reduction/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 9 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 22 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 10 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 23 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [09 · Information Theory — Entropy and KL Divergence](01-math-foundations/09-information-theory/README.md). Explained the constant forecast's minimum loss, measured the value of request size and checked stable classification losses, gradients and token perplexity.
+- **Current** · [10 · Dimensionality Reduction — PCA, t-SNE, UMAP](01-math-foundations/10-dimensionality-reduction/README.md). Built linear and kernel PCA, examined neighborhood weights, reconstructed digits and compared classifier performance and neighbor recall.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 10 · Dimensionality Reduction — PCA, t-SNE, UMAP. It has not started.
-- **Verification** · 500 distinct automated tests have passed across 22 labs, including 186 previously recorded in Phase 00 and 314 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 11 · Singular Value Decomposition. It has not started.
+- **Verification** · 546 distinct automated tests have passed across 23 labs, including 186 previously recorded in Phase 00 and 360 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -514,3 +514,34 @@ node --no-warnings "$ref\code\information_theory.ts"
 - [Classification](01-math-foundations/09-information-theory/classification.py) at index 1 with logits (5, 2, 0.5) cost 3.059114 nats. The extreme case (1000, −1000) retained a finite loss of 2000. Compared four smoothing levels, checked the score gradient by finite differences and obtained perplexity 1.632993 for two tokens and 50 for the uniform baseline. The [guide](01-math-foundations/09-information-theory/outputs/skill-information-theory.md) summarizes scoring choices.
 - [SciPy and PyTorch CPU checks](01-math-foundations/09-information-theory/compare.py) matched five distribution pairs, the grouped loss and token perplexity. The largest absolute difference across seven losses and their gradients was 1.11e-16. Both application modes, figure generation, comparison, all 39 [information](01-math-foundations/09-information-theory/tests/test_information.py) and [classification](01-math-foundations/09-information-theory/tests/test_classification.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No packages were installed. No real traffic, held-out evaluation, language model training, GPU run or deployment was attempted. No local blockers remain.
 - **Stopping point** · Completed Information Theory. Continue with [Phase 01 · Lesson 10](ROADMAP.md#phase-01), Dimensionality Reduction — PCA, t-SNE, UMAP. The Phase 00 assessment remains pending.
+
+### [01/10 · Dimensionality Reduction — PCA, t-SNE, UMAP](01-math-foundations/10-dimensionality-reduction/README.md)
+
+Run from the learning project root in Windows PowerShell. The reference checks below run the in-memory examples only. The optional experiments use the [lesson dependencies](01-math-foundations/10-dimensionality-reduction/requirements.txt) and a local ignored cache.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\10-dimensionality-reduction'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\10-dimensionality-reduction'
+& $python -I -B -c "import runpy,sys; lab=runpy.run_path(sys.argv[1]); lab['demo_synthetic'](); lab['demo_reconstruction_error'](); lab['demo_kernel_pca']()" "$ref\code\dim_reduction.py"
+node --no-warnings "$ref\code\dim_reduction.ts"
+& $python -B -m pip --disable-pip-version-check install --no-cache-dir --only-binary=:all: umap-learn "numpy==2.5.5" "scipy==1.18.1" "scikit-learn==1.10.0"
+& $python -B -S "$lab\dataset.py"
+& $python -B -S "$lab\main.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\maps.py"
+& $python -B "$lab\figures.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [phase index](https://aiengineeringfromscratch.com/phase/math-foundations), indexed [lesson text](https://aiengineeringfromscratch.com/learn/math-foundations/dimensionality-reduction), local English notes, phase overview, [Python example](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/10-dimensionality-reduction/code/dim_reduction.py), TypeScript, Julia and decision guide. The direct lesson URL was unavailable to the web reader. No separate automated tests were present in the reference lesson. The Python synthetic, reconstruction and ring demos and the TypeScript program exited with code 0. The Python 3D fit retained 99.93%. Julia was unavailable on PATH. The reference OpenML path was left unexecuted.
+- Installed umap-learn 0.6.1, numba 0.68.1, llvmlite 0.50.0 and pynndescent 0.8.2 in the project environment. The [data loader](01-math-foundations/10-dimensionality-reduction/dataset.py) verified the public Keras MNIST archive. The local study used the first 5,000 training images scaled by 255. No system changes were needed.
+- Built [PCA and RBF kernel PCA](01-math-foundations/10-dimensionality-reduction/pca.py) and [neighborhood calculations](01-math-foundations/10-dimensionality-reduction/neighborhoods.py) with the standard library. The first latency component explained 90% of variance, lost the slower-server distinction and produced MSE 1. The 24-point [rings](01-math-foundations/10-dimensionality-reduction/outputs/rings.png) separated on the first RBF axis at gamma 0.5. Independent small PCA reconstructions agreed within 6.77e-15. The five informative columns with 45 redundant or 45 noise features needed 5 or 46 components respectively for 95% [variance](01-math-foundations/10-dimensionality-reduction/outputs/variance.png).
+- The [MNIST experiment](01-math-foundations/10-dimensionality-reduction/compare.py) needed 148 components for 95% variance. At 10, 50 and 200 components, per-pixel [reconstruction MSE](01-math-foundations/10-dimensionality-reduction/outputs/reconstruction.png) was 0.03401010, 0.01147254 and 0.00210954. Training-only PCA and logistic regression gave a validation tie at 90.25% for 50 and 200. Selecting 50, refitting on 4,000 development rows and evaluating on 1,000 held-out rows gave 92.1%.
+- Compared [maps](01-math-foundations/10-dimensionality-reduction/outputs/methods.png) with identical inputs to the two nonlinear methods. The running reference uses PCA to 50 dimensions first, whereas the page illustrates direct mapping. Recall of original ten-neighbor sets was 4.40% for PCA in 2D, 45.46% for [t-SNE](01-math-foundations/10-dimensionality-reduction/outputs/perplexity.png) at perplexity 30 and 32.61% for [UMAP](01-math-foundations/10-dimensionality-reduction/outputs/umap.png) at 15 neighbors and minimum distance 0.1. Repeated all three UMAP fits with the initial compatibility setting explicit and matched their coordinates exactly. Verified all eight recall values by direct set intersection.
+- All 46 [PCA](01-math-foundations/10-dimensionality-reduction/tests/test_pca.py) and [neighborhood](01-math-foundations/10-dimensionality-reduction/tests/test_neighborhoods.py) tests passed with and without site packages. Data verification, application, comparison, mapping, six figures, Black, Ruff and pip check succeeded. See the [selection guide](01-math-foundations/10-dimensionality-reduction/outputs/skill-dimensionality-reduction.md). The study used one layout seed and CPU execution. The official MNIST test split, deployment, production traffic and GPU execution were outside the study. No local blockers remain.
+- **Stopping point** · Completed dimensionality reduction. Continue with [Phase 01 · Lesson 11](ROADMAP.md#phase-01), Singular Value Decomposition. The Phase 00 assessment remains pending.

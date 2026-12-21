@@ -41,6 +41,7 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | [07 · Bayes' Theorem & Statistical Thinking](01-math-foundations/07-bayes-theorem/README.md) | Infer cache misses from speed, classify support tickets and quantify uncertainty in an A/B comparison. |
 | [08 · Optimization — Gradient Descent Family](01-math-foundations/08-optimization/README.md) | Compare four update rules, diagnose unstable learning rates and recover a known success probability from shuffled batches. |
 | [09 · Information Theory — Entropy and KL Divergence](01-math-foundations/09-information-theory/README.md) | Explain the constant predictor's loss, measure how much request size helps and score token predictions from logits. |
+| [10 · Dimensionality Reduction — PCA, t-SNE, UMAP](01-math-foundations/10-dimensionality-reduction/README.md) | Find a routing signal lost by PCA, reconstruct handwritten digits and check which neighbors survive in 2D maps. |
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 
