@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/05-chain-rule-and-autodiff/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/06-probability-and-distributions/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 5 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 18 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 6 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 19 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [05 · Chain Rule & Automatic Differentiation](01-math-foundations/05-chain-rule-and-autodiff/README.md). Forward and reverse modes reproduced the previous gradients. A scalar engine trained a 2-4-1 network on XOR and matched PyTorch across 101 states.
+- **Current** · [06 · Probability & Distributions](01-math-foundations/06-probability-and-distributions/README.md). Conditioned slow-request rates on cache outcomes, simulated batch means and verified stable cross-entropy and its gradients against PyTorch.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 06 · Probability & Distributions. It has not started.
-- **Verification** · 345 distinct automated tests have passed across 18 labs, including 186 previously recorded in Phase 00 and 159 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 07 · Bayes' Theorem & Statistical Thinking. It has not started.
+- **Verification** · 386 distinct automated tests have passed across 19 labs, including 186 previously recorded in Phase 00 and 200 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -401,3 +401,31 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\05-chain-rule-
 - At seed 42 the maximum absolute discrepancy across 17 initial gradients was 4.70e-11. The [XOR run](01-math-foundations/05-chain-rule-and-autodiff/outputs/xor.svg) reduced MSE from 1.037266 to 0.043593 over 100 updates and classified all four training rows correctly. The [PyTorch comparison](01-math-foundations/05-chain-rule-and-autodiff/compare.py) matched scores, losses, parameters and gradients in 101 states on CPU float64. It also passed gradcheck, matched five ReLU derivatives in three regimes and demonstrated gradient accumulation across separate calls.
 - Both local program modes, the comparison, all 37 [engine](01-math-foundations/05-chain-rule-and-autodiff/tests/test_autodiff.py) and [network](01-math-foundations/05-chain-rule-and-autodiff/tests/test_network.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No packages were added. The engine supports first-order scalar derivatives and resets reachable gradients per call. All XOR rows were training data. GPU training and live deployment were outside the lab. No local blockers remain.
 - **Stopping point** · Completed the chain rule, the two differentiation modes, shared paths, numerical checks and XOR training. Continue with [Phase 01 · Lesson 06](ROADMAP.md#phase-01), Probability & Distributions. The Phase 00 assessment remains pending.
+
+### [01/06 · Probability & Distributions](01-math-foundations/06-probability-and-distributions/README.md)
+
+Run from the learning project root in Windows PowerShell. The reference script has an optional plot writer. Isolated mode with site packages disabled skipped that branch.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\06-probability-and-distributions'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\06-probability-and-distributions'
+& $python -I -B -S -X utf8 "$ref\code\probability.py"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --details
+& $python -B -S "$lab\figure.py"
+& $python -B "$lab\compare.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [course page](https://aiengineeringfromscratch.com/learn/math-foundations/probability-and-distributions), phase notes, reference English lesson, Python and Julia sources, and distribution selection guide. The lesson includes demonstrations and no separate software test suite. GitHub's Python file view and the local reference were accessible. The 542 roadmap rows match the reference lesson directories in order.
+- The isolated reference Python demonstration exited with code 0. It reported a three-class loss of 0.4170, log probability −230.2585 for 50 tokens and SD 0.0524 for means of 30 draws. The reference plot and Julia program were not run. The course overflow illustration depends on the numeric format. Local Python evaluated exp(102) as 1.9863e+44 and raised OverflowError for exp(1002). The local sampler uses log1p to handle a zero uniform draw and rejects invalid conditioning probabilities.
+- The [request log](01-math-foundations/06-probability-and-distributions/main.py) produced a 14% slow rate across 100 synthetic records, 5% among hits and 50% among misses. The two-point penalty model gave mean 14 ms, variance 1204 ms² and SD 34.70 ms. A separate 6 × 6 queue and shard model factored into its marginals. Covered probability mass, density, intervals, Bernoulli, categorical, Poisson, uniform, normal and exponential models.
+- With 10,000 draws the sampled exponential mean was 0.4960 s against 0.5 s. The first histogram bin held 0.3929 against 0.3935 expected. [Uniform batch means](01-math-foundations/06-probability-and-distributions/outputs/means.svg) gave observed SDs 0.2877, 0.2023, 0.1286 and 0.0524 at sizes 1, 2, 5 and 30. The seeded [generator](01-math-foundations/06-probability-and-distributions/figure.py) uses identical density axes.
+- The [classifier](01-math-foundations/06-probability-and-distributions/scoring.py) gave probabilities (0.665241, 0.244728, 0.090031). The second class had loss 1.407606. A gap of 1000 gave a rounded probability of zero and finite loss 1000. A 200-token product rounded to zero while the best log score remained −921.0340. [NumPy and PyTorch](01-math-foundations/06-probability-and-distributions/compare.py) matched the marginals, moments, 40,000 means, twelve Poisson masses, three normal areas and four classifier cases including gradients on CPU float64. The five-class loss matched at 0.420881200.
+- Both local program modes, SVG generation, the comparison, all 41 [distribution](01-math-foundations/06-probability-and-distributions/tests/test_probability.py), [sampling](01-math-foundations/06-probability-and-distributions/tests/test_sampling.py) and [scoring](01-math-foundations/06-probability-and-distributions/tests/test_scoring.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No new packages were needed. The log is synthetic. No production calibration, live traffic, Java integration or GPU run was attempted. No local blockers remain.
+- **Stopping point** · Completed probability models, conditional rates, simulation, the central limit theorem, log scores and cross-entropy. Continue with [Phase 01 · Lesson 07](ROADMAP.md#phase-01), Bayes' Theorem & Statistical Thinking. The Phase 00 assessment remains pending.

@@ -256,4 +256,4 @@ For gradient checks, hold inputs fixed, select smooth test points and compare ag
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/chain-rule-and-autodiff) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/05-chain-rule-and-autodiff/code/autodiff.py)
 
-[Previous · Calculus for ML — Derivatives & Gradients](../04-calculus-for-ml/README.md) · [Next · Probability & Distributions](../../ROADMAP.md#phase-01)
+[Previous · Calculus for ML — Derivatives & Gradients](../04-calculus-for-ml/README.md) · [Next · Probability & Distributions](../06-probability-and-distributions/README.md)

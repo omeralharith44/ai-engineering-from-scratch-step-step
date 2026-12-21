@@ -37,6 +37,7 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | [03 · Matrix Transformations & Eigenvalues](01-math-foundations/03-matrix-transformations/README.md) | Catch a misplaced image annotation despite equal areas, then predict repeated updates using eigenvectors. |
 | [04 · Calculus for ML — Derivatives & Gradients](01-math-foundations/04-calculus-for-ml/README.md) | Trace a weight update, catch a missing batch average and fit a line with hand-derived gradients. |
 | [05 · Chain Rule & Automatic Differentiation](01-math-foundations/05-chain-rule-and-autodiff/README.md) | Build a scalar autodiff engine, trace shared gradients and train a four-neuron hidden layer on XOR. |
+| [06 · Probability & Distributions](01-math-foundations/06-probability-and-distributions/README.md) | Trace slow requests through a cache, simulate batch averages and compute stable classification loss from logits. |
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 
