@@ -286,4 +286,4 @@ A Bayesian 90% credible interval assigns 90% posterior probability to a range un
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/bayes-theorem) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/07-bayes-theorem/code/bayes.py) · [Reference reasoning prompt](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/07-bayes-theorem/outputs/prompt-bayesian-reasoning.md)
 
-[Previous · Probability & Distributions](../06-probability-and-distributions/README.md) · [Next · Optimization — Gradient Descent Family](../../ROADMAP.md#phase-01)
+[Previous · Probability & Distributions](../06-probability-and-distributions/README.md) · [Next · Optimization — Gradient Descent Family](../08-optimization/README.md)

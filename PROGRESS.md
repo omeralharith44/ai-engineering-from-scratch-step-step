@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/07-bayes-theorem/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/08-optimization/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 7 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 20 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 8 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 21 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [07 · Bayes' Theorem & Statistical Thinking](01-math-foundations/07-bayes-theorem/README.md). Inferred cache state, built a ticket classifier and verified simulated posterior probabilities with numerical integration.
+- **Current** · [08 · Optimization — Gradient Descent Family](01-math-foundations/08-optimization/README.md). Compared four optimizers, five learning rate schedules and three batch sizes. Checked updates against PyTorch and a known likelihood optimum.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 08 · Optimization — Gradient Descent Family. It has not started.
-- **Verification** · 423 distinct automated tests have passed across 20 labs, including 186 previously recorded in Phase 00 and 237 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 09 · Information Theory — Entropy, KL Divergence. It has not started.
+- **Verification** · 461 distinct automated tests have passed across 21 labs, including 186 previously recorded in Phase 00 and 275 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -458,3 +458,31 @@ node --no-warnings --disable-warning=ExperimentalWarning "$ref\code\bayes.ts"
 - [Library checks](01-math-foundations/07-bayes-theorem/compare.py) matched scikit-learn for 10 messages at four positive smoothing levels and SciPy for four posterior means and deviations. A seeded simulation of 100,000 rate pairs gave 92.541% for B exceeding A. Integration gave 92.448038%, a difference of 1.12 simulation standard errors. Relative lift had median 29.59% and a central 90% credible interval from −3.63% to 75.19%. Numerical integration also verified all three lift quantiles.
 - Both application modes, figure generation, comparison, 37 [inference](01-math-foundations/07-bayes-theorem/tests/test_inference.py) and [classifier](01-math-foundations/07-bayes-theorem/tests/test_classifier.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No packages were added. Experiments used synthetic inputs. No live deployment, generalization study or real traffic experiment was performed. No local blockers remain.
 - **Stopping point** · Completed Bayes' theorem, Naive Bayes, parameter estimation, conjugate updating and Bayesian A/B comparison. Continue with [Phase 01 · Lesson 08](ROADMAP.md#phase-01), Optimization — Gradient Descent Family. The Phase 00 assessment remains pending.
+
+### [01/08 · Optimization — Gradient Descent Family](01-math-foundations/08-optimization/README.md)
+
+Run from the learning project root in Windows PowerShell. The Python reference uses only math and prints its results.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\08-optimization'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\08-optimization'
+& $python -I -B -S -X utf8 "$ref\code\optimizers.py"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --details
+& $python -B -S -X utf8 "$lab\figure.py"
+& $python -B "$lab\compare.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Read the [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/optimization), phase instructions, local English notes, Python and Julia implementations and optimizer guide. The GitHub file views and raw endpoint were inaccessible via the web tool. The local reference had demonstrations and no separate test suite. Julia was unavailable on PATH. The 542 reference lesson directories match the roadmap in order.
+- Reference Python exited with code 0. The deterministic Rosenbrock example uses a strict 1e-4 threshold for the trajectory and 0.01 for the rate sweep. The local [experiments](01-math-foundations/08-optimization/experiments.py) track both, plus the first step that stays under 1e-4 through the end. GD at 0.0005 and momentum at 0.0001 with coefficient 0.9 ended at 0.04083385 and 0.00355685. The added RMSprop run at 0.001 ended at 0.00024709.
+- [Adam](01-math-foundations/08-optimization/optimizers.py) at 0.01 first crossed 1e-4 on step 767 in both Python implementations. The local final loss was 2.0370e-10 versus 8.1786e-10 with the reference arithmetic order. A controlled reordering reproduced the latter. The local fixed-rate run stayed below 1e-4 from 4,850. The [step decay run](01-math-foundations/08-optimization/outputs/adam-loss.svg) stayed below it from 767. Momentum 0.99 first crossed on 278 and stayed below from 1,103. GD rates 0.005 and 0.01 triggered the divergence guard on attempts 7 and 5.
+- Compared constant, staircase, exponential, cosine and warmup plus cosine schedules. Covered convexity, curved valleys, stationary saddle points and the exact quadratic stability range. All four methods stayed at the exact saddle from a cold start. Over 80 passes through the previous 7/10 example, batch sizes 10, 2 and 1 produced estimates 0.699979, 0.702297 and 0.719322 from 80, 400 and 800 updates.
+- [PyTorch CPU float64](01-math-foundations/08-optimization/compare.py) matched the first 100 independent updates of each method with maximum absolute weight gap 1.11e-16. It also matched binary losses and gradients at six logits and three schedules across 5,000 rates each. Warmup was tested locally. Framework trajectories beyond 100 updates, GPU training, validation performance and deployment were outside the experiment.
+- Both application modes, SVG generation, library comparison, all 38 [optimizer](01-math-foundations/08-optimization/tests/test_optimizers.py) and [experiment](01-math-foundations/08-optimization/tests/test_experiments.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No dependencies were installed. No local blockers remain.
+- **Stopping point** · Completed the gradient descent family, optimizer memory, batch effects, schedules and loss geometry. Continue with [Phase 01 · Lesson 09](ROADMAP.md#phase-01), Information Theory — Entropy, KL Divergence. The Phase 00 assessment remains pending.
