@@ -300,4 +300,4 @@ A service needs a versioned class order, documented units, held-out checks of ca
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/probability-and-distributions) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/06-probability-and-distributions/code/probability.py) · [Reference selection guide](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/06-probability-and-distributions/outputs/skill-probability-reasoning.md)
 
-[Previous · Chain Rule & Automatic Differentiation](../05-chain-rule-and-autodiff/README.md) · [Next · Bayes' Theorem & Statistical Thinking](../../ROADMAP.md#phase-01)
+[Previous · Chain Rule & Automatic Differentiation](../05-chain-rule-and-autodiff/README.md) · [Next · Bayes' Theorem & Statistical Thinking](../07-bayes-theorem/README.md)

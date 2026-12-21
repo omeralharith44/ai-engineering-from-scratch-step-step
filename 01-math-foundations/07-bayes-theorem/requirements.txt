@@ -1,0 +1,4 @@
+# Only needed for the independent checks in compare.py.
+numpy==2.5.5
+scikit-learn==1.10.0
+scipy==1.18.1

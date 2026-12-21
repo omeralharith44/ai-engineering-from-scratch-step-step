@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/06-probability-and-distributions/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/07-bayes-theorem/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 6 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 19 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 7 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 20 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [06 · Probability & Distributions](01-math-foundations/06-probability-and-distributions/README.md). Conditioned slow-request rates on cache outcomes, simulated batch means and verified stable cross-entropy and its gradients against PyTorch.
+- **Current** · [07 · Bayes' Theorem & Statistical Thinking](01-math-foundations/07-bayes-theorem/README.md). Inferred cache state, built a ticket classifier and verified simulated posterior probabilities with numerical integration.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 07 · Bayes' Theorem & Statistical Thinking. It has not started.
-- **Verification** · 386 distinct automated tests have passed across 19 labs, including 186 previously recorded in Phase 00 and 200 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 08 · Optimization — Gradient Descent Family. It has not started.
+- **Verification** · 423 distinct automated tests have passed across 20 labs, including 186 previously recorded in Phase 00 and 237 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -429,3 +429,32 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\06-probability
 - The [classifier](01-math-foundations/06-probability-and-distributions/scoring.py) gave probabilities (0.665241, 0.244728, 0.090031). The second class had loss 1.407606. A gap of 1000 gave a rounded probability of zero and finite loss 1000. A 200-token product rounded to zero while the best log score remained −921.0340. [NumPy and PyTorch](01-math-foundations/06-probability-and-distributions/compare.py) matched the marginals, moments, 40,000 means, twelve Poisson masses, three normal areas and four classifier cases including gradients on CPU float64. The five-class loss matched at 0.420881200.
 - Both local program modes, SVG generation, the comparison, all 41 [distribution](01-math-foundations/06-probability-and-distributions/tests/test_probability.py), [sampling](01-math-foundations/06-probability-and-distributions/tests/test_sampling.py) and [scoring](01-math-foundations/06-probability-and-distributions/tests/test_scoring.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No new packages were needed. The log is synthetic. No production calibration, live traffic, Java integration or GPU run was attempted. No local blockers remain.
 - **Stopping point** · Completed probability models, conditional rates, simulation, the central limit theorem, log scores and cross-entropy. Continue with [Phase 01 · Lesson 07](ROADMAP.md#phase-01), Bayes' Theorem & Statistical Thinking. The Phase 00 assessment remains pending.
+
+### [01/07 · Bayes' Theorem & Statistical Thinking](01-math-foundations/07-bayes-theorem/README.md)
+
+Run from the learning project root in Windows PowerShell. The TypeScript reference ran directly with Node 24.19.0. Both reference programs were reviewed for side effects before execution.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\07-bayes-theorem'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\07-bayes-theorem'
+& $python -I -B -S -X utf8 "$ref\code\bayes.py"
+node --no-warnings --disable-warning=ExperimentalWarning "$ref\code\bayes.ts"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --details
+& $python -B -S -X utf8 "$lab\figure.py"
+& $python -B "$lab\compare.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/bayes-theorem), phase notes, English reference, Python and TypeScript programs and Bayesian reasoning prompt. The reference lesson has demonstrations and no standalone software tests. All 542 roadmap rows match the local reference order. Both reference runs exited with code 0. Their 100,000-pair A/B simulations gave 0.9227 and 0.9239 using different random generators. Both agreed on the sequential updates and rate estimates.
+- Reused the previous lab's synthetic request table. Among slow requests the cache miss probability was 10/14 or 71.43%. A 1% prior with the same likelihoods gave 9.17%. A rare fault example gave 0.980392% after one alarm and 49.5% after two conditionally independent alarms. A duplicate added no information.
+- Implemented a [multinomial classifier](01-math-foundations/07-bayes-theorem/classifier.py) for six synthetic support tickets. Token frequencies and document frequencies have separate denominators. The two-word ticket scored 75% for cache using add-one smoothing and 81.82% with the optional length feature. Tested unknown words, impossible messages, long texts, class ties and five smoothing settings including zero.
+- The [rate model](01-math-foundations/07-bayes-theorem/inference.py) estimated 7 successes in 10 trials at 0.700000 by MLE. With a Beta(2, 2) prior, the [posterior](01-math-foundations/07-bayes-theorem/outputs/rate-update.svg) had MAP 0.666667 and mean 0.642857. A separate uniform prior gave Beta(22, 20) for four batches, identical to pooled counts. Covered conditional independence, regularization, credible and confidence intervals.
+- [Library checks](01-math-foundations/07-bayes-theorem/compare.py) matched scikit-learn for 10 messages at four positive smoothing levels and SciPy for four posterior means and deviations. A seeded simulation of 100,000 rate pairs gave 92.541% for B exceeding A. Integration gave 92.448038%, a difference of 1.12 simulation standard errors. Relative lift had median 29.59% and a central 90% credible interval from −3.63% to 75.19%. Numerical integration also verified all three lift quantiles.
+- Both application modes, figure generation, comparison, 37 [inference](01-math-foundations/07-bayes-theorem/tests/test_inference.py) and [classifier](01-math-foundations/07-bayes-theorem/tests/test_classifier.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No packages were added. Experiments used synthetic inputs. No live deployment, generalization study or real traffic experiment was performed. No local blockers remain.
+- **Stopping point** · Completed Bayes' theorem, Naive Bayes, parameter estimation, conjugate updating and Bayesian A/B comparison. Continue with [Phase 01 · Lesson 08](ROADMAP.md#phase-01), Optimization — Gradient Descent Family. The Phase 00 assessment remains pending.
