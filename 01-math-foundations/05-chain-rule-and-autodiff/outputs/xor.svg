@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="454" viewBox="0 0 960 454" role="img" aria-labelledby="title desc">
+  <title id="title">Learning XOR with four hidden neurons</title>
+  <desc id="desc">Predicted signs on a grid at steps 0, 20 and 100 with fixed target markers. Initially the output is positive at three corners and zero at the origin. The last model predicts a positive score at the two off-diagonal corners and a negative score at the other two.</desc>
+  <rect width="960" height="454" fill="#fbfcfe"/>
+  <g fill="#19334a" font-family="Segoe UI, Arial, sans-serif">
+    <text x="32" y="33" font-weight="600" font-size="23">Learning XOR with four hidden neurons</text>
+    <g font-size="17">
+      <rect x="32" y="53" width="19" height="15" fill="#a8ded9"/><text x="60" y="67">Positive score</text>
+      <rect x="206" y="53" width="19" height="15" fill="#fce3cb"/><text x="234" y="67">Zero or negative score</text>
+      <circle cx="457" cy="60.5" r="10" fill="#19334a"/><text x="457" y="66" text-anchor="middle" fill="#ffffff">±</text><text x="477" y="67">Target sign at each training point</text>
+    </g>
+    <g transform="translate(51 120)" text-anchor="middle">
+      <text x="127" y="-18" font-size="20" font-weight="600">Step 0</text>
+      <rect width="255" height="255" fill="#fce3cb"/>
+      <path fill="#a8ded9" shape-rendering="crispEdges" d="M0 0h255v3H0ZM0 3h255v3H0ZM0 6h255v3H0ZM0 9h255v3H0ZM0 12h255v3H0ZM0 15h255v3H0ZM0 18h255v3H0ZM0 21h255v3H0ZM0 24h255v3H0ZM0 27h255v3H0ZM0 30h255v3H0ZM0 33h255v3H0ZM0 36h255v3H0ZM0 39h255v3H0ZM0 42h255v3H0ZM0 45h255v3H0ZM0 48h255v3H0ZM0 51h255v3H0ZM0 54h255v3H0ZM0 57h255v3H0ZM0 60h255v3H0ZM0 63h255v3H0ZM0 66h255v3H0ZM0 69h255v3H0ZM0 72h255v3H0ZM0 75h255v3H0ZM0 78h255v3H0ZM0 81h255v3H0ZM0 84h255v3H0ZM0 87h255v3H0ZM0 90h255v3H0ZM0 93h255v3H0ZM0 96h255v3H0ZM0 99h255v3H0ZM0 102h255v3H0ZM0 105h255v3H0ZM0 108h255v3H0ZM0 111h255v3H0ZM0 114h255v3H0ZM0 117h255v3H0ZM0 120h255v3H0ZM0 123h255v3H0ZM0 126h255v3H0ZM0 129h255v3H0ZM0 132h255v3H0ZM0 135h255v3H0ZM0 138h255v3H0ZM0 141h255v3H0ZM0 144h255v3H0ZM0 147h255v3H0ZM0 150h255v3H0ZM0 153h255v3H0ZM0 156h255v3H0ZM0 159h255v3H0ZM0 162h255v3H0ZM0 165h255v3H0ZM0 168h255v3H0ZM0 171h255v3H0ZM0 174h255v3H0ZM0 177h255v3H0ZM0 180h255v3H0ZM0 183h255v3H0ZM0 186h255v3H0ZM0 189h255v3H0ZM0 192h255v3H0ZM0 195h255v3H0ZM0 198h255v3H0ZM0 201h255v3H0ZM0 204h255v3H0ZM3 207h252v3H3ZM15 210h240v3H15ZM27 213h228v3H27ZM39 216h216v3H39ZM48 219h207v3H48ZM60 222h195v3H60ZM72 225h183v3H72ZM84 228h171v3H84ZM93 231h162v3H93ZM105 234h150v3H105ZM117 237h138v3H117ZM126 240h129v3H126ZM138 243h117v3H138ZM150 246h105v3H150ZM159 249h96v3H159ZM171 252h84v3H171Z"/>
+      <rect x="37.5" y="37.5" width="180" height="180" fill="none" stroke="#4d6575" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <g font-size="16">
+        <text x="37.5" y="275">0</text><text x="217.5" y="275">1</text><text x="127" y="275">x₁</text>
+        <text x="-16" y="43">1</text><text x="-16" y="223">0</text><text x="-19" y="131">x₂</text>
+      </g>
+      <circle cx="37.5" cy="217.5" r="13" fill="#19334a"/><text x="37.5" y="224" font-size="21" fill="#ffffff">−</text>
+      <circle cx="37.5" cy="37.5" r="13" fill="#19334a"/><text x="37.5" y="44" font-size="21" fill="#ffffff">+</text>
+      <circle cx="217.5" cy="217.5" r="13" fill="#19334a"/><text x="217.5" y="224" font-size="21" fill="#ffffff">+</text>
+      <circle cx="217.5" cy="37.5" r="13" fill="#19334a"/><text x="217.5" y="44" font-size="21" fill="#ffffff">−</text>
+      <text x="127" y="309" font-size="18">MSE 1.0373</text>
+    </g>
+    <g transform="translate(365 120)" text-anchor="middle">
+      <text x="127" y="-18" font-size="20" font-weight="600">Step 20</text>
+      <rect width="255" height="255" fill="#fce3cb"/>
+      <path fill="#a8ded9" shape-rendering="crispEdges" d="M0 0h195v3H0ZM0 3h201v3H0ZM0 6h207v3H0ZM0 9h216v3H0ZM0 12h222v3H0ZM0 15h234v3H0ZM0 18h243v3H0ZM0 21h255v3H0ZM0 24h255v3H0ZM0 27h255v3H0ZM0 30h255v3H0ZM0 33h255v3H0ZM0 36h255v3H0ZM0 39h255v3H0ZM0 42h255v3H0ZM0 45h255v3H0ZM0 48h255v3H0ZM0 51h255v3H0ZM0 54h255v3H0ZM0 57h255v3H0ZM0 60h255v3H0ZM0 63h255v3H0ZM0 66h255v3H0ZM0 69h255v3H0ZM3 72h252v3H3ZM9 75h246v3H9ZM12 78h243v3H12ZM15 81h240v3H15ZM18 84h237v3H18ZM21 87h234v3H21ZM24 90h231v3H24ZM27 93h228v3H27ZM30 96h225v3H30ZM33 99h222v3H33ZM36 102h219v3H36ZM39 105h216v3H39ZM42 108h213v3H42ZM42 111h213v3H42ZM45 114h210v3H45ZM48 117h207v3H48ZM51 120h204v3H51ZM54 123h201v3H54ZM54 126h201v3H54ZM57 129h198v3H57ZM60 132h195v3H60ZM60 135h195v3H60ZM63 138h192v3H63ZM66 141h189v3H66ZM66 144h189v3H66ZM69 147h186v3H69ZM72 150h183v3H72ZM72 153h183v3H72ZM75 156h180v3H75ZM78 159h177v3H78ZM78 162h177v3H78ZM81 165h174v3H81ZM84 168h171v3H84ZM84 171h171v3H84ZM87 174h168v3H87ZM87 177h168v3H87ZM90 180h165v3H90ZM93 183h162v3H93ZM93 186h162v3H93ZM96 189h159v3H96ZM96 192h159v3H96ZM99 195h156v3H99ZM102 198h153v3H102ZM102 201h153v3H102ZM105 204h150v3H105ZM105 207h150v3H105ZM108 210h147v3H108ZM111 213h144v3H111ZM111 216h144v3H111ZM114 219h141v3H114ZM117 222h138v3H117ZM117 225h138v3H117ZM120 228h135v3H120ZM123 231h132v3H123ZM123 234h132v3H123ZM126 237h129v3H126ZM129 240h126v3H129ZM132 243h123v3H132ZM132 246h123v3H132ZM135 249h120v3H135ZM138 252h117v3H138Z"/>
+      <rect x="37.5" y="37.5" width="180" height="180" fill="none" stroke="#4d6575" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <g font-size="16">
+        <text x="37.5" y="275">0</text><text x="217.5" y="275">1</text><text x="127" y="275">x₁</text>
+        <text x="-16" y="43">1</text><text x="-16" y="223">0</text><text x="-19" y="131">x₂</text>
+      </g>
+      <circle cx="37.5" cy="217.5" r="13" fill="#19334a"/><text x="37.5" y="224" font-size="21" fill="#ffffff">−</text>
+      <circle cx="37.5" cy="37.5" r="13" fill="#19334a"/><text x="37.5" y="44" font-size="21" fill="#ffffff">+</text>
+      <circle cx="217.5" cy="217.5" r="13" fill="#19334a"/><text x="217.5" y="224" font-size="21" fill="#ffffff">+</text>
+      <circle cx="217.5" cy="37.5" r="13" fill="#19334a"/><text x="217.5" y="44" font-size="21" fill="#ffffff">−</text>
+      <text x="127" y="309" font-size="18">MSE 0.7292</text>
+    </g>
+    <g transform="translate(679 120)" text-anchor="middle">
+      <text x="127" y="-18" font-size="20" font-weight="600">Step 100</text>
+      <rect width="255" height="255" fill="#fce3cb"/>
+      <path fill="#a8ded9" shape-rendering="crispEdges" d="M0 0h123v3H0ZM0 3h123v3H0ZM0 6h123v3H0ZM0 9h123v3H0ZM0 12h123v3H0ZM0 15h123v3H0ZM0 18h123v3H0ZM0 21h123v3H0ZM0 24h123v3H0ZM0 27h123v3H0ZM0 30h120v3H0ZM0 33h120v3H0ZM0 36h120v3H0ZM0 39h120v3H0ZM0 42h120v3H0ZM0 45h120v3H0ZM0 48h120v3H0ZM0 51h120v3H0ZM0 54h120v3H0ZM0 57h120v3H0ZM0 60h120v3H0ZM0 63h120v3H0ZM0 66h120v3H0ZM0 69h120v3H0ZM0 72h120v3H0ZM0 75h120v3H0ZM0 78h120v3H0ZM0 81h120v3H0ZM0 84h120v3H0ZM0 87h120v3H0ZM0 90h120v3H0ZM0 93h123v3H0ZM0 96h123v3H0ZM0 99h123v3H0ZM0 102h123v3H0ZM0 105h123v3H0ZM0 108h126v3H0ZM0 111h126v3H0ZM0 114h126v3H0ZM6 117h123v3H6ZM9 120h120v3H9ZM12 123h120v3H12ZM18 126h117v3H18ZM252 126h3v3H252ZM24 129h114v3H24ZM240 129h15v3H240ZM27 132h114v3H27ZM231 132h24v3H231ZM33 135h111v3H33ZM219 135h36v3H219ZM36 138h117v3H36ZM204 138h51v3H204ZM42 141h213v3H42ZM48 144h207v3H48ZM51 147h204v3H51ZM57 150h198v3H57ZM63 153h192v3H63ZM69 156h186v3H69ZM72 159h183v3H72ZM78 162h177v3H78ZM81 165h174v3H81ZM87 168h168v3H87ZM90 171h165v3H90ZM93 174h162v3H93ZM96 177h159v3H96ZM99 180h156v3H99ZM99 183h156v3H99ZM102 186h153v3H102ZM105 189h150v3H105ZM105 192h150v3H105ZM108 195h147v3H108ZM108 198h147v3H108ZM111 201h144v3H111ZM111 204h144v3H111ZM114 207h141v3H114ZM114 210h141v3H114ZM117 213h138v3H117ZM117 216h138v3H117ZM120 219h135v3H120ZM120 222h135v3H120ZM123 225h132v3H123ZM123 228h132v3H123ZM126 231h129v3H126ZM129 234h126v3H129ZM129 237h126v3H129ZM132 240h123v3H132ZM132 243h123v3H132ZM135 246h120v3H135ZM135 249h120v3H135ZM138 252h117v3H138Z"/>
+      <rect x="37.5" y="37.5" width="180" height="180" fill="none" stroke="#4d6575" stroke-width="1.3" stroke-dasharray="4 4"/>
+      <g font-size="16">
+        <text x="37.5" y="275">0</text><text x="217.5" y="275">1</text><text x="127" y="275">x₁</text>
+        <text x="-16" y="43">1</text><text x="-16" y="223">0</text><text x="-19" y="131">x₂</text>
+      </g>
+      <circle cx="37.5" cy="217.5" r="13" fill="#19334a"/><text x="37.5" y="224" font-size="21" fill="#ffffff">−</text>
+      <circle cx="37.5" cy="37.5" r="13" fill="#19334a"/><text x="37.5" y="44" font-size="21" fill="#ffffff">+</text>
+      <circle cx="217.5" cy="217.5" r="13" fill="#19334a"/><text x="217.5" y="224" font-size="21" fill="#ffffff">+</text>
+      <circle cx="217.5" cy="37.5" r="13" fill="#19334a"/><text x="217.5" y="44" font-size="21" fill="#ffffff">−</text>
+      <text x="127" y="309" font-size="18">MSE 0.0436</text>
+    </g>
+  </g>
+</svg>

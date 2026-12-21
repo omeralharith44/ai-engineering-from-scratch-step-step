@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/04-calculus-for-ml/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/05-chain-rule-and-autodiff/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 4 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 17 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 5 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 18 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [04 · Calculus for ML — Derivatives & Gradients](01-math-foundations/04-calculus-for-ml/README.md). Equal losses required opposite updates. Duplicating a batch revealed an averaging bug. Manual gradients fitted a line and matched independent numerical and library checks.
+- **Current** · [05 · Chain Rule & Automatic Differentiation](01-math-foundations/05-chain-rule-and-autodiff/README.md). Forward and reverse modes reproduced the previous gradients. A scalar engine trained a 2-4-1 network on XOR and matched PyTorch across 101 states.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 05 · Chain Rule & Automatic Differentiation. It has not started.
-- **Verification** · 308 distinct automated tests have passed across 17 labs, including 186 previously recorded in Phase 00 and 122 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 06 · Probability & Distributions. It has not started.
+- **Verification** · 345 distinct automated tests have passed across 18 labs, including 186 previously recorded in Phase 00 and 159 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -375,3 +375,29 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\04-calculus-fo
 - The [training path](01-math-foundations/04-calculus-for-ml/outputs/descent.svg) reached w = 1.999995, b = 4.000011 and MSE 2.404109e-11 after 600 updates. At the unused input 2, the prediction was 8.000002 for target 8. The [numerical checks](01-math-foundations/04-calculus-for-ml/calculus.py) covered partial derivatives, a corner, the previous Jacobian, second derivatives, Hessian eigenvalues, Taylor approximations and a midpoint integral. The extended run included one- and two-dimensional descent and a quartic comparison that took 65 plain steps and 42 with momentum 0.5.
 - [NumPy 2.5.5](01-math-foundations/04-calculus-for-ml/compare.py) matched all 601 states, least squares, Jacobian and Hessian checks. PyTorch 2.15.0+cpu verified the MSE, gradients, Hessian, gradcheck and ten binary loss and derivative pairs. Both program modes, both comparisons, all 34 [calculus](01-math-foundations/04-calculus-for-ml/tests/test_calculus.py) and [model](01-math-foundations/04-calculus-for-ml/tests/test_model.py) tests with and without site packages, Black, Ruff and dependency checks passed with exit code 0. No packages were added. The experiment used synthetic data on CPU. GPU training, live traffic and Java deployment were outside the lab. No local blockers remain.
 - **Stopping point** · Completed the derivations, manual line fit, gradient checks and curvature diagnostics. Continue with [Phase 01 · Lesson 05](ROADMAP.md#phase-01), Chain Rule & Automatic Differentiation. The Phase 00 assessment remains pending.
+
+### [01/05 · Chain Rule & Automatic Differentiation](01-math-foundations/05-chain-rule-and-autodiff/README.md)
+
+Run from the learning project root in Windows PowerShell.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\05-chain-rule-and-autodiff'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\05-chain-rule-and-autodiff'
+& $python -I -B -X utf8 "$ref\code\autodiff.py"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --details
+& $python -B "$lab\compare.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the course page, phase instructions, English notes, Python and Julia implementations and autodiff guide. The raw web endpoint was unavailable. The GitHub file view and local reference were accessible. The reference Python file includes demo assertions and five gradient checks, with no separate test suite. The site introduces dual numbers as an exercise. The local lab implements both modes. Julia was reviewed only. The 542 roadmap rows still match the local reference directories in order.
+- The isolated Python reference exited with code 0. The first ReLU output was 7 with gradients (3, 2). All five numerical checks passed. After 100 updates its XOR scores rounded to (-0.853, 0.771, 0.801, -0.753). It uses the sum of four squared errors with learning rate 0.05. The local [network](01-math-foundations/05-chain-rule-and-autodiff/network.py) uses the mean with rate 0.20 to preserve the update.
+- The [engine](01-math-foundations/05-chain-rule-and-autodiff/autodiff.py) implements local slopes, iterative topological ordering, reverse accumulation, scalar seeds and forward-mode dual numbers. Both modes and central differences gave (-10, -4) for the previous mean loss of 5. One step gave (1.5, 4.2) and loss 0.89. A disconnected copy of the weight preserved loss 5 and removed the original gradient. Repeated operands in x times x plus x gave slope 7 at 3.
+- At seed 42 the maximum absolute discrepancy across 17 initial gradients was 4.70e-11. The [XOR run](01-math-foundations/05-chain-rule-and-autodiff/outputs/xor.svg) reduced MSE from 1.037266 to 0.043593 over 100 updates and classified all four training rows correctly. The [PyTorch comparison](01-math-foundations/05-chain-rule-and-autodiff/compare.py) matched scores, losses, parameters and gradients in 101 states on CPU float64. It also passed gradcheck, matched five ReLU derivatives in three regimes and demonstrated gradient accumulation across separate calls.
+- Both local program modes, the comparison, all 37 [engine](01-math-foundations/05-chain-rule-and-autodiff/tests/test_autodiff.py) and [network](01-math-foundations/05-chain-rule-and-autodiff/tests/test_network.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No packages were added. The engine supports first-order scalar derivatives and resets reachable gradients per call. All XOR rows were training data. GPU training and live deployment were outside the lab. No local blockers remain.
+- **Stopping point** · Completed the chain rule, the two differentiation modes, shared paths, numerical checks and XOR training. Continue with [Phase 01 · Lesson 06](ROADMAP.md#phase-01), Probability & Distributions. The Phase 00 assessment remains pending.

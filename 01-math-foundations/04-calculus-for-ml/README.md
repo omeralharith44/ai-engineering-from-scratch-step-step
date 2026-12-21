@@ -293,4 +293,4 @@ PyTorch checks the mean loss, derivatives and Hessian with double precision on C
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/calculus-for-ml) · [Reference implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/04-calculus-for-ml/code/derivatives.py)
 
-[Previous · Matrix Transformations & Eigenvalues](../03-matrix-transformations/README.md) · [Next · Chain Rule & Automatic Differentiation](../../ROADMAP.md#phase-01)
+[Previous · Matrix Transformations & Eigenvalues](../03-matrix-transformations/README.md) · [Next · Chain Rule & Automatic Differentiation](../05-chain-rule-and-autodiff/README.md)

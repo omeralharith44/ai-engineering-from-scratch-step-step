@@ -1,0 +1,2 @@
+# Optional CPU comparison only. The main program and tests use the standard library.
+torch==2.15.0
