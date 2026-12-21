@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/13-numerical-stability/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/14-norms-and-distances/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 13 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 26 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 14 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 27 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [13 · Numerical Stability](01-math-foundations/13-numerical-stability/README.md). Compared floating-point formats, stabilized probabilities and variance, checked derivatives and measured loss scaling and clipping.
+- **Current** · [14 · Norms and Distances](01-math-foundations/14-norms-and-distances/README.md). Compared six scoring rules for incident retrieval, measured tag approximation error and connected geometry to losses and penalties.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 14 · Norms and Distances. It has not started.
-- **Verification** · 686 distinct automated tests have passed across 26 labs, including 186 previously recorded in Phase 00 and 500 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 15 · Statistics for ML. It has not started.
+- **Verification** · 738 distinct automated tests have passed across 27 labs, including 186 previously recorded in Phase 00 and 552 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -633,3 +633,32 @@ node --no-warnings "$ref\code\numerical.ts"
 - The [scaling study](01-math-foundations/13-numerical-stability/outputs/loss-scaling.png) counted 2,430 zero gradients out of 10,000 before scaling and zero after scaling by 1,024. All 20,000 conversions agreed with NumPy. Actual CPU differentiation across an FP16 cast restored 1.001171768e-8 after scaling. The demonstration skipped an overflowing update, distinguished value and norm clipping and compared repeated transformations with and without row normalization.
 - All 50 [precision](01-math-foundations/13-numerical-stability/tests/test_precision.py), [stability](01-math-foundations/13-numerical-stability/tests/test_stable.py) and [gradient](01-math-foundations/13-numerical-stability/tests/test_gradients.py) tests passed with and without site packages. [Application](01-math-foundations/13-numerical-stability/main.py), library checks, two figures, Black, Ruff and pip check succeeded. Added a [debugging guide](01-math-foundations/13-numerical-stability/outputs/prompt-numerical-debugger.md). No new dependencies, GPU benchmark, full AMP training run, live input or Java deployment. No local blockers remain.
 - **Stopping point** · Completed Numerical Stability. Continue with [Phase 01 · Lesson 14](ROADMAP.md#phase-01), Norms and Distances. The Phase 00 assessment remains pending.
+
+### [01/14 · Norms and Distances](01-math-foundations/14-norms-and-distances/README.md)
+
+Run from the learning project root in Windows PowerShell. The [comparison and plotting dependencies](01-math-foundations/14-norms-and-distances/requirements.txt) were already installed. The two reference scripts run in memory.
+
+```powershell
+$lab = '.\01-math-foundations\14-norms-and-distances'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\14-norms-and-distances'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\distances.py"
+node --no-warnings "$ref\code\distances.ts"
+& $python -B -S "$lab\main.py"
+& $python -B -S "$lab\minhash.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed indexed text for the [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/norms-and-distances) and [phase order](https://aiengineeringfromscratch.com/phase/math-foundations). Direct web access to the lesson, [repository folder](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/14-norms-and-distances) and pinned English notes was unavailable. Read the phase instructions, English notes, Python, TypeScript and selection prompt in the local reference. There were no standalone reference tests. Both example runs succeeded. Their generated inputs differed. In L1, L2, cosine and maximum order, Python returned point 0 four times and TypeScript returned points 1, 0, 5 and 4.
+- Built an [exact incident search](01-math-foundations/14-norms-and-distances/main.py) and [scoring functions](01-math-foundations/14-norms-and-distances/distances.py). Six fixed records yielded six different winners. L1 chose A, L2 chose B, maximum chose E, cosine chose C, Mahalanobis chose D and raw dot product chose F. After unit normalization, cosine, L2 and dot all returned C D B A E F. The [distance contours](01-math-foundations/14-norms-and-distances/outputs/neighbors.png) compare the geometry. The covariance factor uses a separate calibration set. Zero directions and degenerate covariance raise errors.
+- The [set, text and distribution examples](01-math-foundations/14-norms-and-distances/comparisons.py) gave Jaccard 0.4, one edit, forward and reverse KL of 0.368064 and 0.510826 nats, and transport costs of two bins and one bin. The two-bin shift measured 20 ms on the physical grid. The [regularization comparison](01-math-foundations/14-norms-and-distances/outputs/regularization.png) gave (2, 0) for L1 and (1.5, 0.25) for squared L2.
+- Built [MinHash](01-math-foundations/14-norms-and-distances/minhash.py) over 100 synthetic sets. Across 4,950 pairs, observed [RMSE](01-math-foundations/14-norms-and-distances/outputs/minhash-error.png) fell from 0.04234 at 50 permutations to 0.03229 at 100 and 0.02239 at 200. Added a [metric selection guide](01-math-foundations/14-norms-and-distances/outputs/prompt-distance-chooser.md).
+- The [CPU comparison](01-math-foundations/14-norms-and-distances/compare.py) found maximum gaps of 1.78e-15 for 640 Lp cases and 4.44e-15 for 70 Mahalanobis cases. Cosine, Jaccard, KL, uneven-grid transport, Lasso and Ridge checks passed. Raw L2, dot and cosine retrieved the correct synthetic group in 32, 30 and 32 of 32 queries respectively. All normalized top-five orders agreed with NumPy in 64 dimensions.
+- All 52 [geometry and search](01-math-foundations/14-norms-and-distances/tests/test_distances.py) and [comparison](01-math-foundations/14-norms-and-distances/tests/test_comparisons.py) tests passed with and without site packages. Three figures, Black, Ruff and pip check succeeded. No real embeddings, approximate vector index, production traffic or Java deployment were used. No local blockers remain.
+- **Stopping point** · Completed Norms and Distances. Continue with [Phase 01 · Lesson 15](ROADMAP.md#phase-01), Statistics for ML. The Phase 00 assessment remains pending.

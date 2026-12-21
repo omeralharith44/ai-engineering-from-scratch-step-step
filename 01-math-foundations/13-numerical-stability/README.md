@@ -399,4 +399,4 @@ The [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/
 
 The experiments ran on CPU with synthetic inputs. No live model, GPU benchmark, distributed reduction or deployed Java endpoint was tested.
 
-[Previous · Tensor Operations](../12-tensor-operations/README.md) · [Next · Norms and Distances](../../ROADMAP.md#phase-01)
+[Previous · Tensor Operations](../12-tensor-operations/README.md) · [Next · Norms and Distances](../14-norms-and-distances/README.md)
