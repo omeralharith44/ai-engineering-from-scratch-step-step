@@ -388,4 +388,4 @@ The [scikit-learn PCA documentation](https://scikit-learn.org/stable/modules/gen
 
 All experiments ran on CPU. The nonlinear maps use one random seed. No Java deployment, GPU benchmark or production traffic study was performed.
 
-[Previous · Information Theory — Entropy and KL Divergence](../09-information-theory/README.md) · [Next · Singular Value Decomposition](../../ROADMAP.md#phase-01)
+[Previous · Information Theory — Entropy and KL Divergence](../09-information-theory/README.md) · [Next · Singular Value Decomposition](../11-singular-value-decomposition/README.md)

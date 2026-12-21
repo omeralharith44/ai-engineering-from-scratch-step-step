@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/10-dimensionality-reduction/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/11-singular-value-decomposition/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 10 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 23 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 11 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 24 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [10 · Dimensionality Reduction — PCA, t-SNE, UMAP](01-math-foundations/10-dimensionality-reduction/README.md). Built linear and kernel PCA, examined neighborhood weights, reconstructed digits and compared classifier performance and neighbor recall.
+- **Current** · [11 · Singular Value Decomposition](01-math-foundations/11-singular-value-decomposition/README.md). Built two SVD solvers, recovered the PCA variances and studied least squares, compression, noise, missing ratings and document similarity.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 11 · Singular Value Decomposition. It has not started.
-- **Verification** · 546 distinct automated tests have passed across 23 labs, including 186 previously recorded in Phase 00 and 360 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 12 · Tensor Operations. It has not started.
+- **Verification** · 588 distinct automated tests have passed across 24 labs, including 186 previously recorded in Phase 00 and 402 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -545,3 +545,33 @@ node --no-warnings "$ref\code\dim_reduction.ts"
 - Compared [maps](01-math-foundations/10-dimensionality-reduction/outputs/methods.png) with identical inputs to the two nonlinear methods. The running reference uses PCA to 50 dimensions first, whereas the page illustrates direct mapping. Recall of original ten-neighbor sets was 4.40% for PCA in 2D, 45.46% for [t-SNE](01-math-foundations/10-dimensionality-reduction/outputs/perplexity.png) at perplexity 30 and 32.61% for [UMAP](01-math-foundations/10-dimensionality-reduction/outputs/umap.png) at 15 neighbors and minimum distance 0.1. Repeated all three UMAP fits with the initial compatibility setting explicit and matched their coordinates exactly. Verified all eight recall values by direct set intersection.
 - All 46 [PCA](01-math-foundations/10-dimensionality-reduction/tests/test_pca.py) and [neighborhood](01-math-foundations/10-dimensionality-reduction/tests/test_neighborhoods.py) tests passed with and without site packages. Data verification, application, comparison, mapping, six figures, Black, Ruff and pip check succeeded. See the [selection guide](01-math-foundations/10-dimensionality-reduction/outputs/skill-dimensionality-reduction.md). The study used one layout seed and CPU execution. The official MNIST test split, deployment, production traffic and GPU execution were outside the study. No local blockers remain.
 - **Stopping point** · Completed dimensionality reduction. Continue with [Phase 01 · Lesson 11](ROADMAP.md#phase-01), Singular Value Decomposition. The Phase 00 assessment remains pending.
+
+### [01/11 · Singular Value Decomposition](01-math-foundations/11-singular-value-decomposition/README.md)
+
+Run from the learning project root in Windows PowerShell. The reference example runs in memory. The [experiment dependencies](01-math-foundations/11-singular-value-decomposition/requirements.txt) were already available. The previous [data loader](01-math-foundations/10-dimensionality-reduction/dataset.py) verified the cached MNIST archive.
+
+```powershell
+$lab = '.\01-math-foundations\11-singular-value-decomposition'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\11-singular-value-decomposition'
+$prev = '.\01-math-foundations\10-dimensionality-reduction'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\svd.py"
+& $python -B -S "$prev\dataset.py"
+& $python -B -S "$lab\main.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\experiments.py"
+& $python -B "$lab\figures.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Checked the [phase order](https://aiengineeringfromscratch.com/phase/math-foundations), indexed [lesson text](https://aiengineeringfromscratch.com/learn/math-foundations/singular-value-decomposition), pinned phase overview, English notes, [Python implementation](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/11-singular-value-decomposition/code/svd.py), Julia implementation and decision guide. Direct retrieval of the lesson page and live repository files was unavailable. The local reference had no separate automated tests. The Python example ran successfully and matched PCA. Its scratch function returns V, whereas NumPy returns its transpose for real arrays. Julia was unavailable on PATH.
+- Built [power iteration with deflation](01-math-foundations/11-singular-value-decomposition/svd.py) and an independent [Gram matrix solver](01-math-foundations/11-singular-value-decomposition/gram.py) with the standard library. The [latency experiment](01-math-foundations/11-singular-value-decomposition/main.py) gave singular values 8.485281 and 2.828427. One layer retained 90% of centered energy with MSE 1 and erased the difference between the servers. The least-squares fit gave slope 1.5, intercept 5/3 and squared error 1/6. The shortest solution to x + y = 6 was (3, 3).
+- The [comparison](01-math-foundations/11-singular-value-decomposition/compare.py) matched NumPy singular values within 8.89e-16 on both orientations of the reference matrix. Three systems and centered PCA agreed. A small singular value of 5e-9 survived direct SVD while the smallest explicit Gram eigenvalue rounded to zero. See the [geometry](01-math-foundations/11-singular-value-decomposition/outputs/geometry.png) and [selection guide](01-math-foundations/11-singular-value-decomposition/outputs/skill-svd.md).
+- The [experiments](01-math-foundations/11-singular-value-decomposition/experiments.py) used one [grayscale sheet](01-math-foundations/11-singular-value-decomposition/outputs/compression.png) of 48 digits. Rank 25 retained 91.21% of energy with 9,825 scalars, yet the float32 arrays used 39,300 bytes against 37,632 raw uint8 bytes. The largest byte-saving rank was 23. The [noise study](01-math-foundations/11-singular-value-decomposition/outputs/denoising.png) minimized error against the clean signal at ranks 3, 3, 2 and 1 as noise increased.
+- On 20 hidden [ratings](01-math-foundations/11-singular-value-decomposition/outputs/ratings.png), row-mean MAE was 0.5733 and rank-three MAE was 0.4442. The closest other document shared the planted [topic](01-math-foundations/11-singular-value-decomposition/outputs/topics.png) in 100 of 100 synthetic cases. The ratings, text and noise studies use controlled examples. No production data, deployment or GPU execution was involved.
+- All 42 [factor](01-math-foundations/11-singular-value-decomposition/tests/test_svd.py) and [solver](01-math-foundations/11-singular-value-decomposition/tests/test_solve.py) tests passed with and without site packages. Application, comparison, experiments, five figures, Black, Ruff and pip check succeeded. No new packages were installed. No local blockers remain.
+- **Stopping point** · Completed Singular Value Decomposition. Continue with [Phase 01 · Lesson 12](ROADMAP.md#phase-01), Tensor Operations. The Phase 00 assessment remains pending.
