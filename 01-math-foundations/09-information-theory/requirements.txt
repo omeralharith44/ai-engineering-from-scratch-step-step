@@ -1,0 +1,3 @@
+# Optional CPU comparison only. The main program and tests use the standard library.
+scipy==1.18.1
+torch==2.15.0

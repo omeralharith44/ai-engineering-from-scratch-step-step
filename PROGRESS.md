@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/08-optimization/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/09-information-theory/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 8 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 21 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 9 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 22 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [08 · Optimization — Gradient Descent Family](01-math-foundations/08-optimization/README.md). Compared four optimizers, five learning rate schedules and three batch sizes. Checked updates against PyTorch and a known likelihood optimum.
+- **Current** · [09 · Information Theory — Entropy and KL Divergence](01-math-foundations/09-information-theory/README.md). Explained the constant forecast's minimum loss, measured the value of request size and checked stable classification losses, gradients and token perplexity.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 09 · Information Theory — Entropy, KL Divergence. It has not started.
-- **Verification** · 461 distinct automated tests have passed across 21 labs, including 186 previously recorded in Phase 00 and 275 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 10 · Dimensionality Reduction — PCA, t-SNE, UMAP. It has not started.
+- **Verification** · 500 distinct automated tests have passed across 22 labs, including 186 previously recorded in Phase 00 and 314 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -486,3 +486,31 @@ $ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\08-optimizatio
 - [PyTorch CPU float64](01-math-foundations/08-optimization/compare.py) matched the first 100 independent updates of each method with maximum absolute weight gap 1.11e-16. It also matched binary losses and gradients at six logits and three schedules across 5,000 rates each. Warmup was tested locally. Framework trajectories beyond 100 updates, GPU training, validation performance and deployment were outside the experiment.
 - Both application modes, SVG generation, library comparison, all 38 [optimizer](01-math-foundations/08-optimization/tests/test_optimizers.py) and [experiment](01-math-foundations/08-optimization/tests/test_experiments.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No dependencies were installed. No local blockers remain.
 - **Stopping point** · Completed the gradient descent family, optimizer memory, batch effects, schedules and loss geometry. Continue with [Phase 01 · Lesson 09](ROADMAP.md#phase-01), Information Theory — Entropy, KL Divergence. The Phase 00 assessment remains pending.
+
+### [01/09 · Information Theory — Entropy and KL Divergence](01-math-foundations/09-information-theory/README.md)
+
+Run from the learning project root in Windows PowerShell. Both reference programs compute examples in memory and print their results. The Node runtime can run the TypeScript reference directly.
+
+```powershell
+$python = '.\.venv\Scripts\python.exe'
+$lab = '.\01-math-foundations\09-information-theory'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\09-information-theory'
+& $python -I -B -S -X utf8 "$ref\code\information_theory.py"
+node --no-warnings "$ref\code\information_theory.ts"
+& $python -B "$lab\main.py"
+& $python -B -S "$lab\main.py" --details
+& $python -B -S -X utf8 "$lab\figure.py"
+& $python -B "$lab\compare.py"
+& $python -B -m unittest discover -s $lab -v
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Read the [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/information-theory), phase overview, English lesson notes, [reference Python](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/09-information-theory/code/information_theory.py), TypeScript and metric guide. No separate automated tests were present in the reference lesson. Both reference programs exited with code 0. Both gave 1.1568 bits for the fixed three-class source. Their random generators produced different samples, with sequence perplexities 81.23 and 72.72 respectively. The Python reference logs a softmax probability while the TypeScript version uses log-sum-exp.
+- Rechecked the [previous fit](01-math-foundations/08-optimization/experiments.py) at batch size 10. Its probability 0.699979 gave mean loss 0.610864 nats. The [new calculation](01-math-foundations/09-information-theory/information.py) gives the same rounded entropy for seven successes in ten observations. The [curve](01-math-foundations/09-information-theory/outputs/loss-curve.svg) shows additional costs of 0.082283 and 0.153664 nats at constant forecasts of 50% and 90%. Reversing the comparison of a 90% forecast and a 50% forecast changed KL from 0.531004 to 0.736966 bits.
+- Covered surprise, coding units, likelihood, joint and conditional entropy, mutual information, feature ranking and interactions. A synthetic size split with rows (5, 1) and (2, 2) gave conditional entropy 0.547596 nats and MI 0.063269 nats. The [221-letter sample](01-math-foundations/09-information-theory/examples/service.txt) gave 3.918497 bits per letter against a uniform 4.700440.
+- [Classification](01-math-foundations/09-information-theory/classification.py) at index 1 with logits (5, 2, 0.5) cost 3.059114 nats. The extreme case (1000, −1000) retained a finite loss of 2000. Compared four smoothing levels, checked the score gradient by finite differences and obtained perplexity 1.632993 for two tokens and 50 for the uniform baseline. The [guide](01-math-foundations/09-information-theory/outputs/skill-information-theory.md) summarizes scoring choices.
+- [SciPy and PyTorch CPU checks](01-math-foundations/09-information-theory/compare.py) matched five distribution pairs, the grouped loss and token perplexity. The largest absolute difference across seven losses and their gradients was 1.11e-16. Both application modes, figure generation, comparison, all 39 [information](01-math-foundations/09-information-theory/tests/test_information.py) and [classification](01-math-foundations/09-information-theory/tests/test_classification.py) tests with and without site packages, Black, Ruff and pip check exited with code 0. No packages were installed. No real traffic, held-out evaluation, language model training, GPU run or deployment was attempted. No local blockers remain.
+- **Stopping point** · Completed Information Theory. Continue with [Phase 01 · Lesson 10](ROADMAP.md#phase-01), Dimensionality Reduction — PCA, t-SNE, UMAP. The Phase 00 assessment remains pending.

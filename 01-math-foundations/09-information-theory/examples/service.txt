@@ -1,0 +1,4 @@
+A service receives a request and places it in a queue.
+A worker checks the request, reads a small record and returns a response.
+The service tracks the number of successes and failures for each request size.
+A rare failure can carry more information than a routine success.

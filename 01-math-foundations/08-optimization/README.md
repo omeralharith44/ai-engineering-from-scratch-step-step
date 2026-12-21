@@ -289,4 +289,4 @@ The [RMSprop comparison](https://docs.pytorch.org/docs/stable/generated/torch.op
 
 [Course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/optimization) · [Reference optimizer guide](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/08-optimization/outputs/prompt-optimizer-guide.md)
 
-[Previous · Bayes' Theorem & Statistical Thinking](../07-bayes-theorem/README.md) · [Next · Information Theory — Entropy, KL Divergence](../../ROADMAP.md#phase-01)
+[Previous · Bayes' Theorem & Statistical Thinking](../07-bayes-theorem/README.md) · [Next · Information Theory — Entropy, KL Divergence](../09-information-theory/README.md)
