@@ -43,6 +43,7 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | [09 · Information Theory — Entropy and KL Divergence](01-math-foundations/09-information-theory/README.md) | Explain the constant predictor's loss, measure how much request size helps and score token predictions from logits. |
 | [10 · Dimensionality Reduction — PCA, t-SNE, UMAP](01-math-foundations/10-dimensionality-reduction/README.md) | Find a routing signal lost by PCA, reconstruct handwritten digits and check which neighbors survive in 2D maps. |
 | [11 · Singular Value Decomposition](01-math-foundations/11-singular-value-decomposition/README.md) | Recover the difference between two servers, solve a least-squares problem and measure how many bytes a low-rank image needs. |
+| [12 · Tensor Operations](01-math-foundations/12-tensor-operations/README.md) | Track a value through shared views, catch a broadcast across the wrong axis and restore a grid of 48 handwritten digits. |
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 

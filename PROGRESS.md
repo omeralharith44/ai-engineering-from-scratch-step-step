@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/11-singular-value-decomposition/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/12-tensor-operations/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 11 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 24 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 12 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 25 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [11 · Singular Value Decomposition](01-math-foundations/11-singular-value-decomposition/README.md). Built two SVD solvers, recovered the PCA variances and studied least squares, compression, noise, missing ratings and document similarity.
+- **Current** · [12 · Tensor Operations](01-math-foundations/12-tensor-operations/README.md). Built strided tensor views, broadcasting, reductions and einsum. Traced a batch of sequences and reconstructed a digit grid without mixing axes.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 12 · Tensor Operations. It has not started.
-- **Verification** · 588 distinct automated tests have passed across 24 labs, including 186 previously recorded in Phase 00 and 402 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 13 · Numerical Stability. It has not started.
+- **Verification** · 636 distinct automated tests have passed across 25 labs, including 186 previously recorded in Phase 00 and 450 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -575,3 +575,33 @@ $python = '.\.venv\Scripts\python.exe'
 - On 20 hidden [ratings](01-math-foundations/11-singular-value-decomposition/outputs/ratings.png), row-mean MAE was 0.5733 and rank-three MAE was 0.4442. The closest other document shared the planted [topic](01-math-foundations/11-singular-value-decomposition/outputs/topics.png) in 100 of 100 synthetic cases. The ratings, text and noise studies use controlled examples. No production data, deployment or GPU execution was involved.
 - All 42 [factor](01-math-foundations/11-singular-value-decomposition/tests/test_svd.py) and [solver](01-math-foundations/11-singular-value-decomposition/tests/test_solve.py) tests passed with and without site packages. Application, comparison, experiments, five figures, Black, Ruff and pip check succeeded. No new packages were installed. No local blockers remain.
 - **Stopping point** · Completed Singular Value Decomposition. Continue with [Phase 01 · Lesson 12](ROADMAP.md#phase-01), Tensor Operations. The Phase 00 assessment remains pending.
+
+### [01/12 · Tensor Operations](01-math-foundations/12-tensor-operations/README.md)
+
+Run from the learning project root in Windows PowerShell. Both reference checks compute in memory. The [optional packages](01-math-foundations/12-tensor-operations/requirements.txt) and verified digit archive were already available.
+
+```powershell
+$lab = '.\01-math-foundations\12-tensor-operations'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\12-tensor-operations'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\tensors.py"
+node --no-warnings "$ref\code\tensors.ts"
+& $python -B -S "$lab\main.py"
+& $python -B -S ".\01-math-foundations\10-dimensionality-reduction\dataset.py"
+& $python -B "$lab\images.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [lesson page](https://aiengineeringfromscratch.com/learn/math-foundations/tensor-operations), [phase index](https://aiengineeringfromscratch.com/phase/math-foundations), [repository directory](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/12-tensor-operations), local phase overview, English notes, Python and TypeScript sources and both debugging prompts. Pinned GitHub file URLs were unavailable through the web reader. The local reference contained no separate automated tests. Both reference programs completed and their printed output matched after normalizing line endings.
+- Implemented a read-only [tensor](01-math-foundations/12-tensor-operations/tensor.py) with shared storage, shape inference, strides, permutations, singleton axes, broadcasting and reductions. The reference Python class copies permutations. Our [application](01-math-foundations/12-tensor-operations/main.py) reproduced the ticket MSE of 0.34 across all pairs and 0.04 after alignment. At the same [image position](01-math-foundations/12-tensor-operations/outputs/channels.png), width scaling gave 900 and channel scaling gave 90.
+- Built [einsum and pooling](01-math-foundations/12-tensor-operations/operations.py) with the standard library. The [library comparison](01-math-foundations/12-tensor-operations/compare.py) verified 94 valid broadcast pairs and 50 incompatible pairs. Eighteen contraction patterns agreed with NumPy and PyTorch. The maximum NumPy difference was 8.88e-16. A non-contiguous slice with strides (6, 2) allowed a flat view, while a transposed matrix with strides (1, 3) required a copy for flattening.
+- Traced all ten stages of the course shape example on CPU. At (2, 8, 64) with four heads, the scores had shape (2, 4, 8, 8). All 64 weight rows summed to one within tolerance. The final (2, 8, 64) output differed from independent NumPy matrix products by at most 1.56e-17 in the printed comparison.
+- Rebuilt the [digit grid](01-math-foundations/12-tensor-operations/outputs/digits.png) from 48 MNIST scans. Direct reshape changed intensities at 11,088 of 37,632 positions despite an identical histogram. Swapping axes 1 and 2 before the final reshape matched the independently stacked grid and recovered all 48 inputs. Added an [axis guide](01-math-foundations/12-tensor-operations/outputs/prompt-tensor-shapes.md) and a [debugging prompt](01-math-foundations/12-tensor-operations/outputs/prompt-tensor-debugger.md).
+- All 48 [storage](01-math-foundations/12-tensor-operations/tests/test_tensor.py) and [operation](01-math-foundations/12-tensor-operations/tests/test_operations.py) tests passed with and without site packages. The demonstrations, comparisons, two figures, Black, Ruff and pip check passed. No dependencies were installed. No training, GPU execution, live traffic or Java deployment was involved. No local blockers remain.
+- **Stopping point** · Completed Tensor Operations. Continue with [Phase 01 · Lesson 13](ROADMAP.md#phase-01), Numerical Stability. The Phase 00 assessment remains pending.
