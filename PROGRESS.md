@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/12-tensor-operations/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/13-numerical-stability/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 12 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 25 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 13 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 26 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [12 · Tensor Operations](01-math-foundations/12-tensor-operations/README.md). Built strided tensor views, broadcasting, reductions and einsum. Traced a batch of sequences and reconstructed a digit grid without mixing axes.
+- **Current** · [13 · Numerical Stability](01-math-foundations/13-numerical-stability/README.md). Compared floating-point formats, stabilized probabilities and variance, checked derivatives and measured loss scaling and clipping.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 13 · Numerical Stability. It has not started.
-- **Verification** · 636 distinct automated tests have passed across 25 labs, including 186 previously recorded in Phase 00 and 450 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 14 · Norms and Distances. It has not started.
+- **Verification** · 686 distinct automated tests have passed across 26 labs, including 186 previously recorded in Phase 00 and 500 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -605,3 +605,31 @@ node --no-warnings "$ref\code\tensors.ts"
 - Rebuilt the [digit grid](01-math-foundations/12-tensor-operations/outputs/digits.png) from 48 MNIST scans. Direct reshape changed intensities at 11,088 of 37,632 positions despite an identical histogram. Swapping axes 1 and 2 before the final reshape matched the independently stacked grid and recovered all 48 inputs. Added an [axis guide](01-math-foundations/12-tensor-operations/outputs/prompt-tensor-shapes.md) and a [debugging prompt](01-math-foundations/12-tensor-operations/outputs/prompt-tensor-debugger.md).
 - All 48 [storage](01-math-foundations/12-tensor-operations/tests/test_tensor.py) and [operation](01-math-foundations/12-tensor-operations/tests/test_operations.py) tests passed with and without site packages. The demonstrations, comparisons, two figures, Black, Ruff and pip check passed. No dependencies were installed. No training, GPU execution, live traffic or Java deployment was involved. No local blockers remain.
 - **Stopping point** · Completed Tensor Operations. Continue with [Phase 01 · Lesson 13](ROADMAP.md#phase-01), Numerical Stability. The Phase 00 assessment remains pending.
+
+### [01/13 · Numerical Stability](01-math-foundations/13-numerical-stability/README.md)
+
+Run from the learning project root in Windows PowerShell. The reference examples compute in memory. All [optional comparison packages](01-math-foundations/13-numerical-stability/requirements.txt) were already available in the project environment.
+
+```powershell
+$lab = '.\01-math-foundations\13-numerical-stability'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\13-numerical-stability'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\numerical.py"
+node --no-warnings "$ref\code\numerical.ts"
+& $python -B -S "$lab\main.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [lesson page](https://aiengineeringfromscratch.com/learn/math-foundations/numerical-stability), [phase order](https://aiengineeringfromscratch.com/phase/math-foundations), [repository directory](https://github.com/rohitg00/ai-engineering-from-scratch/tree/main/phases/01-math-foundations/13-numerical-stability), local English notes, phase overview, Python, TypeScript, Julia and the debugging prompt. The pinned English file was unavailable through the web reader. No standalone reference tests were present. Python and TypeScript exited successfully. Both intentionally flag an incorrect derivative. Julia was unavailable on PATH.
+- Built [floating-point experiments](01-math-foundations/13-numerical-stability/precision.py) for four formats. The gap above one in float32 was 1.19209e-7, with a lost half step of 5.96046e-8. Fixed the handling of out-of-range integers at the FP16 conversion and covered both numeric input types. The raw float32 variance for consecutive readings starting at one million was -65,536. Welford gave 0.66666669. Starting at one hundred million, conversion mapped all three readings to one value before accumulation.
+- Implemented [shifted probabilities and log losses](01-math-foundations/13-numerical-stability/stable.py). Direct NumPy float32 returned NaNs for offsets 100 and -120. At -105 the finite direct probabilities were (0, 0, 1) while the shifted winner had probability 0.665241. Two scores of 1e16 retained a loss of 0.693147181 with the shifted formula. For the rare target at (1000, -1000), the stored probability was zero and the logit-based loss was 2000.
+- Checked [eleven derivatives](01-math-foundations/13-numerical-stability/gradients.py) of a 3 by 2 affine map. The largest absolute difference from centered differences at step 1e-5 was 4.513e-11. The injected error was detected at coordinate zero. [PyTorch autograd and gradcheck](01-math-foundations/13-numerical-stability/compare.py) agreed. Seven categorical examples differed from PyTorch by at most 5.551e-17 in the printed results. The [step study](01-math-foundations/13-numerical-stability/outputs/gradient-check.png) showed rising error at very small steps.
+- The [scaling study](01-math-foundations/13-numerical-stability/outputs/loss-scaling.png) counted 2,430 zero gradients out of 10,000 before scaling and zero after scaling by 1,024. All 20,000 conversions agreed with NumPy. Actual CPU differentiation across an FP16 cast restored 1.001171768e-8 after scaling. The demonstration skipped an overflowing update, distinguished value and norm clipping and compared repeated transformations with and without row normalization.
+- All 50 [precision](01-math-foundations/13-numerical-stability/tests/test_precision.py), [stability](01-math-foundations/13-numerical-stability/tests/test_stable.py) and [gradient](01-math-foundations/13-numerical-stability/tests/test_gradients.py) tests passed with and without site packages. [Application](01-math-foundations/13-numerical-stability/main.py), library checks, two figures, Black, Ruff and pip check succeeded. Added a [debugging guide](01-math-foundations/13-numerical-stability/outputs/prompt-numerical-debugger.md). No new dependencies, GPU benchmark, full AMP training run, live input or Java deployment. No local blockers remain.
+- **Stopping point** · Completed Numerical Stability. Continue with [Phase 01 · Lesson 14](ROADMAP.md#phase-01), Norms and Distances. The Phase 00 assessment remains pending.
