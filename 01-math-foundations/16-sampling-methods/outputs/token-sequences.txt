@@ -1,0 +1,29 @@
+Fixed logits | five runs of 20 tokens per policy | seeds 100 through 104
+
+Greedy
+Run 1 | the the the the the the the the the the the the the the the the the the the the
+Run 2 | the the the the the the the the the the the the the the the the the the the the
+Run 3 | the the the the the the the the the the the the the the the the the the the the
+Run 4 | the the the the the the the the the the the the the the the the the the the the
+Run 5 | the the the the the the the the the the the the the the the the the the the the
+
+T=0.7
+Run 1 | the the service service service the returns service the the the a fast the the service the the the the
+Run 2 | service the result a the service the the the service the result the the the service the the the service
+Run 3 | the service the service service the service service the service service the returns service the the the returns service service
+Run 4 | result the service service the the service the the a returns the the the returns the the the the service
+Run 5 | fast returns service the the service returns the the a the service the service returns service the the service service
+
+Top-k=3
+Run 1 | the the service service service the service service the the the returns returns the the service the the the the
+Run 2 | service the returns returns the service the the the service the returns the the the service the the the service
+Run 3 | the service the service service the service service the service service service returns service the the the service service service
+Run 4 | returns the service service the the service the the returns returns the the the service the the the the service
+Run 5 | returns returns service the the service service the the returns the service the service returns service the the service service
+
+Top-p=0.9
+Run 1 | the service returns service returns the returns service the service the a fast the the returns the the the the
+Run 2 | service the fast a service service the the the service the fast the the the returns the service the service
+Run 3 | the service the service service the service service the service service service a returns the the the returns service service
+Run 4 | fast service service returns the the service the the a a the the the returns the the the the service
+Run 5 | fast a returns the the service returns the the a the service the service a service the the service service

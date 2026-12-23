@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/15-statistics-for-ml/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/16-sampling-methods/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 15 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 28 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 16 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 29 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [15 · Statistics for ML](01-math-foundations/15-statistics-for-ml/README.md). Summarized latency, compared correlations, estimated a paired change with t and bootstrap intervals and measured false positives and power.
+- **Current** · [16 · Sampling Methods](01-math-foundations/16-sampling-methods/README.md). Corrected a replay estimate, drew continuous and discrete outcomes, compared Monte Carlo and chain methods, and checked sampling gradients.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 16 · Sampling Methods. It has not started.
-- **Verification** · 795 distinct automated tests have passed across 28 labs, including 186 previously recorded in Phase 00 and 609 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 17 · Linear Systems. It has not started.
+- **Verification** · 852 distinct automated tests have passed across 29 labs, including 186 previously recorded in Phase 00 and 666 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -691,3 +691,33 @@ node --no-warnings "$ref\code\statistics.ts"
 - [NumPy and SciPy checks](01-math-foundations/15-statistics-for-ml/compare.py) covered 60 datasets, 180 t tests and intervals, 99 Student tails, 27 critical values, 20 count tests and 160 chi-square tails. The maximum absolute p-value difference for the mean tests was 4.09e-14. All 10,000 shared-index bootstrap means matched NumPy exactly.
 - All 57 distinct [summary](01-math-foundations/15-statistics-for-ml/tests/test_descriptive.py), [inference](01-math-foundations/15-statistics-for-ml/tests/test_inference.py) and [simulation](01-math-foundations/15-statistics-for-ml/tests/test_resampling.py) tests passed with and without site packages. Generated three plots and a [testing guide](01-math-foundations/15-statistics-for-ml/outputs/skill-statistical-testing.md). Black, Ruff and pip check passed. No live traffic, trained model, Java deployment or real release decision was involved. No local blockers remain.
 - **Stopping point** · Completed Statistics for ML. Continue with [Phase 01 · Lesson 16](ROADMAP.md#phase-01), Sampling Methods. The Phase 00 assessment remains pending.
+
+### [01/16 · Sampling Methods](01-math-foundations/16-sampling-methods/README.md)
+
+Run from the learning project root in Windows PowerShell. The [optional dependencies](01-math-foundations/16-sampling-methods/requirements.txt) were installed previously. The reference Python run with site packages enabled wrote its relative figure in the learning project. That output is preserved in the ignored lesson cache. The second Python command skips the optional reference plot.
+
+```powershell
+$lab = '.\01-math-foundations\16-sampling-methods'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\16-sampling-methods'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\sampling.py"
+& $python -I -B -S -X utf8 "$ref\code\sampling.py"
+node --no-warnings "$ref\code\sampling.ts"
+& $python -B -S "$lab\main.py"
+& $python -B -S "$lab\experiments.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the indexed [lesson text](https://aiengineeringfromscratch.com/learn/math-foundations/sampling-methods), [phase listing](https://aiengineeringfromscratch.com/phase/math-foundations), [pinned reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/16-sampling-methods), local phase notes, English lesson, three implementations and strategy guide. Direct web access to the lesson and pinned GitHub paths was unavailable. No standalone reference tests were present. Python and TypeScript exited successfully. Julia was unavailable on PATH. The English notes specify longer token runs and a different two-dimensional target from the shorter demos.
+- Built [direct draws, rejection, integration and weighting](01-math-foundations/16-sampling-methods/sampling.py). The [service replay](01-math-foundations/16-sampling-methods/main.py) overrepresented slow calls. The raw mean was 69.856 ms. Ordinary and self-normalized estimates were 30.111 and 30.015 ms for a 30 ms target. A fixed allocation gave 30.092 ms. The [density check](01-math-foundations/16-sampling-methods/outputs/densities.png) found a Cauchy median of -0.0050 and Beta acceptance of 0.4034 against 0.4069 expected.
+- The [experiments](01-math-foundations/16-sampling-methods/experiments.py) estimated pi as 3.13784. [Integration RMSE](01-math-foundations/16-sampling-methods/outputs/integration-error.png) across 32 seeds fell from 0.034402 with 1,000 draws to 0.002735 with 100,000. At 100 draws, the SD over 400 estimates fell from 0.103207 to 0.001963 with stratification.
+- Implemented [Metropolis and Gibbs](01-math-foundations/16-sampling-methods/chains.py). The [three proposal scales](01-math-foundations/16-sampling-methods/outputs/chain-mixing.png) produced acceptance rates of 0.9343, 0.2944 and 0.0290. The smallest step visited the x greater than y region only 0.12% of the time, versus 50% by symmetry. Gibbs gave 48.80% on that target and a correlation of 0.8032 on the Gaussian check.
+- [Token policies and gradient paths](01-math-foundations/16-sampling-methods/decoding.py) used ten fixed logits, [five sequences of 20 tokens per setting](01-math-foundations/16-sampling-methods/outputs/token-sequences.txt), Gaussian reparameterization, Gumbel-max and a straight-through comparison. Added a [strategy guide](01-math-foundations/16-sampling-methods/outputs/skill-sampling-strategy.md). The [library checks](01-math-foundations/16-sampling-methods/compare.py) compared three functions at 999 points each, 400 decoding distributions and 4,000 shared draws. PyTorch agreed on 40 Gaussian cases and 80 relaxed gradient checks.
+- All 57 distinct [sampling](01-math-foundations/16-sampling-methods/tests/test_sampling.py), [chain](01-math-foundations/16-sampling-methods/tests/test_chains.py) and [decoding](01-math-foundations/16-sampling-methods/tests/test_decoding.py) tests passed with and without site packages. Generated three plots. Black, Ruff and pip check passed. No real model training, live service, GPU run or Java deployment. Single-chain diagnostics are illustrative. No local blockers remain.
+- **Stopping point** · Completed Sampling Methods. Continue with [Phase 01 · Lesson 17](ROADMAP.md#phase-01), Linear Systems. The Phase 00 assessment remains pending.

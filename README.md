@@ -47,6 +47,7 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | [13 · Numerical Stability](01-math-foundations/13-numerical-stability/README.md) | Diagnose a finite but incorrect probability row, recover a weak gradient and measure where smaller steps hurt derivative checks. |
 | [14 · Norms and Distances](01-math-foundations/14-norms-and-distances/README.md) | Retrieve six different neighbors for one incident, explain when unit vectors restore agreement and measure the error of approximate tag overlap. |
 | [15 · Statistics for ML](01-math-foundations/15-statistics-for-ml/README.md) | Estimate latency savings on matched workloads, check a release target with two intervals and simulate the power of independent A/B tests. |
+| [16 · Sampling Methods](01-math-foundations/16-sampling-methods/README.md) | Correct biased traffic replays, diagnose a chain that misses half the target and trace a uniform draw through token filters. |
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 
