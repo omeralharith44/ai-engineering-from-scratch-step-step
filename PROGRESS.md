@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/14-norms-and-distances/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/15-statistics-for-ml/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 14 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 27 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 15 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 28 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [14 · Norms and Distances](01-math-foundations/14-norms-and-distances/README.md). Compared six scoring rules for incident retrieval, measured tag approximation error and connected geometry to losses and penalties.
+- **Current** · [15 · Statistics for ML](01-math-foundations/15-statistics-for-ml/README.md). Summarized latency, compared correlations, estimated a paired change with t and bootstrap intervals and measured false positives and power.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 15 · Statistics for ML. It has not started.
-- **Verification** · 738 distinct automated tests have passed across 27 labs, including 186 previously recorded in Phase 00 and 552 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 16 · Sampling Methods. It has not started.
+- **Verification** · 795 distinct automated tests have passed across 28 labs, including 186 previously recorded in Phase 00 and 609 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -662,3 +662,32 @@ node --no-warnings "$ref\code\distances.ts"
 - The [CPU comparison](01-math-foundations/14-norms-and-distances/compare.py) found maximum gaps of 1.78e-15 for 640 Lp cases and 4.44e-15 for 70 Mahalanobis cases. Cosine, Jaccard, KL, uneven-grid transport, Lasso and Ridge checks passed. Raw L2, dot and cosine retrieved the correct synthetic group in 32, 30 and 32 of 32 queries respectively. All normalized top-five orders agreed with NumPy in 64 dimensions.
 - All 52 [geometry and search](01-math-foundations/14-norms-and-distances/tests/test_distances.py) and [comparison](01-math-foundations/14-norms-and-distances/tests/test_comparisons.py) tests passed with and without site packages. Three figures, Black, Ruff and pip check succeeded. No real embeddings, approximate vector index, production traffic or Java deployment were used. No local blockers remain.
 - **Stopping point** · Completed Norms and Distances. Continue with [Phase 01 · Lesson 15](ROADMAP.md#phase-01), Statistics for ML. The Phase 00 assessment remains pending.
+
+### [01/15 · Statistics for ML](01-math-foundations/15-statistics-for-ml/README.md)
+
+Run from the learning project root in Windows PowerShell. Both reference demos compute in memory. The [comparison and plotting packages](01-math-foundations/15-statistics-for-ml/requirements.txt) were already available.
+
+```powershell
+$lab = '.\01-math-foundations\15-statistics-for-ml'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\15-statistics-for-ml'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\statistics.py"
+node --no-warnings "$ref\code\statistics.ts"
+& $python -B -S "$lab\main.py"
+& $python -B -S "$lab\experiments.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the indexed [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/statistics-for-ml?lang=ar), [phase listing](https://aiengineeringfromscratch.com/phase/math-foundations), local phase overview, [pinned lesson](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/15-statistics-for-ml), English notes, Python, TypeScript and testing guide. Direct web access to the English lesson and pinned GitHub paths was unavailable. The reference had no standalone tests. Both demos exited successfully and reported a paired change of +0.022 with a t statistic of -16.5 from the reverse subtraction. The local lab consistently uses B minus A.
+- Built [descriptive statistics](01-math-foundations/15-statistics-for-ml/descriptive.py), [association plots](01-math-foundations/15-statistics-for-ml/outputs/association.png), [inference](01-math-foundations/15-statistics-for-ml/inference.py) and [distribution tails](01-math-foundations/15-statistics-for-ml/tails.py). The five-request sample gave a mean of 40 ms, median of 22 ms, IQR of 2 ms and interpolated P95 of 94.4 ms. Calculated sample covariance, Pearson and tied-rank Spearman. Compared one-sample, paired and Welch designs, chi-square goodness of fit, effect sizes and multiple-test correction.
+- The [service comparison](01-math-foundations/15-statistics-for-ml/main.py) measured a mean change of -2 ms across eight synthetic matched workloads. The paired t statistic was -2.8284 with seven degrees of freedom and p = 0.0254636. The 95% interval was [-3.672, -0.328] ms. A [whole-pair bootstrap](01-math-foundations/15-statistics-for-ml/resampling.py) with 10,000 draws gave [-3.250, -0.750] ms. [Both intervals](01-math-foundations/15-statistics-for-ml/outputs/paired-bootstrap.png) exclude zero but leave the example 3 ms saving target uncertain.
+- The [A/B experiments](01-math-foundations/15-statistics-for-ml/experiments.py) used 1,000 repetitions per condition. With a true -3 ms shift and SD of 10 ms, power rose from 0.155 at 25 units per group to 0.863 at 200. The observed SD of [sample means](01-math-foundations/15-statistics-for-ml/outputs/sample-means.png) was 6.67 ms for groups of 36 exponential draws. Holding a -0.2 ms estimate and 2 ms SD fixed gave p = 0.694795 at 16 pairs and 0.0000662338 at 1,600 pairs.
+- [NumPy and SciPy checks](01-math-foundations/15-statistics-for-ml/compare.py) covered 60 datasets, 180 t tests and intervals, 99 Student tails, 27 critical values, 20 count tests and 160 chi-square tails. The maximum absolute p-value difference for the mean tests was 4.09e-14. All 10,000 shared-index bootstrap means matched NumPy exactly.
+- All 57 distinct [summary](01-math-foundations/15-statistics-for-ml/tests/test_descriptive.py), [inference](01-math-foundations/15-statistics-for-ml/tests/test_inference.py) and [simulation](01-math-foundations/15-statistics-for-ml/tests/test_resampling.py) tests passed with and without site packages. Generated three plots and a [testing guide](01-math-foundations/15-statistics-for-ml/outputs/skill-statistical-testing.md). Black, Ruff and pip check passed. No live traffic, trained model, Java deployment or real release decision was involved. No local blockers remain.
+- **Stopping point** · Completed Statistics for ML. Continue with [Phase 01 · Lesson 16](ROADMAP.md#phase-01), Sampling Methods. The Phase 00 assessment remains pending.
