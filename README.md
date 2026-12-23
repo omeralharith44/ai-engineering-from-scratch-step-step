@@ -50,6 +50,7 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | [16 · Sampling Methods](01-math-foundations/16-sampling-methods/README.md) | Correct biased traffic replays, diagnose a chain that misses half the target and trace a uniform draw through token filters. |
 | [17 · Linear Systems](01-math-foundations/17-linear-systems/README.md) | Infer setup and item costs, fit noisy timings and test how sensitive the solution is to a small measurement error. |
 | [18 · Convex Optimization](01-math-foundations/18-convex-optimization/README.md) | Prove the batch fit is optimal, compare Newton steps with gradient descent and verify a constrained allocation using primal and dual bounds. |
+| [19 · Complex Numbers for AI](01-math-foundations/19-complex-numbers/README.md) | Rotate feature pairs, recover a sampled signal and measure a delay that leaves frequency magnitudes unchanged. |
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 

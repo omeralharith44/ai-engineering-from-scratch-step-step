@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/18-convex-optimization/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/19-complex-numbers/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 18 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 31 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 19 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 32 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [18 · Convex Optimization](01-math-foundations/18-convex-optimization/README.md). Proved the timing fit is globally optimal, compared descent methods and checked budget and norm constraints.
+- **Current** · [19 · Complex Numbers for AI](01-math-foundations/19-complex-numbers/README.md). Connected complex arithmetic to rotations, phase, a direct transform and relative position scores.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 19 · Complex Numbers for AI. It has not started.
-- **Verification** · 958 distinct automated tests have passed across 31 labs, including 186 previously recorded in Phase 00 and 772 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 20 · The Fourier Transform. It has not started.
+- **Verification** · 1,005 distinct automated tests have passed across 32 labs, including 186 previously recorded in Phase 00 and 819 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -776,3 +776,34 @@ node --no-warnings "$ref\code\convex.ts"
 - [Lagrange multipliers, KKT conditions and dual bounds](01-math-foundations/18-convex-optimization/constraints.py) certified allocation (2, 1), cost 5 and multiplier 2 at a cap of four. At ten the cap left one unused unit. [Projected gradients](01-math-foundations/18-convex-optimization/outputs/projections.png) approached a corner for the L1 example and a smooth boundary for L2. Added a [convexity checklist](01-math-foundations/18-convex-optimization/outputs/convexity-checklist.md).
 - [Independent comparisons](01-math-foundations/18-convex-optimization/compare.py) checked 100 gradient, Hessian and spectrum cases with PyTorch and NumPy, 42 SciPy budget fits and eight norm projections. Analytical constraint Jacobians resolved a line-search failure. A floating-point eigenvalue test was corrected to use a tolerance. All 51 distinct [solver](01-math-foundations/18-convex-optimization/tests/test_curvature.py) and [constraint](01-math-foundations/18-convex-optimization/tests/test_constraints.py) tests passed both with and without site packages. [Plots](01-math-foundations/18-convex-optimization/figures.py), Black, Ruff and pip check passed. Examples use synthetic inputs on CPU. No network training, GPU tests or live backend. No open local issues.
 - **Stopping point** · Completed Convex Optimization. Continue with [Phase 01 · Lesson 19](ROADMAP.md#phase-01), Complex Numbers for AI. The Phase 00 assessment remains pending.
+
+### [01/19 · Complex Numbers for AI](01-math-foundations/19-complex-numbers/README.md)
+
+Run from the learning project root in Windows PowerShell. All [optional packages](01-math-foundations/19-complex-numbers/requirements.txt) were already installed locally. Both reference programs normally write a guide next to their source. The commands below suppress that call in memory and leave the reference files unchanged.
+
+```powershell
+$lab = '.\01-math-foundations\19-complex-numbers'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\19-complex-numbers'
+$python = '.\.venv\Scripts\python.exe'
+$pySource = Get-Content -Raw -Encoding UTF8 "$ref\code\complex_numbers.py"
+$tsSource = Get-Content -Raw -Encoding UTF8 "$ref\code\complex_numbers.ts"
+if (($pySource.Split('    write_skill_output()').Length -ne 2) -or ($tsSource.Split('writeSkillOutput();').Length -ne 2)) { throw "Review the demo entry points." }
+$pySource.Replace('    write_skill_output()', '') | & $python -I -B -S -X utf8 -
+"Python demo exit $LASTEXITCODE"
+$tsSource.Replace('writeSkillOutput();', '') | node --no-warnings --input-type=module-typescript -
+"TypeScript demo exit $LASTEXITCODE"
+& $python -B -S "$lab\main.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [phase listing](https://aiengineeringfromscratch.com/phase/math-foundations), [English GitHub lesson](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/01-math-foundations/19-complex-numbers/docs/en.md), phase instructions and [pinned reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/19-complex-numbers) including both implementations and the arithmetic guide. Direct web access to the lesson and pinned GitHub URLs was unavailable. No standalone reference tests were present. The Python and TypeScript numerical demos both returned magnitudes 16 and 8 with real reconstruction error 7.33e-15 and exited successfully.
+- Built [two-coordinate arithmetic](01-math-foundations/19-complex-numbers/plane.py) including [multiplication and division](01-math-foundations/19-complex-numbers/outputs/arithmetic.png), conjugation, polar form, Euler's formula, roots and powers. The [demo](01-math-foundations/19-complex-numbers/main.py) agreed with matrix rotation on 100 point-angle pairs. [Twelve turns](01-math-foundations/19-complex-numbers/outputs/orbit.csv) closed within 1.110e-15. The [eight-root sum](01-math-foundations/19-complex-numbers/outputs/turns.png) had magnitude 5.979e-16.
+- [Signal and feature rotations](01-math-foundations/19-complex-numbers/rotations.py) recovered the synthetic 32-sample signal with full complex error 5.601e-16. A [circular delay](01-math-foundations/19-complex-numbers/outputs/phase-delay.png) changed bin 3 phase by -33.75 degrees while magnitudes agreed within 3.553e-15. Fixed query and key pairs at positions (1, 3) and (6, 8) both gave a raw score of -3. Added a [quick reference](01-math-foundations/19-complex-numbers/outputs/complex-arithmetic.md).
+- [Independent checks](01-math-foundations/19-complex-numbers/compare.py) covered 3,500 Python arithmetic cases, 60 NumPy signals in both directions and 100 PyTorch CPU position and rotation cases. The largest forward transform gap was 1.422e-14. All 47 distinct [arithmetic](01-math-foundations/19-complex-numbers/tests/test_plane.py) and [rotation](01-math-foundations/19-complex-numbers/tests/test_rotations.py) tests passed with and without site packages. [Plots and orbit data](01-math-foundations/19-complex-numbers/figures.py), Black, Ruff and pip check passed. No real audio, GPU, model training or deployment. No open local issues.
+- **Stopping point** · Completed Complex Numbers for AI. Continue with [Phase 01 · Lesson 20](ROADMAP.md#phase-01), The Fourier Transform. The Phase 00 assessment remains pending.

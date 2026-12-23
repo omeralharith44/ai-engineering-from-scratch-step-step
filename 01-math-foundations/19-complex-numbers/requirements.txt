@@ -1,0 +1,4 @@
+# Optional external comparisons and plots. Core and tests use standard Python.
+numpy==2.5.5
+matplotlib==3.11.2
+torch==2.15.0
