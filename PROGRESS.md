@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/17-linear-systems/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/18-convex-optimization/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 17 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 30 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 18 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 31 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [17 · Linear Systems](01-math-foundations/17-linear-systems/README.md). Solved and classified timing equations, fitted noisy observations, compared factorizations and measured sensitivity and iterative convergence.
+- **Current** · [18 · Convex Optimization](01-math-foundations/18-convex-optimization/README.md). Proved the timing fit is globally optimal, compared descent methods and checked budget and norm constraints.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 18 · Convex Optimization. It has not started.
-- **Verification** · 907 distinct automated tests have passed across 30 labs, including 186 previously recorded in Phase 00 and 721 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 19 · Complex Numbers for AI. It has not started.
+- **Verification** · 958 distinct automated tests have passed across 31 labs, including 186 previously recorded in Phase 00 and 772 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -749,3 +749,30 @@ node --no-warnings "$ref\code\linear_systems.ts"
 - [Library comparisons](01-math-foundations/17-linear-systems/compare.py) verified 100 SPD cases, the 3-by-3 pivoting example, 50-by-5 regression with a maximum coefficient difference of 5.11e-15, eight ridge fits and minimum-norm solutions. Dense CG reached residual 5.930e-09 in 21 steps. Sparse CG reached 8.337e-09 in 17 steps. The [benchmark](01-math-foundations/17-linear-systems/benchmark.py) measured [three solvers at four sizes](01-math-foundations/17-linear-systems/outputs/timings.csv). At size 500 the [median times](01-math-foundations/17-linear-systems/outputs/benchmark.png) were 6363.00 ms for Python LU, 3400.69 ms for Python Cholesky and 16.96 ms for NumPy solve. The [solver guide](01-math-foundations/17-linear-systems/outputs/solver-guide.md) records selection criteria and limitations.
 - All 55 distinct [direct](01-math-foundations/17-linear-systems/tests/test_systems.py) and [fitting](01-math-foundations/17-linear-systems/tests/test_fitting.py) tests passed with and without site packages. Generated three plots with the [figure script](01-math-foundations/17-linear-systems/figures.py). Black, Ruff and pip check passed. The data are synthetic. No live service, GPU run or Java deployment. No local blockers remain.
 - **Stopping point** · Completed Linear Systems. Continue with [Phase 01 · Lesson 18](ROADMAP.md#phase-01), Convex Optimization. The Phase 00 assessment remains pending.
+
+### [01/18 · Convex Optimization](01-math-foundations/18-convex-optimization/README.md)
+
+Run from the learning project root in Windows PowerShell. All [optional dependencies](01-math-foundations/18-convex-optimization/requirements.txt) were already available in the project environment.
+
+```powershell
+$lab = '.\01-math-foundations\18-convex-optimization'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\18-convex-optimization'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -S -X utf8 "$ref\code\convex.py"
+node --no-warnings "$ref\code\convex.ts"
+& $python -B -S "$lab\main.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [phase listing](https://aiengineeringfromscratch.com/phase/math-foundations), [indexed lesson excerpt](https://aiengineeringfromscratch.com/learn/math-foundations/convex-optimization), local phase instructions and [pinned reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/18-convex-optimization) including English notes, three implementations and the checker guide. Direct web access to the lesson and pinned GitHub paths was unavailable. Python and TypeScript exited successfully. Julia was unavailable on PATH. No standalone upstream tests were present.
+- [Curvature checks](01-math-foundations/18-convex-optimization/curvature.py) distinguished a [chord counterexample](01-math-foundations/18-convex-optimization/outputs/chords.png) from a proof. The seeded search missed a narrow peak in 2,000 trials. A targeted midpoint gap was 1. The [batch fit](01-math-foundations/18-convex-optimization/main.py) recovered costs 5.5 and 2.9 with SSE 0.700 in one Newton step. Independent columns give a positive definite Hessian everywhere for this fit.
+- [Gradient descent and damped Newton](01-math-foundations/18-convex-optimization/solvers.py) used a shared objective threshold on five quadratic systems. [Gradient descent](01-math-foundations/18-convex-optimization/outputs/descent.png) took 684 and 1,375 updates for curvature ratios 50 and 100. Newton needed one per quadratic. [Counts](01-math-foundations/18-convex-optimization/outputs/iterations.csv) record five scales. The nonquadratic valley needed 21 updates and seven halvings. Two starting points in the tilted double well reached different stationary minima.
+- [Lagrange multipliers, KKT conditions and dual bounds](01-math-foundations/18-convex-optimization/constraints.py) certified allocation (2, 1), cost 5 and multiplier 2 at a cap of four. At ten the cap left one unused unit. [Projected gradients](01-math-foundations/18-convex-optimization/outputs/projections.png) approached a corner for the L1 example and a smooth boundary for L2. Added a [convexity checklist](01-math-foundations/18-convex-optimization/outputs/convexity-checklist.md).
+- [Independent comparisons](01-math-foundations/18-convex-optimization/compare.py) checked 100 gradient, Hessian and spectrum cases with PyTorch and NumPy, 42 SciPy budget fits and eight norm projections. Analytical constraint Jacobians resolved a line-search failure. A floating-point eigenvalue test was corrected to use a tolerance. All 51 distinct [solver](01-math-foundations/18-convex-optimization/tests/test_curvature.py) and [constraint](01-math-foundations/18-convex-optimization/tests/test_constraints.py) tests passed both with and without site packages. [Plots](01-math-foundations/18-convex-optimization/figures.py), Black, Ruff and pip check passed. Examples use synthetic inputs on CPU. No network training, GPU tests or live backend. No open local issues.
+- **Stopping point** · Completed Convex Optimization. Continue with [Phase 01 · Lesson 19](ROADMAP.md#phase-01), Complex Numbers for AI. The Phase 00 assessment remains pending.
