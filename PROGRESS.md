@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/16-sampling-methods/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/17-linear-systems/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 16 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 29 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 17 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 30 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [16 · Sampling Methods](01-math-foundations/16-sampling-methods/README.md). Corrected a replay estimate, drew continuous and discrete outcomes, compared Monte Carlo and chain methods, and checked sampling gradients.
+- **Current** · [17 · Linear Systems](01-math-foundations/17-linear-systems/README.md). Solved and classified timing equations, fitted noisy observations, compared factorizations and measured sensitivity and iterative convergence.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 17 · Linear Systems. It has not started.
-- **Verification** · 852 distinct automated tests have passed across 29 labs, including 186 previously recorded in Phase 00 and 666 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 18 · Convex Optimization. It has not started.
+- **Verification** · 907 distinct automated tests have passed across 30 labs, including 186 previously recorded in Phase 00 and 721 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -721,3 +721,31 @@ node --no-warnings "$ref\code\sampling.ts"
 - [Token policies and gradient paths](01-math-foundations/16-sampling-methods/decoding.py) used ten fixed logits, [five sequences of 20 tokens per setting](01-math-foundations/16-sampling-methods/outputs/token-sequences.txt), Gaussian reparameterization, Gumbel-max and a straight-through comparison. Added a [strategy guide](01-math-foundations/16-sampling-methods/outputs/skill-sampling-strategy.md). The [library checks](01-math-foundations/16-sampling-methods/compare.py) compared three functions at 999 points each, 400 decoding distributions and 4,000 shared draws. PyTorch agreed on 40 Gaussian cases and 80 relaxed gradient checks.
 - All 57 distinct [sampling](01-math-foundations/16-sampling-methods/tests/test_sampling.py), [chain](01-math-foundations/16-sampling-methods/tests/test_chains.py) and [decoding](01-math-foundations/16-sampling-methods/tests/test_decoding.py) tests passed with and without site packages. Generated three plots. Black, Ruff and pip check passed. No real model training, live service, GPU run or Java deployment. Single-chain diagnostics are illustrative. No local blockers remain.
 - **Stopping point** · Completed Sampling Methods. Continue with [Phase 01 · Lesson 17](ROADMAP.md#phase-01), Linear Systems. The Phase 00 assessment remains pending.
+
+### [01/17 · Linear Systems](01-math-foundations/17-linear-systems/README.md)
+
+Run from the learning project root in Windows PowerShell. All [optional dependencies](01-math-foundations/17-linear-systems/requirements.txt) were already available in the learning environment.
+
+```powershell
+$lab = '.\01-math-foundations\17-linear-systems'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations\17-linear-systems'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B -X utf8 "$ref\code\linear_systems.py"
+node --no-warnings "$ref\code\linear_systems.ts"
+& $python -B -S "$lab\main.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\benchmark.py"
+& $python -B "$lab\figures.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Checked the [phase listing](https://aiengineeringfromscratch.com/phase/math-foundations), [indexed lesson excerpt](https://aiengineeringfromscratch.com/lesson?path=phases%2F01-math-foundations%2F17-linear-systems), local phase instructions and the [pinned reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/17-linear-systems) including English notes, three implementations and the solver guide. The direct lesson and pinned GitHub URLs were unavailable through the web reader. No standalone upstream tests were present. Python and TypeScript exited successfully. Julia was unavailable on PATH. The reference Python CG demo ended at 50 steps with residual 0.0245, above the requested tolerance.
+- Built [rank classification, pivoted elimination, LU and Cholesky](01-math-foundations/17-linear-systems/systems.py). The [batch model](01-math-foundations/17-linear-systems/main.py) separated 5 ms setup and 3 ms per item. Duplicate measurements demonstrated infinite and inconsistent cases. Four noisy timings gave [costs of 5.5 and 2.9](01-math-foundations/17-linear-systems/outputs/batch-fit.png) with squared error 0.70 and a residual perpendicular to both columns.
+- The [fit and iteration module](01-math-foundations/17-linear-systems/fitting.py) covers QR, normal equations, ridge, a one-row pseudoinverse, a small condition diagnostic and CG with a recomputed residual. Verified the reference example against NumPy. Its correct slope is 1.6 with intercept 1.5. A [0.01 ms timing change](01-math-foundations/17-linear-systems/outputs/sensitivity.png) shifted the setup estimate by 0.005 ms for separated workloads and by 1 ms for nearly equal workloads.
+- [Library comparisons](01-math-foundations/17-linear-systems/compare.py) verified 100 SPD cases, the 3-by-3 pivoting example, 50-by-5 regression with a maximum coefficient difference of 5.11e-15, eight ridge fits and minimum-norm solutions. Dense CG reached residual 5.930e-09 in 21 steps. Sparse CG reached 8.337e-09 in 17 steps. The [benchmark](01-math-foundations/17-linear-systems/benchmark.py) measured [three solvers at four sizes](01-math-foundations/17-linear-systems/outputs/timings.csv). At size 500 the [median times](01-math-foundations/17-linear-systems/outputs/benchmark.png) were 6363.00 ms for Python LU, 3400.69 ms for Python Cholesky and 16.96 ms for NumPy solve. The [solver guide](01-math-foundations/17-linear-systems/outputs/solver-guide.md) records selection criteria and limitations.
+- All 55 distinct [direct](01-math-foundations/17-linear-systems/tests/test_systems.py) and [fitting](01-math-foundations/17-linear-systems/tests/test_fitting.py) tests passed with and without site packages. Generated three plots with the [figure script](01-math-foundations/17-linear-systems/figures.py). Black, Ruff and pip check passed. The data are synthetic. No live service, GPU run or Java deployment. No local blockers remain.
+- **Stopping point** · Completed Linear Systems. Continue with [Phase 01 · Lesson 18](ROADMAP.md#phase-01), Convex Optimization. The Phase 00 assessment remains pending.
