@@ -53,6 +53,9 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 | [19 · Complex Numbers for AI](01-math-foundations/19-complex-numbers/README.md) | Rotate feature pairs, recover a sampled signal and measure a delay that leaves frequency magnitudes unchanged. |
 | [20 · The Fourier Transform](01-math-foundations/20-fourier-transform/README.md) | Recover two latency oscillations, compare direct and fast transforms, and locate a frequency change hidden by a whole-record magnitude plot. |
 | [21 · Graph Theory for ML](01-math-foundations/21-graph-theory/README.md) | Compare hop count with transit time, find two communities using the Laplacian and follow a feature across a bridge. |
+| [22 · Stochastic Processes](01-math-foundations/22-stochastic-processes/README.md) | Predict clusters of slow requests, track random paths and measure how much signal survives 100 diffusion steps. |
+
+The [Math Foundations review](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) cover all 22 lessons. The [100-point phase exam](01-math-foundations/exam/README.md) includes a latency monitoring project with synthetic measurements.
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
 

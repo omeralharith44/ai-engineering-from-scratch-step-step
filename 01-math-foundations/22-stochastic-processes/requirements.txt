@@ -1,0 +1,4 @@
+# Only the comparisons and figures need these packages.
+numpy==2.5.5
+matplotlib==3.11.2
+torch==2.15.0

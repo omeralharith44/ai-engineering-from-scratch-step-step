@@ -84,9 +84,9 @@ We compared the README links, ROADMAP rows and phase folders in the local refere
 | 19 | [Complex Numbers for AI](01-math-foundations/19-complex-numbers/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/19-complex-numbers) |
 | 20 | [The Fourier Transform](01-math-foundations/20-fourier-transform/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/20-fourier-transform) |
 | 21 | [Graph Theory for ML](01-math-foundations/21-graph-theory/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/21-graph-theory) |
-| 22 | Stochastic Processes | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/22-stochastic-processes) |
+| 22 | [Stochastic Processes](01-math-foundations/22-stochastic-processes/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/22-stochastic-processes) |
 
-Phase exam folder · `01-math-foundations/exam/` · [Back to phases](#phases)
+[Phase 01 summary](01-math-foundations/SUMMARY.md) · [PDF](01-math-foundations/SUMMARY.pdf) · [Phase 01 exam · 100 points](01-math-foundations/exam/README.md) · [Back to phases](#phases)
 
 <a id="phase-02"></a>
 

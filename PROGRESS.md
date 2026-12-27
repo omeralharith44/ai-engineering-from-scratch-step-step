@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/21-graph-theory/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/22-stochastic-processes/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 21 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 34 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 22 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 35 of 542 lessons. The teaching material for 2 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [21 · Graph Theory for ML](01-math-foundations/21-graph-theory/README.md). Compared routes by hops and cost, identified communities and tracked feature propagation across a bridge.
-- **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
-- **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 22 · Stochastic Processes. It has not started.
-- **Verification** · 1,107 distinct automated tests have passed across 34 labs, including 186 previously recorded in Phase 00 and 921 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Current** · [22 · Stochastic Processes](01-math-foundations/22-stochastic-processes/README.md). Compared clustered and independent delays, measured mixing, simulated noisy paths and tested signal recovery. Phase 01 is complete.
+- **Review** · [Phase 01 concept guide](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) · [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF](00-setup-and-tooling/SUMMARY.pdf).
+- **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. [Phase 01 exam](01-math-foundations/exam/README.md) · **Pending**. Each exam is graded out of 100 independently after its first attempt. Withhold each set of solutions until that attempt. Neither exam has a grade or blocks course progress.
+- **Next** · [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 01 · What Is Machine Learning. It has not started.
+- **Verification** · 1,153 distinct automated tests have passed across 35 labs, including 186 previously recorded in Phase 00 and 967 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -867,3 +867,35 @@ Get-Content -Raw -Encoding UTF8 "$ref\21-graph-theory\code\graph_theory.ts" | no
 - Derived the [Laplacian](01-math-foundations/21-graph-theory/outputs/matrices.png), implemented [Jacobi rotations and a two-way sign cut](01-math-foundations/21-graph-theory/spectral.py), and checked [components and eigenvalues](01-math-foundations/21-graph-theory/outputs/connectivity.csv) as cross links increased from zero to three. With one bridge, [algebraic connectivity](01-math-foundations/21-graph-theory/outputs/connectivity.png) was 0.438447. [Synchronous messages](01-math-foundations/21-graph-theory/messages.py) carried a value of 2/3 to node 3 after [two rounds](01-math-foundations/21-graph-theory/outputs/messages.png). Added an [algorithm guide](01-math-foundations/21-graph-theory/outputs/graph-analysis.md).
 - [Independent checks](01-math-foundations/21-graph-theory/compare.py) covered 60 random graphs, 30 random symmetric spectra, 32 PyTorch CPU layer outputs and 720 consistent relabelings. On the [34-node public network](01-math-foundations/21-graph-theory/outputs/degrees.png) the sign cut agreed with 32 recorded memberships using unit links and 33 using interaction strengths. All 53 [graph](01-math-foundations/21-graph-theory/tests/test_graph.py) and [learning](01-math-foundations/21-graph-theory/tests/test_learning.py) tests passed with and without site packages. [Figures](01-math-foundations/21-graph-theory/figures.py), Black, Ruff and pip check passed. Scope includes a two-way spectral split and fixed feature maps. No model training, GPU, live service or deployment. No open local issues.
 - **Stopping point** · Completed Graph Theory for ML. Continue with [Phase 01 · Lesson 22](ROADMAP.md#phase-01), Stochastic Processes. The Phase 00 assessment remains pending.
+
+### [01/22 · Stochastic Processes](01-math-foundations/22-stochastic-processes/README.md)
+
+Run from the learning project root in Windows PowerShell. The optional [lab packages](01-math-foundations/22-stochastic-processes/requirements.txt) were present. The reference Python program was inspected for side effects and run in isolated mode with bytecode disabled. Only the project environment received the [review dependencies](01-math-foundations/summary-requirements.txt).
+
+```powershell
+$lab = '.\01-math-foundations\22-stochastic-processes'
+$phase = '.\01-math-foundations'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B "$ref\22-stochastic-processes\code\stochastic.py"
+"Python demo exit $LASTEXITCODE"
+& $python -B -S "$lab\main.py"
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+.\.venv\Scripts\python.exe -B -m pip --disable-pip-version-check install --no-cache-dir --only-binary=:all: reportlab pypdf
+.\.venv\Scripts\python.exe -B -m pip --disable-pip-version-check install --no-cache-dir --only-binary=:all: resvg-py
+& $python -B "$phase\build_summary.py"
+& $python -B -m black --check --no-cache --workers 1 $lab "$phase\build_summary.py"
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab "$phase\build_summary.py"
+& $python -B -m pip check
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+```
+
+- Checked the [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/stochastic-processes), phase instructions and [online notes](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/01-math-foundations/22-stochastic-processes/docs/en.md). Read the pinned [notes](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/22-stochastic-processes/docs/en.md), [Python](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/22-stochastic-processes/code/stochastic.py), [Julia](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/22-stochastic-processes/code/stochastic.jl) and [output guide](https://github.com/rohitg00/ai-engineering-from-scratch/blob/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/22-stochastic-processes/outputs/prompt-stochastic-process-advisor.md) from the local read-only reference. The pinned online view was unavailable. There were no reference software tests. Python exited with code 0. Its 10,000 walks of length 1,000 had endpoint SD 31.63 and its two-tone signal retained correlation 0.2891 at step 100. Julia was unavailable on PATH and was reviewed only.
+- Implemented [finite chains](01-math-foundations/22-stochastic-processes/chain.py) with row validation, exact distribution updates, fixed-point iteration, worst-start TV, sampled paths and word transitions. The [service demo](01-math-foundations/22-stochastic-processes/main.py) compares two 25% slow rates. Equilibrium four-slow windows have probabilities 0.390625% and 8.575%. The observed rates were 0.4490% and 8.6903%. The [two starts](01-math-foundations/22-stochastic-processes/outputs/service.png) both reach TV at most 0.01 by step nine. Recorded [probabilities](01-math-foundations/22-stochastic-processes/outputs/probabilities.csv) and a [process guide](01-math-foundations/22-stochastic-processes/outputs/process-guide.md).
+- Built [walks, Brownian increments, Langevin dynamics, Metropolis sampling, annealing and diffusion](01-math-foundations/22-stochastic-processes/processes.py). The [walk](01-math-foundations/22-stochastic-processes/outputs/walks.png) endpoint RMS was 97.516 after 10,000 steps. Brownian endpoint variance was 1.0273 at time one. Raising temperature changed [barrier crossings](01-math-foundations/22-stochastic-processes/outputs/wells.png) from 0 to 199 to 318 in the seeded traces. Two MH chains placed 48.49% and 49.80% of retained updates left of zero. At [diffusion step 100](01-math-foundations/22-stochastic-processes/outputs/diffusion.png), gain was 0.273374. RMSE fell from 1.1737 to 0.2090 with a known frequency. Subtracting recorded noise gave 1.5050e-15 using simulator-only information.
+- Fixed a draw-order difference in [the comparison](01-math-foundations/22-stochastic-processes/compare.py). NumPy checked 52 chains with a maximum equilibrium discrepancy of 1.018e-13, 40 paths and a frequency projection. PyTorch CPU checked 81 derivatives and 100 diffusion updates with maximum diffusion discrepancy 1.554e-15. All 46 [chain](01-math-foundations/22-stochastic-processes/tests/test_chain.py) and [process](01-math-foundations/22-stochastic-processes/tests/test_processes.py) tests passed both with and without site packages. [Plot generation](01-math-foundations/22-stochastic-processes/figures.py), Black, Ruff and pip check passed. No learned reverse model, GPU run, live service or deployment. No unresolved local failures.
+- **Phase review** · Completed 22 of 22 labs. Built the [illustrated review](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) with a [local generator](01-math-foundations/build_summary.py). Checked all pages with Poppler, text extraction, bookmarks and internal navigation. The previous labs contribute 921 recorded tests to the phase total of 967.
+- **Assessment** · Created the [100-point phase exam](01-math-foundations/exam/README.md), a [blank answer sheet](01-math-foundations/exam/attempt.md) and [synthetic project data](01-math-foundations/exam/data/telemetry.csv). Both phase exams remain pending. No solutions or scores have been issued.
+- **Stopping point** · Math Foundations is complete. Resume at [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 01 · What Is Machine Learning, in `02-ml-fundamentals/01-what-is-machine-learning/`. This lesson has not started.
