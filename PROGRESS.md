@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/20-fourier-transform/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/21-graph-theory/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 20 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 33 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 21 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 34 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [20 · The Fourier Transform](01-math-foundations/20-fourier-transform/README.md). Measured periodic latency, derived the fast transform and verified windowing, short frames and convolution.
+- **Current** · [21 · Graph Theory for ML](01-math-foundations/21-graph-theory/README.md). Compared routes by hops and cost, identified communities and tracked feature propagation across a bridge.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 21 · Graph Theory for ML. It has not started.
-- **Verification** · 1,054 distinct automated tests have passed across 33 labs, including 186 previously recorded in Phase 00 and 868 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 22 · Stochastic Processes. It has not started.
+- **Verification** · 1,107 distinct automated tests have passed across 34 labs, including 186 previously recorded in Phase 00 and 921 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -839,3 +839,31 @@ $tsSource.Replace('writePromptOutput();', '') | node --no-warnings --input-type=
 - Verified cosine aliasing and the sine sign change, [four tapers](01-math-foundations/20-fourier-transform/outputs/windows.png), zero padding, Parseval and a wraparound example. A [reversed signal](01-math-foundations/20-fourier-transform/outputs/order.png) preserved global magnitudes within 2.220e-15 and exchanged the first and last frame peaks. The [benchmark](01-math-foundations/20-fourier-transform/benchmark.py) measured [median times](01-math-foundations/20-fourier-transform/outputs/timings.csv) of 1,295.242 and 10.440 ms for 2,048 samples, a [124.1-fold ratio](01-math-foundations/20-fourier-transform/outputs/timing.png) on this run. Added a [spectral analysis checklist](01-math-foundations/20-fourier-transform/outputs/spectral-analysis.md).
 - [Independent comparisons](01-math-foundations/20-fourier-transform/compare.py) passed for NumPy lengths 1 through 64, 64 SciPy convolutions, four windowed spectra, six CPU PyTorch STFT matrices and 512 by 512 position scores. The largest STFT gap was 4.374e-15. All 49 distinct [transform](01-math-foundations/20-fourier-transform/tests/test_fourier.py) and [measurement](01-math-foundations/20-fourier-transform/tests/test_spectrum.py) tests passed with and without site packages. [Figures](01-math-foundations/20-fourier-transform/figures.py), Black, Ruff and pip check passed. No live service, real audio, model training, GPU or deployment. No open local issues.
 - **Stopping point** · Completed The Fourier Transform. Continue with [Phase 01 · Lesson 21](ROADMAP.md#phase-01), Graph Theory for ML. The Phase 00 assessment remains pending.
+
+### [01/21 · Graph Theory for ML](01-math-foundations/21-graph-theory/README.md)
+
+Run from the learning project root in Windows PowerShell. The [optional dependencies](01-math-foundations/21-graph-theory/requirements.txt) were already installed. The two upstream numerical demos contain no file writers. Run Python in isolated mode without bytecode and stream TypeScript to Node from the reference.
+
+```powershell
+$lab = '.\01-math-foundations\21-graph-theory'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B "$ref\21-graph-theory\code\graph_theory.py"
+"Python demo exit $LASTEXITCODE"
+Get-Content -Raw -Encoding UTF8 "$ref\21-graph-theory\code\graph_theory.ts" | node --no-warnings --input-type=module-typescript -
+"TypeScript demo exit $LASTEXITCODE"
+& $python -B -S "$lab\main.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Reviewed the [course lesson](https://aiengineeringfromscratch.com/learn/math-foundations/graph-theory), [phase index](https://aiengineeringfromscratch.com/phase/math-foundations), [online repository lesson](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/01-math-foundations/21-graph-theory/docs/en.md) and [pinned reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/21-graph-theory) including the phase instructions, English notes, Python, TypeScript and analysis guide. The pinned web URL was unavailable, so the exact revision was read locally. No separate upstream software tests were present. Both demos exited with code 0. Both found three zero modes on the disconnected graph and a second eigenvalue of 0.2984 on the two-clique example. Their labels were reversed for the same partition.
+- Built [an adjacency map, traversals, shortest routes and PageRank](01-math-foundations/21-graph-theory/graph.py). On the [six-relay demo](01-math-foundations/21-graph-theory/main.py), the [minimum-hop route](01-math-foundations/21-graph-theory/outputs/routes.png) took three hops costing 18 ms. The minimum-cost route took five hops costing 7 ms. The four-page ranking preserved total mass despite a dangling node.
+- Derived the [Laplacian](01-math-foundations/21-graph-theory/outputs/matrices.png), implemented [Jacobi rotations and a two-way sign cut](01-math-foundations/21-graph-theory/spectral.py), and checked [components and eigenvalues](01-math-foundations/21-graph-theory/outputs/connectivity.csv) as cross links increased from zero to three. With one bridge, [algebraic connectivity](01-math-foundations/21-graph-theory/outputs/connectivity.png) was 0.438447. [Synchronous messages](01-math-foundations/21-graph-theory/messages.py) carried a value of 2/3 to node 3 after [two rounds](01-math-foundations/21-graph-theory/outputs/messages.png). Added an [algorithm guide](01-math-foundations/21-graph-theory/outputs/graph-analysis.md).
+- [Independent checks](01-math-foundations/21-graph-theory/compare.py) covered 60 random graphs, 30 random symmetric spectra, 32 PyTorch CPU layer outputs and 720 consistent relabelings. On the [34-node public network](01-math-foundations/21-graph-theory/outputs/degrees.png) the sign cut agreed with 32 recorded memberships using unit links and 33 using interaction strengths. All 53 [graph](01-math-foundations/21-graph-theory/tests/test_graph.py) and [learning](01-math-foundations/21-graph-theory/tests/test_learning.py) tests passed with and without site packages. [Figures](01-math-foundations/21-graph-theory/figures.py), Black, Ruff and pip check passed. Scope includes a two-way spectral split and fixed feature maps. No model training, GPU, live service or deployment. No open local issues.
+- **Stopping point** · Completed Graph Theory for ML. Continue with [Phase 01 · Lesson 22](ROADMAP.md#phase-01), Stochastic Processes. The Phase 00 assessment remains pending.
