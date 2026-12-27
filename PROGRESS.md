@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/19-complex-numbers/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/20-fourier-transform/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 19 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 32 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
+**Phase 01 · Math Foundations** has 20 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 33 of 542 lessons. The teaching material for 1 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [19 · Complex Numbers for AI](01-math-foundations/19-complex-numbers/README.md). Connected complex arithmetic to rotations, phase, a direct transform and relative position scores.
+- **Current** · [20 · The Fourier Transform](01-math-foundations/20-fourier-transform/README.md). Measured periodic latency, derived the fast transform and verified windowing, short frames and convolution.
 - **Review** · The [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF edition](00-setup-and-tooling/SUMMARY.pdf) cover the 13 labs and trace one decision from a local experiment to a Java service.
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. The first attempt is outstanding. No grade has been assigned. Grade the submitted work out of 100 and withhold solutions until the first attempt. The exam does not block Phase 01.
-- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 20 · The Fourier Transform. It has not started.
-- **Verification** · 1,005 distinct automated tests have passed across 32 labs, including 186 previously recorded in Phase 00 and 819 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 01](ROADMAP.md#phase-01), Lesson 21 · Graph Theory for ML. It has not started.
+- **Verification** · 1,054 distinct automated tests have passed across 33 labs, including 186 previously recorded in Phase 00 and 868 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -807,3 +807,35 @@ $tsSource.Replace('writeSkillOutput();', '') | node --no-warnings --input-type=m
 - [Signal and feature rotations](01-math-foundations/19-complex-numbers/rotations.py) recovered the synthetic 32-sample signal with full complex error 5.601e-16. A [circular delay](01-math-foundations/19-complex-numbers/outputs/phase-delay.png) changed bin 3 phase by -33.75 degrees while magnitudes agreed within 3.553e-15. Fixed query and key pairs at positions (1, 3) and (6, 8) both gave a raw score of -3. Added a [quick reference](01-math-foundations/19-complex-numbers/outputs/complex-arithmetic.md).
 - [Independent checks](01-math-foundations/19-complex-numbers/compare.py) covered 3,500 Python arithmetic cases, 60 NumPy signals in both directions and 100 PyTorch CPU position and rotation cases. The largest forward transform gap was 1.422e-14. All 47 distinct [arithmetic](01-math-foundations/19-complex-numbers/tests/test_plane.py) and [rotation](01-math-foundations/19-complex-numbers/tests/test_rotations.py) tests passed with and without site packages. [Plots and orbit data](01-math-foundations/19-complex-numbers/figures.py), Black, Ruff and pip check passed. No real audio, GPU, model training or deployment. No open local issues.
 - **Stopping point** · Completed Complex Numbers for AI. Continue with [Phase 01 · Lesson 20](ROADMAP.md#phase-01), The Fourier Transform. The Phase 00 assessment remains pending.
+
+### [01/20 · The Fourier Transform](01-math-foundations/20-fourier-transform/README.md)
+
+Run from the learning project root in Windows PowerShell. All [optional packages](01-math-foundations/20-fourier-transform/requirements.txt) were present. The reference demos normally write an analysis guide. The commands below omit only the final writer calls from the in-memory copies.
+
+```powershell
+$lab = '.\01-math-foundations\20-fourier-transform'
+$ref = '..\ai-engineering-from-scratch\phases\01-math-foundations'
+$python = '.\.venv\Scripts\python.exe'
+$refLab = "$ref\20-fourier-transform"
+$pySource = Get-Content -Raw -Encoding UTF8 "$refLab\code\fourier.py"
+$tsSource = Get-Content -Raw -Encoding UTF8 "$refLab\code\fourier.ts"
+if ([regex]::Matches($pySource, '(?m)^    write_prompt_output\(\)\r?$').Count -ne 1 -or [regex]::Matches($tsSource, '(?m)^writePromptOutput\(\);\r?$').Count -ne 1) { throw "Review the demo entry points." }
+$pySource.Replace('    write_prompt_output()', '') | & $python -I -B -S -X utf8 -
+"Python demo exit $LASTEXITCODE"
+$tsSource.Replace('writePromptOutput();', '') | node --no-warnings --input-type=module-typescript -
+"TypeScript demo exit $LASTEXITCODE"
+& $python -B -S "$lab\main.py"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- Read the [course page](https://aiengineeringfromscratch.com/learn/math-foundations/fourier-transform) as Markdown, the [phase index](https://aiengineeringfromscratch.com/phase/math-foundations), the [GitHub lesson](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/01-math-foundations/20-fourier-transform/docs/en.md) and the [pinned local reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/01-math-foundations/20-fourier-transform) including the phase instructions, all three implementations and the analysis guide. The site matched the pinned lesson text. The pinned GitHub URL was unavailable through the web reader. No separate upstream tests were present. The Python and TypeScript demos exited with code 0, recovered the 5 Hz tone and gave DFT to FFT component gaps of 6.02e-14 and 6.48e-14. Julia was unavailable on PATH. Its implementation was reviewed only.
+- Built [direct and fast transforms](01-math-foundations/20-fourier-transform/fourier.py), their inverses, linear and circular convolution, [one-sided amplitudes and short frames](01-math-foundations/20-fourier-transform/spectrum.py). The [service demo](01-math-foundations/20-fourier-transform/main.py) recovered [2 Hz at 8 ms and 5 Hz at 3 ms](01-math-foundations/20-fourier-transform/outputs/latency.png) around a mean of 100 ms. The [complex bins](01-math-foundations/20-fourier-transform/outputs/spectrum.csv) gave a fast inverse gap of 2.842e-14 and centered energy of 2,336 in both domains. With noise the two largest nonconstant bins remained at 2 and 5 Hz.
+- Verified cosine aliasing and the sine sign change, [four tapers](01-math-foundations/20-fourier-transform/outputs/windows.png), zero padding, Parseval and a wraparound example. A [reversed signal](01-math-foundations/20-fourier-transform/outputs/order.png) preserved global magnitudes within 2.220e-15 and exchanged the first and last frame peaks. The [benchmark](01-math-foundations/20-fourier-transform/benchmark.py) measured [median times](01-math-foundations/20-fourier-transform/outputs/timings.csv) of 1,295.242 and 10.440 ms for 2,048 samples, a [124.1-fold ratio](01-math-foundations/20-fourier-transform/outputs/timing.png) on this run. Added a [spectral analysis checklist](01-math-foundations/20-fourier-transform/outputs/spectral-analysis.md).
+- [Independent comparisons](01-math-foundations/20-fourier-transform/compare.py) passed for NumPy lengths 1 through 64, 64 SciPy convolutions, four windowed spectra, six CPU PyTorch STFT matrices and 512 by 512 position scores. The largest STFT gap was 4.374e-15. All 49 distinct [transform](01-math-foundations/20-fourier-transform/tests/test_fourier.py) and [measurement](01-math-foundations/20-fourier-transform/tests/test_spectrum.py) tests passed with and without site packages. [Figures](01-math-foundations/20-fourier-transform/figures.py), Black, Ruff and pip check passed. No live service, real audio, model training, GPU or deployment. No open local issues.
+- **Stopping point** · Completed The Fourier Transform. Continue with [Phase 01 · Lesson 21](ROADMAP.md#phase-01), Graph Theory for ML. The Phase 00 assessment remains pending.

@@ -1,0 +1,5 @@
+# Optional library comparisons and figures. The core and tests run without these.
+numpy==2.5.5
+scipy==1.18.1
+torch==2.15.0
+matplotlib==3.11.2
