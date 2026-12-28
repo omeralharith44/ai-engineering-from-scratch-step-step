@@ -1,0 +1,23 @@
+{
+  "features": [
+    "queued_jobs",
+    "busy_workers"
+  ],
+  "target": "next_minute_p95_above_300_ms",
+  "distance": "squared_euclidean",
+  "tie": "first_sorted_label",
+  "labels": [
+    "normal",
+    "slow"
+  ],
+  "centers": [
+    [
+      2.0,
+      2.0
+    ],
+    [
+      6.0,
+      6.0
+    ]
+  ]
+}

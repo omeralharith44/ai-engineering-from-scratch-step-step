@@ -1,6 +1,6 @@
 # AI Engineering from Scratch
 
-Hands-on Python labs for building and testing AI systems. Setup & Tooling ends with a reproducible classification experiment. Math Foundations starts with the geometry behind ranking, similarity and linear layers.
+Hands-on Python labs for building and testing AI systems. Setup & Tooling covers reproducible experiments. Math Foundations develops the mathematics behind models. ML Fundamentals begins with a service warning learned from past examples.
 
 [Curriculum](ROADMAP.md) · [Lab results](PROGRESS.md) · [Project guidelines](AGENTS.md)
 
@@ -58,6 +58,16 @@ The [Phase 00 exam](00-setup-and-tooling/exam/README.md) covers all 13 labs and 
 The [Math Foundations review](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) cover all 22 lessons. The [100-point phase exam](01-math-foundations/exam/README.md) includes a latency monitoring project with synthetic measurements.
 
 The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/README.md) changes the units of one feature. The [incident search](01-math-foundations/01-linear-algebra-intuition/main.py) changes the length of a whole vector. The [projection diagram](01-math-foundations/01-linear-algebra-intuition/outputs/projections.svg) shows how a change in direction affects the result.
+
+## ML Fundamentals
+
+[Phase 02 curriculum](ROADMAP.md#phase-02) · 1 of 21 labs complete
+
+| Lab | What the program demonstrates |
+|---|---|
+| [01 · What Is Machine Learning](02-ml-fundamentals/01-what-is-machine-learning/README.md) | Learn two class centers, explain a changed warning and compare the result with a queue rule, random guesses and a majority baseline. |
+
+Follow the [six-row example](02-ml-fundamentals/01-what-is-machine-learning/examples/windows.csv) through the [decision boundary](02-ml-fundamentals/01-what-is-machine-learning/outputs/boundary.png) and [stored model](02-ml-fundamentals/01-what-is-machine-learning/outputs/six-minute-model.json). The [lab record](PROGRESS.md) covers 36 of 542 lessons and 1,191 distinct automated tests. The two completed phases have separate assessments.
 
 ## Quick start
 

@@ -94,7 +94,7 @@ We compared the README links, ROADMAP rows and phase folders in the local refere
 
 | No. | Lesson | Reference |
 |---|---|---|
-| 01 | What Is Machine Learning | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/01-what-is-machine-learning) |
+| 01 | [What Is Machine Learning](02-ml-fundamentals/01-what-is-machine-learning/README.md) | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/01-what-is-machine-learning) |
 | 02 | Linear Regression from Scratch | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/02-linear-regression) |
 | 03 | Logistic Regression & Classification | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/03-logistic-regression) |
 | 04 | Decision Trees & Random Forests | [Source](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/04-decision-trees) |

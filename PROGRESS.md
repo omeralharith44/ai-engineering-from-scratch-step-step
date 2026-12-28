@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](01-math-foundations/22-stochastic-processes/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](02-ml-fundamentals/01-what-is-machine-learning/README.md)
 
 ## Current position
 
-**Phase 01 · Math Foundations** has 22 of 22 labs complete. Phase 00 remains complete at 13 of 13 labs. Overall progress is 35 of 542 lessons. The teaching material for 2 of 20 phases is complete. Assessment is tracked separately.
+**Phase 02 · ML Fundamentals** has 1 of 21 labs complete. Phase 00 remains complete at 13 of 13 labs and Phase 01 at 22 of 22. Overall progress is 36 of 542 lessons. The teaching material for 2 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [22 · Stochastic Processes](01-math-foundations/22-stochastic-processes/README.md). Compared clustered and independent delays, measured mixing, simulated noisy paths and tested signal recovery. Phase 01 is complete.
+- **Current** · [01 · What Is Machine Learning](02-ml-fundamentals/01-what-is-machine-learning/README.md). Fitted a nearest centroid classifier, traced a changed prediction and compared three baselines on held-out data.
 - **Review** · [Phase 01 concept guide](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) · [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF](00-setup-and-tooling/SUMMARY.pdf).
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. [Phase 01 exam](01-math-foundations/exam/README.md) · **Pending**. Each exam is graded out of 100 independently after its first attempt. Withhold each set of solutions until that attempt. Neither exam has a grade or blocks course progress.
-- **Next** · [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 01 · What Is Machine Learning. It has not started.
-- **Verification** · 1,153 distinct automated tests have passed across 35 labs, including 186 previously recorded in Phase 00 and 967 in Phase 01. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 02 · Linear Regression from Scratch. It has not started.
+- **Verification** · 1,191 distinct automated tests have passed across 36 labs, comprising 186 in Phase 00, 967 in Phase 01 and 38 in Phase 02. Repeated runs count once. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -899,3 +899,33 @@ $python = '.\.venv\Scripts\python.exe'
 - **Phase review** · Completed 22 of 22 labs. Built the [illustrated review](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) with a [local generator](01-math-foundations/build_summary.py). Checked all pages with Poppler, text extraction, bookmarks and internal navigation. The previous labs contribute 921 recorded tests to the phase total of 967.
 - **Assessment** · Created the [100-point phase exam](01-math-foundations/exam/README.md), a [blank answer sheet](01-math-foundations/exam/attempt.md) and [synthetic project data](01-math-foundations/exam/data/telemetry.csv). Both phase exams remain pending. No solutions or scores have been issued.
 - **Stopping point** · Math Foundations is complete. Resume at [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 01 · What Is Machine Learning, in `02-ml-fundamentals/01-what-is-machine-learning/`. This lesson has not started.
+
+### [02/01 · What Is Machine Learning](02-ml-fundamentals/01-what-is-machine-learning/README.md)
+
+Run from the learning project root in Windows PowerShell. The working lab is `02-ml-fundamentals/01-what-is-machine-learning/`. Its [optional packages](02-ml-fundamentals/01-what-is-machine-learning/requirements.txt) were present. The route check and reference demo were reviewed for side effects and run with the project interpreter in isolated mode with bytecode disabled.
+
+```powershell
+$lab = '.\02-ml-fundamentals\01-what-is-machine-learning'
+$ref = '..\ai-engineering-from-scratch\phases'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B "$ref\00-setup-and-tooling\01-dev-environment\code\verify.py" --route ml-foundations
+"Route exit $LASTEXITCODE"
+& $python -I -B "$ref\02-ml-fundamentals\01-what-is-machine-learning\code\ml_intro.py"
+"Reference exit $LASTEXITCODE"
+& $python -B -S "$lab\main.py"
+"Demo exit $LASTEXITCODE"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- **Sources** · Reviewed the [phase index](https://aiengineeringfromscratch.com/phase/ml-fundamentals), [course page](https://aiengineeringfromscratch.com/learn/ml-fundamentals/what-is-machine-learning), [repository notes](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/02-ml-fundamentals/01-what-is-machine-learning/docs/en.md) and the local [pinned reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/01-what-is-machine-learning). The pinned web view was unavailable. Read the phase instructions, English notes, Python demo and problem framing guide locally. No separate upstream software tests were present. All 542 roadmap paths matched the learning folders and existed in the reference. The route check passed 3/3 with exit 0. Its generic next command points to Phase 01. The phase index and learning record both start Phase 02 here.
+- **Reference run** · Exit 0. The full demo used 210 training and 90 test rows. Test accuracy was 96.7% versus random 46.7% and majority 43.3%. Distinct group means make distances informative while random guesses ignore the inputs. Reducing the gap from 2 to 0.5 lowered test accuracy to 64.4%. The three-class example gave 98.9%. The lesson excerpt uses fewer examples and a uniform random baseline. The script samples from training proportions.
+- **Lab** · Covered learning setups, classification and regression, rules, splits, leakage, generalization, underfitting and overfitting. Derived the [class means](02-ml-fundamentals/01-what-is-machine-learning/centroid.py) and [decision boundary](02-ml-fundamentals/01-what-is-machine-learning/outputs/boundary.png). On [six rows](02-ml-fundamentals/01-what-is-machine-learning/examples/windows.csv), the fitted objective was 8 versus 14 using the first representatives. Both fit all labels. The [saved model](02-ml-fundamentals/01-what-is-machine-learning/outputs/six-minute-model.json) predicts slow at (3, 6). Adding one unusual normal observation and refitting changed the prediction to normal. Crossed classes shared a center and scored 50%.
+- **Measurements** · [main.py](02-ml-fundamentals/01-what-is-machine-learning/main.py) exited 0. The balanced simulation scored 96.79% on training, 96.67% on validation and 59/60 or 98.33% on test. Random guessing scored 40%, the majority policy 50% and the queue rule 88.33%. The only miss was a false alarm at (4, 5). Across 20 [validation repeats](02-ml-fundamentals/01-what-is-machine-learning/outputs/validation.csv) per setting, gap two gave 82.25% with two signals. At width 32 the [comparison](02-ml-fundamentals/01-what-is-machine-learning/outputs/validation.png) gave 100% with all informative features and 81.58% with 30 noise features. Added a [problem framing guide](02-ml-fundamentals/01-what-is-machine-learning/outputs/problem-framing.md).
+- **Verification** · [NumPy and scikit-learn](02-ml-fundamentals/01-what-is-machine-learning/compare.py) agreed with the Python model on the query, a tie, 1,200 generated predictions and Iris validation and test predictions. Iris scored 28/30 on each held-out split. Maximum observed center discrepancy was zero. All 38 distinct [classifier](02-ml-fundamentals/01-what-is-machine-learning/tests/test_centroid.py) and [experiment](02-ml-fundamentals/01-what-is-machine-learning/tests/test_experiments.py) tests passed with and without site packages. Figure generation, Black, Ruff and pip check passed. No unresolved local failures. No production service, live telemetry or Java deployment was run.
+- **Stopping point** · Completed Phase 02, Lesson 01. Resume at [Phase 02 · Lesson 02](ROADMAP.md#phase-02), Linear Regression from Scratch, in `02-ml-fundamentals/02-linear-regression/`. Phase 00 and Phase 01 exams remain pending and ungraded.

@@ -1,0 +1,7 @@
+queued_jobs,busy_workers,next_minute
+1,2,normal
+2,3,normal
+3,1,normal
+5,6,slow
+6,7,slow
+7,5,slow
