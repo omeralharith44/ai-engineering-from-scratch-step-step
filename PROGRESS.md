@@ -1,16 +1,16 @@
 # Lab results | AI Engineering from Scratch
 
-[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](02-ml-fundamentals/01-what-is-machine-learning/README.md)
+[Overview](README.md) · [Roadmap](ROADMAP.md) · [Latest lab](02-ml-fundamentals/02-linear-regression/README.md)
 
 ## Current position
 
-**Phase 02 · ML Fundamentals** has 1 of 21 labs complete. Phase 00 remains complete at 13 of 13 labs and Phase 01 at 22 of 22. Overall progress is 36 of 542 lessons. The teaching material for 2 of 20 phases is complete. Assessment is tracked separately.
+**Phase 02 · ML Fundamentals** has 2 of 21 labs complete. Phase 00 remains complete at 13 of 13 labs and Phase 01 at 22 of 22. Overall progress is 37 of 542 lessons. The teaching material for 2 of 20 phases is complete. Assessment is tracked separately.
 
-- **Current** · [01 · What Is Machine Learning](02-ml-fundamentals/01-what-is-machine-learning/README.md). Fitted a nearest centroid classifier, traced a changed prediction and compared three baselines on held-out data.
+- **Current** · [02 · Linear Regression from Scratch](02-ml-fundamentals/02-linear-regression/README.md). Traced full-batch updates, verified the direct solution and evaluated a duration model on unseen requests.
 - **Review** · [Phase 01 concept guide](01-math-foundations/SUMMARY.md) and [24-page PDF](01-math-foundations/SUMMARY.pdf) · [Phase 00 concept guide](00-setup-and-tooling/SUMMARY.md) and [PDF](00-setup-and-tooling/SUMMARY.pdf).
 - **Assessment** · [Phase 00 exam](00-setup-and-tooling/exam/README.md) · **Pending**. [Phase 01 exam](01-math-foundations/exam/README.md) · **Pending**. Each exam is graded out of 100 independently after its first attempt. Withhold each set of solutions until that attempt. Neither exam has a grade or blocks course progress.
-- **Next** · [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 02 · Linear Regression from Scratch. It has not started.
-- **Verification** · 1,191 distinct automated tests have passed across 36 labs, comprising 186 in Phase 00, 967 in Phase 01 and 38 in Phase 02. Repeated runs count once. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
+- **Next** · [Phase 02 · ML Fundamentals](ROADMAP.md#phase-02), Lesson 03 · Logistic Regression & Classification. It has not started.
+- **Verification** · 1,231 distinct automated tests have passed across 37 labs, comprising 186 in Phase 00, 967 in Phase 01 and 78 in Phase 02. Repeated runs count once. The same 15 Linux lab tests passed on Windows and in Linux. External SSH, cloud GPU, CUDA execution and live model provider calls remain untested. The API experiment uses a simulated model.
 
 ## Reproducing the runs
 
@@ -929,3 +929,30 @@ $python = '.\.venv\Scripts\python.exe'
 - **Measurements** · [main.py](02-ml-fundamentals/01-what-is-machine-learning/main.py) exited 0. The balanced simulation scored 96.79% on training, 96.67% on validation and 59/60 or 98.33% on test. Random guessing scored 40%, the majority policy 50% and the queue rule 88.33%. The only miss was a false alarm at (4, 5). Across 20 [validation repeats](02-ml-fundamentals/01-what-is-machine-learning/outputs/validation.csv) per setting, gap two gave 82.25% with two signals. At width 32 the [comparison](02-ml-fundamentals/01-what-is-machine-learning/outputs/validation.png) gave 100% with all informative features and 81.58% with 30 noise features. Added a [problem framing guide](02-ml-fundamentals/01-what-is-machine-learning/outputs/problem-framing.md).
 - **Verification** · [NumPy and scikit-learn](02-ml-fundamentals/01-what-is-machine-learning/compare.py) agreed with the Python model on the query, a tie, 1,200 generated predictions and Iris validation and test predictions. Iris scored 28/30 on each held-out split. Maximum observed center discrepancy was zero. All 38 distinct [classifier](02-ml-fundamentals/01-what-is-machine-learning/tests/test_centroid.py) and [experiment](02-ml-fundamentals/01-what-is-machine-learning/tests/test_experiments.py) tests passed with and without site packages. Figure generation, Black, Ruff and pip check passed. No unresolved local failures. No production service, live telemetry or Java deployment was run.
 - **Stopping point** · Completed Phase 02, Lesson 01. Resume at [Phase 02 · Lesson 02](ROADMAP.md#phase-02), Linear Regression from Scratch, in `02-ml-fundamentals/02-linear-regression/`. Phase 00 and Phase 01 exams remain pending and ungraded.
+
+### [02/02 · Linear Regression from Scratch](02-ml-fundamentals/02-linear-regression/README.md)
+
+Run in Windows PowerShell from the learning project root. The lab is in `02-ml-fundamentals/02-linear-regression/`. The [optional packages](02-ml-fundamentals/02-linear-regression/requirements.txt) were already installed in the project environment. The reference program was checked for side effects and run without bytecode in isolated mode.
+
+```powershell
+$lab = '.\02-ml-fundamentals\02-linear-regression'
+$ref = '..\ai-engineering-from-scratch\phases\02-ml-fundamentals'
+$python = '.\.venv\Scripts\python.exe'
+& $python -I -B "$ref\02-linear-regression\code\linear_regression.py"
+"Reference exit $LASTEXITCODE"
+& $python -B -S "$lab\main.py"
+"Demo exit $LASTEXITCODE"
+& $python -B -S -m unittest discover -s $lab
+& $python -B -m unittest discover -s $lab -v
+& $python -B "$lab\compare.py"
+& $python -B "$lab\figures.py"
+& $python -B -m black --check --no-cache --workers 1 $lab
+& $python -B -m ruff check --no-cache --select E4,E7,E9,F,I $lab
+& $python -B -m pip check
+```
+
+- **Sources** · Reviewed the [phase](https://aiengineeringfromscratch.com/phase/ml-fundamentals), [lesson page](https://aiengineeringfromscratch.com/learn/ml-fundamentals/linear-regression), [online notes](https://github.com/rohitg00/ai-engineering-from-scratch/blob/main/phases/02-ml-fundamentals/02-linear-regression/docs/en.md) and [pinned local reference](https://github.com/rohitg00/ai-engineering-from-scratch/tree/f5c9b4ac005ef93cc2200b565387f658660859e9/phases/02-ml-fundamentals/02-linear-regression) including phase instructions, English notes, Python, Julia, Rust and the regression guide. No separate reference software tests were present. Julia and rustc were unavailable on PATH and reviewed only. Python exited 0. Its 1,000-step line had slope 3.1433 and intercept 6.5432 versus the direct solution 3.0756 and 6.9853. The split demo reported test R-squared 0.9663. The library demo drew a different dataset.
+- **Lab** · Built [mean squared loss, gradients, a direct solver, scaling and metrics](02-ml-fundamentals/02-linear-regression/regression.py). On [three rows](02-ml-fundamentals/02-linear-regression/examples/queue.csv), [main.py](02-ml-fundamentals/02-linear-regression/main.py) exited 0. The [first two updates](02-ml-fundamentals/02-linear-regression/outputs/training.csv) reduced MSE from 31 to 2.5 to 0.2044. At 100 updates the forecast for three waiting jobs was 10.999980 ms against 11 ms from the direct fit. [Learning rates](02-ml-fundamentals/02-linear-regression/outputs/learning.png) of 0.015, 0.15 and 0.45 produced MSE 5.21208, 0.000592762 and 863.18 at step 12.
+- **Workload** · [Simulated independent requests](02-ml-fundamentals/02-linear-regression/experiments.py) with 140 training, 30 validation and 30 test rows. Standardizing before the first step at rate 0.15 yielded MSE 290.111 versus 7.79171e13 on raw counts and KiB. Validation RMSE was 9.2091 ms for the mean, 0.9267 ms for OLS and 1.1997 ms for Ridge. Selected [OLS in original units](02-ml-fundamentals/02-linear-regression/outputs/model.json) predicted 13.0585 ms at (3, 500). [Test requests](02-ml-fundamentals/02-linear-regression/outputs/residuals.csv) gave MAE 0.7037 ms, RMSE 0.8349 ms and R-squared 0.990807 against a training-mean baseline RMSE of 8.8260 ms.
+- **Checks** · Degree five gave the lowest [validation error](02-ml-fundamentals/02-linear-regression/outputs/curves.csv) on one draw. Degree two recovered the clean curve most closely across 100 noisy fits. [NumPy and scikit-learn](02-ml-fundamentals/02-linear-regression/compare.py) matched six training snapshots and checked normal equations, Ridge scaling, polynomial predictions and metrics. Maximum service prediction gap was 2.132e-14 ms. All 40 distinct [numerical](02-ml-fundamentals/02-linear-regression/tests/test_regression.py) and [workload](02-ml-fundamentals/02-linear-regression/tests/test_workload.py) tests passed with and without site packages. [Figures](02-ml-fundamentals/02-linear-regression/outputs/diagnostics.png), [guide](02-ml-fundamentals/02-linear-regression/outputs/regression-guide.md), Black, Ruff and pip check were verified. No unresolved local failures. No live requests or Java deployment.
+- **Stopping point** · Completed Phase 02, Lesson 02. Resume at [Phase 02 · Lesson 03](ROADMAP.md#phase-02), Logistic Regression & Classification, in `02-ml-fundamentals/03-logistic-regression/`. The two previous exams remain pending and ungraded.

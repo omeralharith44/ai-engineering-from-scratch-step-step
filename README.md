@@ -61,13 +61,14 @@ The [previous experiment](00-setup-and-tooling/13-python-for-ai-engineering/READ
 
 ## ML Fundamentals
 
-[Phase 02 curriculum](ROADMAP.md#phase-02) · 1 of 21 labs complete
+[Phase 02 curriculum](ROADMAP.md#phase-02) · 2 of 21 labs complete
 
 | Lab | What the program demonstrates |
 |---|---|
 | [01 · What Is Machine Learning](02-ml-fundamentals/01-what-is-machine-learning/README.md) | Learn two class centers, explain a changed warning and compare the result with a queue rule, random guesses and a majority baseline. |
+| [02 · Linear Regression from Scratch](02-ml-fundamentals/02-linear-regression/README.md) | Predict completion time, verify two gradient updates by hand and compare ordinary, polynomial and Ridge fits on controlled workloads. |
 
-Follow the [six-row example](02-ml-fundamentals/01-what-is-machine-learning/examples/windows.csv) through the [decision boundary](02-ml-fundamentals/01-what-is-machine-learning/outputs/boundary.png) and [stored model](02-ml-fundamentals/01-what-is-machine-learning/outputs/six-minute-model.json). The [lab record](PROGRESS.md) covers 36 of 542 lessons and 1,191 distinct automated tests. The two completed phases have separate assessments.
+Follow the [six-row example](02-ml-fundamentals/01-what-is-machine-learning/examples/windows.csv) through the [decision boundary](02-ml-fundamentals/01-what-is-machine-learning/outputs/boundary.png) and [stored model](02-ml-fundamentals/01-what-is-machine-learning/outputs/six-minute-model.json). Then trace the [learning rates](02-ml-fundamentals/02-linear-regression/outputs/learning.png) and [request errors](02-ml-fundamentals/02-linear-regression/outputs/residuals.csv) in the regression lab. The [lab record](PROGRESS.md) covers 37 of 542 lessons and 1,231 distinct automated tests. The two completed phases have separate assessments.
 
 ## Quick start
 

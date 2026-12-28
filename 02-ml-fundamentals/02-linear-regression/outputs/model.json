@@ -1,0 +1,13 @@
+{
+  "method": "OLS",
+  "features": [
+    "jobs_ahead",
+    "payload_kib"
+  ],
+  "target": "completion_ms",
+  "weights": [
+    3.0253568315339003,
+    0.00380247491630522
+  ],
+  "bias": 2.0811980224427877
+}
